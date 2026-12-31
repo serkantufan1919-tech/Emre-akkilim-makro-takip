@@ -65,7 +65,6 @@
     .hidden { display: none !important; }
     .coach-note { background: rgba(124, 58, 237, 0.2); border: 1px solid #7c3aed; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px; }
     details.manual-wrap summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; font-weight: 600; }
-    /* PDF Render Box */
     #pdf-area { background: #ffffff; color: #111827; padding: 20px; border-radius: 10px; display: none; }
     #pdf-area table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10.5px; }
     #pdf-area th, #pdf-area td { border: 1px solid #cbd5e1; padding: 5px; text-align: left; }
@@ -136,7 +135,6 @@
         </div>
       </div>
 
-      <!-- Pişirme Yağı Katmanı -->
       <div class="sub-box">
         <div class="sub-title">🍳 Pişirme Yağı / Sos Katmanı (Opsiyonel)</div>
         <div class="grid-2">
@@ -167,7 +165,6 @@
         <div id="oilHint" class="item-meta" style="margin-top:6px;"></div>
       </div>
 
-      <!-- Canlı Makro Önizleme -->
       <div class="preview-box" id="foodPreview"></div>
 
       <button style="width:100%; margin-top:10px;" onclick="addCatalogFood()">Listeye Ekle</button>
@@ -246,16 +243,10 @@
   <div id="pdf-area"></div>
 
   <script>
-    // =====================================================
-    // 1. JSONBIN BULUT AYARLARI
-    // =====================================================
-    const JSONBIN_BIN_ID = '6b361e4720bef432c7503e93';
-    const JSONBIN_API_KEY = '$2a$10$z.il0dChGaLt3PKWySKRognLjB8t9MvO8IBUjGmi4qVjycaI61GO';
+    const JSONBIN_BIN_ID = '6b36276520bef432c75047f2';
+    const JSONBIN_API_KEY = '$2a$10$Uqf80T9K.8KjRHo8SM3uWeWpVd/.x6Xh3AmbCHuqnP7pRyL2Nz2R6';
     const COACH_PIN = '1923';
 
-    // =====================================================
-    // 2. HEDEF & ANTRENMAN VERİLERİ
-    // =====================================================
     const TARGETS = { kcal: 2250, protMin: 85, protMax: 95, carbMin: 240, carbMax: 280, fiberMin: 25, fiberMax: 32, satMax: 22, unsatMin: 45, unsatMax: 60 };
     const KCAL_PER_STEP = 0.039;
 
@@ -265,15 +256,9 @@
       day3: { title: 'Gün 3: Bacak & Karın', kcal: 215, exercises: ['Goblet Squat (3×15)', 'Romanian Deadlift (3×15)', 'Glute Bridge (3×15)', 'Standing Calf Raise (3×15)', 'Dead Bug (3×15)'] }
     };
 
-    // =====================================================
-    // 3. GENİŞ TÜRKÇE YEMEK & VARYANT KATALOĞU
-    // unitType: 'bowl' (tabak), 'unit' (adet), 'gram' (100g bazlı)
-    // per1: 1 tabak / 1 adet / 100g değerleri
-    // =====================================================
     const CATEGORIES = ['Tümü', 'Kahvaltı', 'Pilav & Makarna', 'Peynir', 'Et & Şarküteri', 'Balık & Deniz', 'Ana Yemek', 'İçecek', 'Atıştırmalık'];
 
     const FOOD_CATALOG = [
-      // PİLAV & MAKARNA
       { cat: 'Pilav & Makarna', group: 'Pilav', variant: 'Baldo Pirinç Pilavı (1 tabak ~200g)', unitType: 'bowl', hasOil: true, per1: { kcal: 280, carb: 52, prot: 5.5, sat: 2.2, unsat: 4.5, fiber: 1.2 } },
       { cat: 'Pilav & Makarna', group: 'Pilav', variant: 'Basmati Pirinç Pilavı (1 tabak ~200g)', unitType: 'bowl', hasOil: true, per1: { kcal: 255, carb: 49, prot: 6.0, sat: 1.5, unsat: 3.8, fiber: 1.8 } },
       { cat: 'Pilav & Makarna', group: 'Pilav', variant: 'Kırık Pirinç / Şehriyeli Pilav (1 tabak ~200g)', unitType: 'bowl', hasOil: true, per1: { kcal: 295, carb: 54, prot: 5.8, sat: 3.0, unsat: 4.8, fiber: 1.3 } },
@@ -281,7 +266,6 @@
       { cat: 'Pilav & Makarna', group: 'Makarna', variant: 'Sade / Sossuz Makarna (1 tabak ~220g)', unitType: 'bowl', hasOil: true, per1: { kcal: 310, carb: 60, prot: 10.5, sat: 1.2, unsat: 3.2, fiber: 3.0 } },
       { cat: 'Pilav & Makarna', group: 'Makarna', variant: 'Mantı (1 tabak ~250g, yoğurtsuz)', unitType: 'bowl', hasOil: true, per1: { kcal: 420, carb: 56, prot: 16.0, sat: 5.5, unsat: 7.5, fiber: 2.6 } },
 
-      // PEYNİRLER (100g bazlı)
       { cat: 'Peynir', group: 'Peynir Çeşitleri', variant: 'Az Yağlı Beyaz Peynir (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 175, carb: 2.0, prot: 17.5, sat: 6.5, unsat: 3.2, fiber: 0 } },
       { cat: 'Peynir', group: 'Peynir Çeşitleri', variant: 'Tam Yağlı Beyaz Peynir (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 265, carb: 1.5, prot: 15.5, sat: 13.5, unsat: 6.5, fiber: 0 } },
       { cat: 'Peynir', group: 'Peynir Çeşitleri', variant: 'Süzme Peynir (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 235, carb: 3.0, prot: 12.0, sat: 11.5, unsat: 5.5, fiber: 0 } },
@@ -293,7 +277,6 @@
       { cat: 'Peynir', group: 'Peynir Çeşitleri', variant: 'Çeçil Peyniri (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 270, carb: 2.0, prot: 22.0, sat: 12.0, unsat: 5.8, fiber: 0 } },
       { cat: 'Peynir', group: 'Peynir Çeşitleri', variant: 'Kolot Peyniri (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 340, carb: 1.8, prot: 22.5, sat: 16.5, unsat: 7.8, fiber: 0 } },
 
-      // ET & ŞARKÜTERİ
       { cat: 'Et & Şarküteri', group: 'Sucuk', variant: 'Dana Sucuk (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 420, carb: 2.5, prot: 19.0, sat: 14.5, unsat: 18.5, fiber: 0.5 } },
       { cat: 'Et & Şarküteri', group: 'Sucuk', variant: 'Piliç Sucuk (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 255, carb: 3.0, prot: 17.5, sat: 4.5, unsat: 11.5, fiber: 0.4 } },
       { cat: 'Et & Şarküteri', group: 'Sosis', variant: 'Dana Sosis (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 305, carb: 3.5, prot: 13.5, sat: 9.8, unsat: 13.5, fiber: 0 } },
@@ -306,7 +289,6 @@
       { cat: 'Et & Şarküteri', group: 'Tavuk & Et', variant: 'Izgara Tavuk Göğsü (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 165, carb: 0, prot: 31.0, sat: 1.0, unsat: 2.2, fiber: 0 } },
       { cat: 'Et & Şarküteri', group: 'Tavuk & Et', variant: 'Izgara Köfte (1 adet ~40g)', unitType: 'unit', hasOil: false, per1: { kcal: 95, carb: 2.5, prot: 8.5, sat: 2.4, unsat: 2.8, fiber: 0.2 } },
 
-      // BALIK & DENİZ ÜRÜNLERİ
       { cat: 'Balık & Deniz', group: 'Ton Balığı', variant: 'Süzülmüş Konserve Ton (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 130, carb: 0, prot: 26.0, sat: 0.5, unsat: 1.8, fiber: 0 } },
       { cat: 'Balık & Deniz', group: 'Hamsi', variant: 'Hamsi (100g)', unitType: 'gram', hasOil: true, per1: { kcal: 190, carb: 0, prot: 20.0, sat: 2.8, unsat: 7.5, fiber: 0 } },
       { cat: 'Balık & Deniz', group: 'Çinekop', variant: 'Çinekop (100g)', unitType: 'gram', hasOil: true, per1: { kcal: 165, carb: 0, prot: 21.0, sat: 2.0, unsat: 6.2, fiber: 0 } },
@@ -314,25 +296,21 @@
       { cat: 'Balık & Deniz', group: 'Midye', variant: 'Midye Dolma (1 adet)', unitType: 'unit', hasOil: false, per1: { kcal: 42, carb: 5.5, prot: 2.2, sat: 0.3, unsat: 0.9, fiber: 0.3 } },
       { cat: 'Balık & Deniz', group: 'Midye', variant: 'Midye Tava (1 adet)', unitType: 'unit', hasOil: false, per1: { kcal: 58, carb: 4.5, prot: 2.6, sat: 0.7, unsat: 2.5, fiber: 0.2 } },
 
-      // KAHVALTI
       { cat: 'Kahvaltı', group: 'Yumurta', variant: 'Haşlanmış Yumurta (1 adet)', unitType: 'unit', hasOil: false, per1: { kcal: 78, carb: 0.6, prot: 6.3, sat: 1.6, unsat: 3.1, fiber: 0 } },
       { cat: 'Kahvaltı', group: 'Yumurta', variant: 'Sahanda / Omlet Yumurta (1 adet)', unitType: 'unit', hasOil: true, per1: { kcal: 92, carb: 0.7, prot: 6.3, sat: 1.9, unsat: 3.6, fiber: 0 } },
       { cat: 'Kahvaltı', group: 'Ekmek', variant: 'Tam Buğday / Esmer Ekmek (1 dilim ~35g)', unitType: 'unit', hasOil: false, per1: { kcal: 88, carb: 15.5, prot: 3.4, sat: 0.3, unsat: 0.8, fiber: 2.5 } },
       { cat: 'Kahvaltı', group: 'Ekmek', variant: 'Beyaz Ekmek (1 dilim ~35g)', unitType: 'unit', hasOil: false, per1: { kcal: 95, carb: 18.0, prot: 3.0, sat: 0.2, unsat: 0.6, fiber: 1.0 } },
       { cat: 'Kahvaltı', group: 'Zeytin', variant: 'Siyah / Yeşil Zeytin (1 adet ~4g)', unitType: 'unit', hasOil: false, per1: { kcal: 6, carb: 0.2, prot: 0.1, sat: 0.1, unsat: 0.5, fiber: 0.1 } },
 
-      // ANA YEMEK
       { cat: 'Ana Yemek', group: 'Bakliyat', variant: 'Kuru Fasulye / Nohut / Yeşil Mercimek (1 tabak)', unitType: 'bowl', hasOil: true, per1: { kcal: 290, carb: 38, prot: 15.5, sat: 1.8, unsat: 5.2, fiber: 10.5 } },
       { cat: 'Ana Yemek', group: 'Çorba', variant: 'Mercimek / Et Suyu Çorbası (1 kase)', unitType: 'bowl', hasOil: true, per1: { kcal: 155, carb: 20, prot: 7.5, sat: 1.5, unsat: 3.2, fiber: 3.8 } },
       { cat: 'Ana Yemek', group: 'Dürüm & Kebap', variant: 'Tavuk Dürüm / Döner (1 porsiyon)', unitType: 'bowl', hasOil: false, per1: { kcal: 520, carb: 48, prot: 32.0, sat: 6.5, unsat: 13.0, fiber: 3.2 } },
       { cat: 'Ana Yemek', group: 'Salata', variant: 'Mevsim / Çoban Salata (1 kase)', unitType: 'bowl', hasOil: true, per1: { kcal: 85, carb: 9, prot: 2.2, sat: 0.4, unsat: 2.5, fiber: 3.6 } },
 
-      // İÇECEK
       { cat: 'İçecek', group: 'Proteinli İçecek', variant: 'Tazelen Yüksek Proteinli İçecek (30g prot)', unitType: 'unit', hasOil: false, per1: { kcal: 220, carb: 14, prot: 30.0, sat: 1.5, unsat: 2.5, fiber: 0.5 } },
       { cat: 'İçecek', group: 'Süt Ürünleri', variant: 'Ayran (1 bardak ~250ml)', unitType: 'unit', hasOil: false, per1: { kcal: 95, carb: 7.5, prot: 5.5, sat: 2.8, unsat: 1.4, fiber: 0 } },
       { cat: 'İçecek', group: 'Süt Ürünleri', variant: 'Kefir (1 bardak ~250ml)', unitType: 'unit', hasOil: false, per1: { kcal: 135, carb: 10.5, prot: 8.0, sat: 3.4, unsat: 1.8, fiber: 0 } },
 
-      // ATIŞTIRMALIK & ABUR CUBUR
       { cat: 'Atıştırmalık', group: 'Cips', variant: 'Patates Cipsi (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 535, carb: 52, prot: 6.5, sat: 8.2, unsat: 23.5, fiber: 4.2 } },
       { cat: 'Atıştırmalık', group: 'Çikolata & Gofret', variant: 'Sütlü Çikolata / Gofret (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 530, carb: 59, prot: 7.0, sat: 17.5, unsat: 11.5, fiber: 2.2 } },
       { cat: 'Atıştırmalık', group: 'Kuruyemiş', variant: 'Badem / Ceviz / Fındık (100g)', unitType: 'gram', hasOil: false, per1: { kcal: 625, carb: 15, prot: 18.0, sat: 5.8, unsat: 48.0, fiber: 9.5 } },
@@ -350,9 +328,6 @@
       rest_oil: { name: 'Dışarıdan Tahmini Gizli Yağ', kcalPerG: 8.5, satRatio: 0.32, unsatRatio: 0.68 }
     };
 
-    // =====================================================
-    // 4. DURUM & SENKRONİZASYON
-    // =====================================================
     let db = { days: {} };
     let currentDate = new Date().toISOString().split('T')[0];
     let isCoach = new URLSearchParams(window.location.search).get('view') === 'coach';
@@ -367,7 +342,9 @@
 
     async function loadData() {
       const local = localStorage.getItem('kuzen_fit_db');
-      if (local) db = JSON.parse(local);
+      if (local) {
+        try { db = JSON.parse(local); } catch (_) {}
+      }
       setStatus('Yükleniyor...');
       try {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
@@ -375,11 +352,19 @@
         });
         if (res.ok) {
           const json = await res.json();
-          if (json.record && json.record.days) {
-            db = json.record;
-            localStorage.setItem('kuzen_fit_db', JSON.stringify(db));
+          if (json.record && typeof json.record.days === 'object') {
+            const cloudHasData = Object.keys(json.record.days).length > 0;
+            const localHasData = db && db.days && Object.keys(db.days).length > 0;
+            if (cloudHasData || !localHasData) {
+              db = json.record;
+              localStorage.setItem('kuzen_fit_db', JSON.stringify(db));
+            }
             setStatus('Güncel ✓');
+          } else {
+            setStatus('Bin boş/format farklı');
           }
+        } else {
+          setStatus(`Okuma Hata ${res.status}`);
         }
       } catch (e) { setStatus('Çevrimdışı'); }
       render();
@@ -396,13 +381,19 @@
           headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_API_KEY },
           body: JSON.stringify(db)
         });
-        setStatus(res.ok ? 'Senkronize ✓' : 'Hata');
-      } catch (e) { setStatus('Yerel kaydedildi'); }
+        if (res.ok) {
+          setStatus('Senkronize ✓');
+        } else {
+          const errTxt = await res.text().catch(() => '');
+          setStatus(`Yazma Hata ${res.status}`);
+          console.error('JSONBin PUT error:', res.status, errTxt);
+        }
+      } catch (e) {
+        setStatus('Yerel kaydedildi');
+        console.error('JSONBin network error:', e);
+      }
     }
 
-    // =====================================================
-    // 5. AKILLI KATALOG SEÇİM & HESAPLAMA
-    // =====================================================
     function initCatalogUI() {
       document.getElementById('catPills').innerHTML = CATEGORIES.map(c =>
         `<div class="pill ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</div>`
@@ -427,7 +418,7 @@
       const group = document.getElementById('foodGroupSelect').value;
       const list = FOOD_CATALOG.filter(x => (activeCat === 'Tümü' || x.cat === activeCat) && x.group === group);
       const vs = document.getElementById('foodVariantSelect');
-      vs.innerHTML = list.map((item, idx) => {
+      vs.innerHTML = list.map((item) => {
         const realIdx = FOOD_CATALOG.indexOf(item);
         return `<option value="${realIdx}">${item.variant}</option>`;
       }).join('');
@@ -505,7 +496,7 @@
       const oilSat = oilGrams * oil.satRatio;
       const oilUnsat = oilGrams * oil.unsatRatio;
 
-      const calc = {
+      return {
         name: `${item.variant} (${amtText})` + (oilGrams > 0 ? ` + ${oil.name} ${oilGrams}g` : ''),
         kcal: Math.round(item.per1.kcal * mult + oilKcal),
         carb: +(item.per1.carb * mult).toFixed(1),
@@ -514,7 +505,6 @@
         unsat: +(item.per1.unsat * mult + oilUnsat).toFixed(1),
         fiber: +(item.per1.fiber * mult).toFixed(1)
       };
-      return calc;
     }
 
     function updatePreview() {
@@ -547,9 +537,6 @@
       saveData();
     }
 
-    // =====================================================
-    // 6. SEKMELER, ROL & DİĞER İŞLEMLER
-    // =====================================================
     function switchTab(tab) {
       document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
@@ -622,9 +609,6 @@
       return day === 0 || day === 6;
     }
 
-    // =====================================================
-    // 7. RENDER
-    // =====================================================
     function renderBar(label, val, target, unit, colorClass = '') {
       const pct = Math.min(100, Math.round((val / target) * 100));
       return `<div class="progress-wrap"><div class="progress-head"><span>${label}</span><strong>${val.toFixed(0)} / ${target} ${unit}</strong></div><div class="bar ${colorClass}"><div style="width:${pct}%"></div></div></div>`;
@@ -677,9 +661,6 @@
         <div class="stat"><div class="val">${t.prot.toFixed(0)}g</div><div class="lbl">Protein</div></div>`;
     }
 
-    // =====================================================
-    // 8. OTOMATİK KOÇ DEĞERLENDİRMESİ & PDF RAPOR
-    // =====================================================
     function buildCoachComment(avg, avgSteps) {
       const notes = [];
       if (avg.kcal > TARGETS.kcal + 100) notes.push(`🔴 <strong>Kalori:</strong> Ortalama ${avg.kcal.toFixed(0)} kcal ile hedefin (${TARGETS.kcal}) üstünde.`);
