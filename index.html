@@ -1,275 +1,292 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuzen Fit & Makro Takip v5</title>
-  <style>
-    :root {
-      --bg: #0b1220; --card: #131d31; --card-2: #192640; --border: #2a3c5d;
-      --text: #e6eefc; --muted: #93a6c7; --accent: #2563eb; --accent-2: #16a34a;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .app { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #1d3557; color: #93c5fd; }
-    .sync { font-size: 12px; color: #4ade80; font-weight: 600; }
-    input, select, button { border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); padding: 10px 12px; font-size: 14px; }
-    button { cursor: pointer; font-weight: 700; }
-    button.primary { background: var(--accent); border-color: var(--accent); }
-    button.green { background: var(--accent-2); border-color: var(--accent-2); }
-    button.active { background: var(--accent); border-color: #93c5fd; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .cat-pills, .subcat-pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-    .pill { padding: 7px 11px; border-radius: 999px; font-size: 12px; background: var(--card-2); border: 1px solid var(--border); }
-    .pill.active { background: var(--accent); border-color: #93c5fd; }
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .macro-box { background: #0e1729; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
-    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stat { background: #0f192d; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat .val { font-size: 22px; font-weight: 800; }
-    .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .breakdown { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #0f192d; border: 1px solid var(--border); margin-top: 6px; font-size: 13px; }
-    .danger-btn { background: transparent; border-color: #7f1d1d; color: #fca5a5; padding: 5px 9px; font-size: 12px; }
-    .muted { color: var(--muted); font-size: 12px; }
-    details { background: #0f192d; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 10px; }
-    summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #93c5fd; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kuzen Fit & Makro Takip</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card2: #1e293b;
+    --border: #263349;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --green: #10b981;
+    --orange: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px 12px 90px;
+    line-height: 1.4;
+  }
+  .container { max-width: 560px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 800; letter-spacing: -0.3px; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
+    border-radius: 999px; background: rgba(59,130,246,.18); color: #93c5fd; margin-top: 3px;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-green { background: var(--green); color: #052e16; border-color: transparent; }
+  .btn-blue { background: var(--accent); color: #fff; border-color: transparent; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .sync-txt { font-size: 12px; font-weight: 700; color: var(--green); text-align: right; white-space: nowrap; }
+  input, select {
+    width: 100%; background: #0f172a; border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 10px 11px; font-size: 14px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+  .tab {
+    background: #0f172a; border: 1px solid var(--border); color: var(--text);
+    border-radius: 11px; padding: 10px 6px; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill {
+    background: #172235; border: 1px solid var(--border); color: #dbeafe;
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .preview {
+    background: #0f172a; border: 1px dashed var(--border); border-radius: 12px;
+    padding: 10px; margin-top: 12px; font-size: 12.5px;
+  }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .kpi {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 6px; text-align: center;
+  }
+  .kpi b { display: block; font-size: 14px; }
+  .kpi span { font-size: 10.5px; color: var(--muted); }
+  .item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 10px; margin-top: 7px; font-size: 12.5px;
+  }
+  .item-title { font-weight: 700; }
+  .item-sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .del { background: transparent; border: none; color: #f87171; font-size: 15px; font-weight: 800; cursor: pointer; padding: 4px 7px; }
+  .hidden { display: none !important; }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .no-print { display: none !important; }
+    .card { border: 1px solid #ccc; background: #fff; color: #000; }
+    .kpi, .item { border: 1px solid #ddd; background: #fff; color: #000; }
+  }
+</style>
 </head>
 <body>
-<div class="app">
+<div class="container">
+
   <div class="card">
-    <div class="row-between">
+    <div class="top-row">
       <div>
-        <h2 style="margin:0;">Kuzen Fit & Makro Takip</h2>
+        <h1>Kuzen Fit & Makro Takip</h1>
         <span class="badge" id="modeBadge">Kuzen Modu</span>
       </div>
-      <button id="coachToggleBtn">Coach</button>
+      <button class="btn no-print" id="coachBtn" onclick="toggleCoach()">Coach</button>
     </div>
 
-    <div class="row" style="margin-top:12px;">
-      <input type="date" id="dateInput" style="flex:1;" />
-      <button class="green" id="weeklyPdfBtn">Haftalık PDF</button>
-    </div>
-    <div class="row-between" style="margin-top:8px;">
-      <button id="dailyPdfBtn">Günlük PDF</button>
-      <span class="sync" id="syncStatus">Yerel Kayıt ✓</span>
+    <div class="row no-print">
+      <input type="date" id="dateInput">
+      <button class="btn btn-green" style="flex:0 0 auto;" onclick="window.print()">Haftalık PDF</button>
     </div>
 
-    <div class="tabs" style="margin-top:12px;">
-      <button class="active" data-tab="yemek">🍽️ Yemek</button>
-      <button data-tab="workout">🏋️ Workout</button>
-      <button data-tab="adim">👟 Adım</button>
-      <button data-tab="sivi">💧 Su & Sıvı</button>
-      <button data-tab="kilo">⚖️ 12g Tartım</button>
-      <button data-tab="favori">⭐ Favoriler</button>
+    <div class="row no-print" style="margin-top:8px;">
+      <button class="btn" style="flex:0 0 auto;" onclick="window.print()">Günlük PDF</button>
+      <div class="sync-txt" id="syncStatus">Senkronize ediliyor...</div>
+    </div>
+
+    <div class="tabs no-print">
+      <div class="tab active" data-tab="food" onclick="switchTab('food')">🍽️ Yemek</div>
+      <div class="tab" data-tab="workout" onclick="switchTab('workout')">🏋️ Workout</div>
+      <div class="tab" data-tab="steps" onclick="switchTab('steps')">👟 Adım</div>
+      <div class="tab" data-tab="water" onclick="switchTab('water')">💧 Su & Sıvı</div>
+      <div class="tab" data-tab="weight" onclick="switchTab('weight')">⚖️ Tartım</div>
+      <div class="tab" data-tab="fav" onclick="switchTab('fav')">⭐ Favoriler</div>
     </div>
   </div>
 
-  <!-- YEMEK -->
-  <div class="card" id="tab-yemek">
-    <div class="field">
-      <label>1. Kategori (<span id="catCount"></span> ürün yüklü)</label>
-      <div class="cat-pills" id="catPills"></div>
-      <div class="subcat-pills" id="subcatPills" style="display:none;"></div>
+  <!-- GÜNLÜK ÖZET -->
+  <div class="card" id="summaryCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:13.5px;">Günlük Özet</b>
+      <span id="summaryBurn" style="font-size:11.5px;color:var(--muted);">Yakım: 0 kcal</span>
+    </div>
+    <div class="grid4">
+      <div class="kpi"><b id="totKcal">0</b><span>Alınan kcal</span></div>
+      <div class="kpi"><b id="totP">0g</b><span>Protein</span></div>
+      <div class="kpi"><b id="totC">0g</b><span>Karb</span></div>
+      <div class="kpi"><b id="totF">0g</b><span>Yağ</span></div>
+    </div>
+    <div class="grid4" style="margin-top:6px;">
+      <div class="kpi"><b id="totSatF">0g</b><span>Doymuş</span></div>
+      <div class="kpi"><b id="totFib">0g</b><span>Lif</span></div>
+      <div class="kpi"><b id="totWater">0ml</b><span>Su/Sıvı</span></div>
+      <div class="kpi"><b id="totSteps">0</b><span>Adım</span></div>
+    </div>
+  </div>
+
+  <!-- YEMEK SEKMESİ -->
+  <div id="tab-food" class="card no-print">
+    <b style="font-size:13.5px;">1. Kategori (<span id="foodCount">0</span> ürün yüklü)</b>
+    <div class="pills" id="catPills"></div>
+
+    <div id="subCatWrap" class="hidden" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+      <div class="pills" id="subCatPills"></div>
     </div>
 
-    <div class="field">
-      <label>2. Ürün Seçimi</label>
-      <select id="foodSelect"></select>
-    </div>
+    <label>2. Ürün Seçimi</label>
+    <select id="foodSelect" onchange="syncControls(); calcMacro();"></select>
 
-    <div class="field" id="vesselBox" style="display:none;">
-      <label>3. Kap / Sunum Seçimi (İçecek & Kahve)</label>
-      <div class="row">
-        <select id="vesselSelect" style="flex:1;">
-          <option value="330">Kutu (330 ml)</option>
-          <option value="200" selected>Su bardağı (200 ml)</option>
-          <option value="100">Çay bardağı (100 ml)</option>
-          <option value="75">Türk kahvesi fincanı (75 ml)</option>
-          <option value="250">Kefir / Süt bardağı (250 ml)</option>
-          <option value="custom">Özel ml</option>
-        </select>
-        <input type="number" id="customMlInput" min="10" step="10" value="250" style="width:120px; display:none;" />
-      </div>
-    </div>
-
-    <div class="field" id="plateBox">
-      <label>3. Tabak Seçimi (Sadece sulu/tabak yemeklerde aktif)</label>
-      <select id="plateSelect">
-        <option value="0.5">0.5 tabak</option>
-        <option value="1" selected>1 tabak</option>
-        <option value="1.5">1.5 tabak</option>
-        <option value="2">2 tabak</option>
-      </select>
-    </div>
-
-    <div class="field" id="portionBox" style="display:none;">
-      <label id="portionLabel">3. Adet / Porsiyon Seçimi</label>
-      <select id="portionSelect">
-        <option value="0.5">0.5</option>
-        <option value="1" selected>1</option>
-        <option value="1.5">1.5</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="5">5</option>
-        <option value="10">10</option>
-      </select>
-    </div>
-
-    <div class="field" id="gramBox" style="display:none;">
+    <div id="ctrlGram" class="hidden">
       <label id="gramLabel">3. Gramaj (g)</label>
-      <input type="number" id="gramInput" min="1" step="1" value="100" />
+      <input type="number" id="gramInput" value="100" min="1" step="1" oninput="calcMacro()">
     </div>
 
-    <div class="field" id="sugarBox" style="display:none;">
-      <label>Çay / Kahve Şeker Otomatiği (Küp = 2 g · Çay kaşığı toz = 4 g)</label>
-      <div class="row">
-        <select id="sugarType" style="flex:1;">
-          <option value="none" data-g="0">Şekersiz (0 g)</option>
-          <option value="kup" data-g="2">Küp Şeker (1 adet = 2 g)</option>
-          <option value="toz" data-g="4">Toz Şeker (1 çay kaşığı = 4 g)</option>
-        </select>
-        <select id="sugarCount" style="width:135px;">
-          <option value="0" selected>0 adet/kaşık</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field" id="oilBox">
-      <label>Pişirme Yağı / Sos Katmanı (Opsiyonel)</label>
-      <div class="row">
-        <select id="oilType" style="flex:1;">
-          <option value="none" data-kcal="0" data-f="0" data-sat="0">Yok (0 g)</option>
-          <option value="zeytinyagi" data-kcal="8.84" data-f="1" data-sat="0.14">Zeytinyağı</option>
-          <option value="aycicek" data-kcal="8.84" data-f="1" data-sat="0.10">Ayçiçek Yağı</option>
-          <option value="tereyagi" data-kcal="7.17" data-f="0.81" data-sat="0.51">Tereyağı</option>
-        </select>
-        <select id="oilGrams" style="width:135px;">
-          <option value="0" selected>0 g</option>
-          <option value="5">5 g</option>
-          <option value="10">10 g</option>
-          <option value="15">15 g</option>
-          <option value="20">20 g</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="macro-box" id="previewMacro"></div>
-    <div class="row">
-      <button class="primary" style="flex:1;" id="addFoodBtn">Listeye Ekle</button>
-      <button id="saveFavBtn">Favoriye Kaydet</button>
-    </div>
-
-    <details>
-      <summary>+ Manuel Ürün / Öğün Ekle</summary>
-      <div class="row" style="margin-top:8px;">
-        <input type="text" id="mName" placeholder="Ürün adı" style="flex:2;" />
-        <input type="number" id="mKcal" placeholder="kcal" style="width:90px;" />
-      </div>
-      <div class="row" style="margin-top:6px;">
-        <input type="number" id="mP" placeholder="P (g)" step="0.1" style="flex:1;" />
-        <input type="number" id="mC" placeholder="K (g)" step="0.1" style="flex:1;" />
-        <input type="number" id="mF" placeholder="Y (g)" step="0.1" style="flex:1;" />
-        <input type="number" id="mFiber" placeholder="Lif (g)" step="0.1" style="flex:1;" />
-        <button class="primary" id="addManualBtn">Ekle</button>
-      </div>
-    </details>
-
-    <div style="margin-top:14px;">
-      <strong>Bugün Eklenenler</strong>
-      <div id="foodList"></div>
-    </div>
-  </div>
-
-  <!-- WORKOUT -->
-  <div class="card" id="tab-workout" style="display:none;">
-    <div class="field">
-      <label>Antrenman Türü</label>
-      <select id="workoutType">
-        <option value="dumbbell" data-met="4.8">Ev Dumbbell Hipertrofi</option>
-        <option value="fullbody" data-met="5.0">Full Body Dumbbell</option>
-        <option value="hiit" data-met="8.5">HIIT Kardiyo</option>
-        <option value="salsa" data-met="6.5">Salsa / Dans</option>
+    <div id="ctrlPlate" class="hidden">
+      <label>3. Porsiyon / Tabak Seçimi</label>
+      <select id="plateSelect" onchange="calcMacro()">
+        <option value="0.5">Yarım Tabak / 0.5 Porsiyon</option>
+        <option value="1" selected>1 Normal Tabak / Porsiyon</option>
+        <option value="1.5">1.5 Tabak / Büyük Porsiyon</option>
+        <option value="2">2 Tabak / Duble Porsiyon</option>
       </select>
     </div>
+
+    <div id="ctrlPortion" class="hidden">
+      <label id="portionLabel">3. Adet</label>
+      <input type="number" id="portionInput" value="1" min="0.5" step="0.5" oninput="calcMacro()">
+    </div>
+
+    <div id="ctrlCup" class="hidden">
+      <label>3. Bardak / Kap Seçimi</label>
+      <select id="cupSelect" onchange="calcMacro()">
+        <option value="100">Türk Kahvesi / Küçük Fincan (100 ml)</option>
+        <option value="150">İnce Belli Çay Bardağı (150 ml)</option>
+        <option value="200" selected>Su Bardağı (200 ml)</option>
+        <option value="250">Kupa / Büyük Bardak (250 ml)</option>
+        <option value="330">Kutu / Şişe (330 ml)</option>
+        <option value="500">Büyük Şişe (500 ml)</option>
+      </select>
+    </div>
+
+    <div id="ctrlSugar" class="hidden">
+      <label>Şeker Ekleme (Otomatik Hesap)</label>
+      <select id="sugarSelect" onchange="calcMacro()">
+        <option value="0">Şekersiz</option>
+        <option value="1">1 Küp / Tatlı Kaşığı (+16 kcal, 4g karb)</option>
+        <option value="2">2 Küp / Tatlı Kaşığı (+32 kcal, 8g karb)</option>
+        <option value="3">3 Küp / Tatlı Kaşığı (+48 kcal, 12g karb)</option>
+      </select>
+    </div>
+
+    <div id="ctrlOil">
+      <label>Pişirme Yağı / Sos Katmanı (Opsiyonel)</label>
+      <select id="oilSelect" onchange="calcMacro()">
+        <option value="0">Yok / Sade</option>
+        <option value="5">1 Tatlı Kaşığı Zeytinyağı (5g | +44 kcal)</option>
+        <option value="10">1 Yemek Kaşığı Zeytinyağı (10g | +88 kcal)</option>
+        <option value="15">1.5 Yemek Kaşığı Zeytinyağı (15g | +132 kcal)</option>
+        <option value="5b">1 Tatlı Kaşığı Tereyağı (5g | +36 kcal)</option>
+        <option value="10b">1 Yemek Kaşığı Tereyağı (10g | +72 kcal)</option>
+      </select>
+    </div>
+
+    <div class="preview" id="macroPreview"></div>
+
+    <div class="row" style="margin-top:10px;">
+      <button class="btn btn-blue" onclick="addFoodLog()">+ Öğüne Ekle</button>
+      <button class="btn" style="flex:0 0 auto;" onclick="addFavorite()">⭐ Fav</button>
+    </div>
+  </div>
+
+  <!-- WORKOUT SEKMESİ -->
+  <div id="tab-workout" class="card hidden no-print">
+    <b style="font-size:13.5px;">Antrenman Kaydı</b>
+    <label>Antrenman Türü</label>
+    <select id="woType">
+      <option value="Dumbbell Güç / Hipertrofi|6.0">Dumbbell Güç / Hipertrofi</option>
+      <option value="Göğüs + Omuz|5.8">Göğüs + Omuz</option>
+      <option value="Sırt + Biceps|5.8">Sırt + Biceps</option>
+      <option value="Bacak|6.5">Bacak</option>
+      <option value="Karın / Core|4.5">Karın / Core</option>
+      <option value="HIIT / Kardiyo|9.0">HIIT / Kardiyo</option>
+      <option value="Hızlı Yürüyüş|4.2">Hızlı Yürüyüş</option>
+    </select>
+    <label>Süre (Dakika)</label>
+    <input type="number" id="woMin" value="40" min="5" step="5">
+    <button class="btn btn-blue" style="width:100%;margin-top:12px;" onclick="addWorkout()">+ Antrenman Ekle</button>
+  </div>
+
+  <!-- ADIM SEKMESİ -->
+  <div id="tab-steps" class="card hidden no-print">
+    <b style="font-size:13.5px;">Günlük Adım Sayısı</b>
+    <label>Toplam Adım</label>
+    <input type="number" id="stepsInput" value="8000" min="0" step="100">
+    <button class="btn btn-blue" style="width:100%;margin-top:12px;" onclick="saveSteps()">Adımı Kaydet</button>
+    <div id="stepsInfo" class="preview">1 adım ≈ 0.04 kcal yakım</div>
+  </div>
+
+  <!-- SU SEKMESİ -->
+  <div id="tab-water" class="card hidden no-print">
+    <b style="font-size:13.5px;">Su & Sıvı Ekle</b>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" onclick="addWater(200)">+200 ml</button>
+      <button class="btn" onclick="addWater(330)">+330 ml</button>
+      <button class="btn" onclick="addWater(500)">+500 ml</button>
+    </div>
+    <label>Özel Miktar (ml)</label>
     <div class="row">
-      <div class="field" style="flex:1;"><label>Süre (dk)</label><input type="number" id="workoutMin" value="40" min="5" /></div>
-      <div class="field" style="flex:1;"><label>Kilo (kg)</label><input type="number" id="workoutKg" value="71" min="35" /></div>
+      <input type="number" id="waterCustom" value="250" min="50" step="50">
+      <button class="btn btn-blue" style="flex:0 0 auto;" onclick="addWater(Number(document.getElementById('waterCustom').value))">Ekle</button>
     </div>
-    <button class="primary" style="width:100%;" id="addWorkoutBtn">Workout Kaydet</button>
-    <div id="workoutList" style="margin-top:10px;"></div>
   </div>
 
-  <!-- ADIM -->
-  <div class="card" id="tab-adim" style="display:none;">
-    <div class="field">
-      <label>Günlük Adım</label>
-      <div class="row">
-        <input type="number" id="stepInput" value="15000" min="0" step="100" style="flex:1;" />
-        <button class="primary" id="saveStepBtn">Kaydet</button>
-      </div>
-    </div>
-    <div class="macro-box">Adımdan Yakılan Tahmini Kalori: <strong id="stepKcalText">0 kcal</strong></div>
-  </div>
-
-  <!-- SU & SIVI -->
-  <div class="card" id="tab-sivi" style="display:none;">
-    <h3 style="margin:0 0 8px 0;">Günlük Su & Sıvı Takibi</h3>
+  <!-- TARTIM SEKMESİ -->
+  <div id="tab-weight" class="card hidden no-print">
+    <b style="font-size:13.5px;">Tartım Kaydı</b>
+    <label>Güncel Kilo (kg)</label>
     <div class="row">
-      <button onclick="addWater(200)">+200 ml Su</button>
-      <button onclick="addWater(250)">+250 ml Bardak</button>
-      <button onclick="addWater(500)">+500 ml Şişe</button>
-      <button onclick="addWater(100)">+100 ml Çay</button>
+      <input type="number" id="weightInput" step="0.1" placeholder="Örn: 71.2">
+      <button class="btn btn-blue" style="flex:0 0 auto;" onclick="addWeight()">Kaydet</button>
     </div>
-    <div class="macro-box" style="margin-top:10px;">
-      Bugünkü Toplam Sıvı: <strong id="waterTotalText">0 ml</strong>
-    </div>
+    <div id="weightList" style="margin-top:10px;"></div>
   </div>
 
-  <!-- 12 GÜNLÜK TARTIM -->
-  <div class="card" id="tab-kilo" style="display:none;">
-    <h3 style="margin:0 0 8px 0;">12 Günde Bir Tartım (Sadece Kilo)</h3>
-    <div class="row">
-      <input type="number" id="weighKgInput" step="0.1" placeholder="Kilo (kg)" style="flex:1;" />
-      <input type="number" id="targetKgInput" step="0.1" value="68" placeholder="Hedef (kg)" style="width:120px;" />
-      <button class="primary" id="addWeighBtn">Tartım Ekle</button>
-    </div>
-    <div class="macro-box" id="weighSummary" style="margin-top:10px;">Henüz tartım yok.</div>
-    <div id="weighList"></div>
-  </div>
-
-  <!-- FAVORİLER -->
-  <div class="card" id="tab-favori" style="display:none;">
-    <h3 style="margin:0 0 8px 0;">Favori Öğünler</h3>
-    <div class="muted">Yemek sekmesinden "Favoriye Kaydet" ile ekleyebilir veya tek tıkla bugüne atabilirsin.</div>
+  <!-- FAVORİLER SEKMESİ -->
+  <div id="tab-fav" class="card hidden no-print">
+    <b style="font-size:13.5px;">Favori Öğünler</b>
     <div id="favList" style="margin-top:8px;"></div>
   </div>
 
-  <!-- ÖZET -->
+  <!-- GÜNÜN KAYITLARI -->
   <div class="card">
-    <h3 style="margin:0 0 10px 0;">Seçili Günün Özeti</h3>
-    <div class="summary-grid">
-      <div class="stat"><div class="val" id="sumIntake">0</div><div class="lbl">Alınan Kalori</div></div>
-      <div class="stat"><div class="val" id="sumBurned" style="color:#4ade80;">0</div><div class="lbl">Yakılan (Adım + Workout)</div></div>
-      <div class="stat"><div class="val" id="sumNet" style="color:#60a5fa;">0</div><div class="lbl">Net Kalori</div></div>
-      <div class="stat"><div class="val" id="sumProtein">0g</div><div class="lbl">Protein</div></div>
-    </div>
-    <div class="breakdown">
-      <span>Adım Yakımı: <strong id="bdStep">0 kcal</strong></span>
-      <span>Workout Yakımı: <strong id="bdWorkout">0 kcal</strong></span>
-      <span>Karb: <strong id="bdCarb">0g</strong> · Yağ: <strong id="bdFat">0g</strong> · Lif: <strong id="bdFiber">0g</strong></span>
-    </div>
+    <b style="font-size:13.5px;">Günün Kayıtları</b>
+    <div id="logList" style="margin-top:8px;"></div>
   </div>
+
 </div>
 
 <script>
@@ -278,670 +295,591 @@ const JSONBIN_CONFIG = {
   apiKey: '$2a$10$Uqf80T9K.8KjRHo8SM3uWeWpVd/.x6Xh3AmbCHuqnP7pRyL2Nz2R6'
 };
 
+const STORAGE_KEY = 'kuzen_fit_v5';
+
 const CATEGORIES = [
-  { id: 'kahvalti', label: 'Kahvaltı' },
-  { id: 'ekmek', label: 'Ekmek' },
-  { id: 'bakliyat', label: 'Bakliyat' },
-  { id: 'corba', label: 'Çorba' },
-  { id: 'ana_yemek', label: 'Ana Yemek' },
-  { id: 'firin', label: 'Fırın Yemekleri' },
-  { id: 'makarna_manti', label: 'Makarna & Mantı' },
-  { id: 'balik', label: 'Balık' },
-  { id: 'salata', label: 'Salata' },
-  { id: 'fast_food', label: 'Fast Food & Kebap' },
-  { id: 'tatli', label: 'Tatlılar' },
-  { id: 'meyve', label: 'Meyve' },
-  { id: 'sos', label: 'Sos & Sürülebilir' },
-  { id: 'icecek', label: 'İçecek & Kahve' },
-  { id: 'atistirmalik', label: 'Atıştırmalık' },
-  { id: 'kuruyemis', label: 'Kuruyemiş' },
-  { id: 'cikolata_gofret', label: 'Çikolata & Gofret' },
-  { id: 'et_sarkuteri', label: 'Et & Şarküteri' }
+  { id:'kahvalti', name:'Kahvaltı' },
+  { id:'ekmek', name:'Ekmek' },
+  { id:'bakliyat', name:'Bakliyat' },
+  { id:'corba', name:'Çorba' },
+  { id:'anayemek', name:'Ana Yemek' },
+  { id:'firin', name:'Fırın Yemekleri' },
+  { id:'makarna', name:'Makarna & Mantı' },
+  { id:'balik', name:'Balık' },
+  { id:'salata', name:'Salata' },
+  { id:'fastfood', name:'Fast Food & Kebap' },
+  { id:'tatli', name:'Tatlılar' },
+  { id:'meyve', name:'Meyve' },
+  { id:'sos', name:'Sos & Sürülebilir' },
+  { id:'icecek', name:'İçecek & Kahve' },
+  { id:'atistirmalik', name:'Atıştırmalık' },
+  { id:'kuruyemis', name:'Kuruyemiş' },
+  { id:'cikolata', name:'Çikolata & Gofret' },
+  { id:'et', name:'Et & Şarküteri' }
 ];
 
 const SUBCATS = {
-  kahvalti: ['Peynir', 'Zeytin', 'Yumurta', 'Şarküteri', 'Bal/Kaymak'],
-  balik: ['Tava - Mısır Unlu', 'Tava - Mısır Unsuz', 'Izgara / Fırın', 'Buğulama / Diğer', 'Konserve (104g)'],
-  tatli: ['Şerbetli', 'Sütlü & Puding', 'Pasta, Kek & Kurabiye', 'Soğuk'],
-  meyve: ['Narenciye', 'Çekirdekli', 'Yumuşak / Kabuklu', 'Kavun, Karpuz & Üzüm', 'Tropikal & Egzotik', 'Orman & Dut']
+  kahvalti: ['Peynir','Zeytin','Yumurta','Şarküteri','Bal/Kaymak'],
+  tatli: ['Şerbetli','Sütlü','Hamur & Pasta','Geleneksel','Dondurma'],
+  atistirmalik: ['Cips','Kraker & Tuzlu','Kuru Meyve','Patlak & Diğer'],
+  cikolata: ['Tablet Çikolata','Bar & Dolgulu','Gofret','Draje & Kaplı'],
+  kuruyemis: ['Çiğ','Kavrulmuş & Tuzlu','Çekirdek & Leblebi','Özel & Diğer','Karışık'],
+  et: ['Tavuk & Hindi','Dana','Kuzu','Sucuk & Sosis & Şarküteri'],
+  balik: ['Tava (Mısır Unlu)','Tava (Unsuz)','Izgara / Fırın','Buğulama','Konserve'],
+  fastfood: ['Kebap & Dürüm','Burger & Pizza','Tost & Sandviç']
 };
 
 const FOODS = [
-  // KAHVALTI -> PEYNİR
-  { id: 'p_kaanlar', cat: 'kahvalti', subCat: 'Peynir', name: 'Kaanlar Az Yağlı Beyaz Peynir', mode: 'gram', base: 100, kcal: 175, p: 18, c: 2, f: 10, satF: 6.5, fiber: 0 },
-  { id: 'p_ezine', cat: 'kahvalti', subCat: 'Peynir', name: 'Tam Yağlı Beyaz Peynir (Ezine/Klasik)', mode: 'gram', base: 100, kcal: 290, p: 17, c: 2, f: 24, satF: 16, fiber: 0 },
-  { id: 'p_diyet', cat: 'kahvalti', subCat: 'Peynir', name: 'Az Tuzlu / Diyet Beyaz Peynir', mode: 'gram', base: 100, kcal: 160, p: 17, c: 2, f: 9, satF: 5.8, fiber: 0 },
-  { id: 'p_keci', cat: 'kahvalti', subCat: 'Peynir', name: 'Keçi Beyaz Peyniri', mode: 'gram', base: 100, kcal: 265, p: 17, c: 2, f: 21, satF: 14, fiber: 0 },
-  { id: 'p_koyun', cat: 'kahvalti', subCat: 'Peynir', name: 'Koyun / Karışık Beyaz Peynir', mode: 'gram', base: 100, kcal: 280, p: 17, c: 2, f: 23, satF: 15, fiber: 0 },
-  { id: 'p_suzme', cat: 'kahvalti', subCat: 'Peynir', name: 'Süzme Beyaz Peynir (Pınar vb.)', mode: 'gram', base: 100, kcal: 245, p: 14, c: 3, f: 19, satF: 12, fiber: 0 },
-  { id: 'p_lor', cat: 'kahvalti', subCat: 'Peynir', name: 'Peyness / Tazen Fit Lor Peyniri', mode: 'gram', base: 100, kcal: 96, p: 17.5, c: 3.5, f: 1.2, satF: 0.7, fiber: 0 },
-  { id: 'p_ricotta', cat: 'kahvalti', subCat: 'Peynir', name: 'Ricotta Peyniri', mode: 'gram', base: 100, kcal: 155, p: 11, c: 4, f: 10.5, satF: 6.8, fiber: 0 },
-  { id: 'p_cottage', cat: 'kahvalti', subCat: 'Peynir', name: 'Cottage Cheese / Çökelek', mode: 'gram', base: 100, kcal: 105, p: 13, c: 3.5, f: 4, satF: 2.5, fiber: 0 },
-  { id: 'p_labne', cat: 'kahvalti', subCat: 'Peynir', name: 'Labne / Klasik Krem Peynir', mode: 'gram', base: 100, kcal: 265, p: 6, c: 4, f: 25, satF: 16, fiber: 0 },
-  { id: 'p_otlu_krem', cat: 'kahvalti', subCat: 'Peynir', name: 'Otlu / Zeytinli / Kapya Krem Peynir', mode: 'gram', base: 100, kcal: 245, p: 6.5, c: 5, f: 22, satF: 14, fiber: 0.5 },
-  { id: 'p_taze_kasar', cat: 'kahvalti', subCat: 'Peynir', name: 'Taze Kaşar Peyniri', mode: 'gram', base: 100, kcal: 350, p: 24, c: 1.5, f: 28, satF: 18, fiber: 0 },
-  { id: 'p_eski_kasar', cat: 'kahvalti', subCat: 'Peynir', name: 'Eski Kaşar / Kars Gravyeri', mode: 'gram', base: 100, kcal: 385, p: 26, c: 1.5, f: 31, satF: 20, fiber: 0 },
-  { id: 'p_tulum', cat: 'kahvalti', subCat: 'Peynir', name: 'Tulum / Mihaliç / Küflü Peynir', mode: 'gram', base: 100, kcal: 365, p: 24, c: 1.5, f: 29, satF: 19, fiber: 0 },
-  { id: 'p_hellim', cat: 'kahvalti', subCat: 'Peynir', name: 'Hellim Peyniri', mode: 'gram', base: 100, kcal: 320, p: 22, c: 2, f: 25, satF: 16, fiber: 0 },
-  { id: 'p_cecil', cat: 'kahvalti', subCat: 'Peynir', name: 'Çeçil / Dil / Örgü Peyniri', mode: 'gram', base: 100, kcal: 285, p: 23, c: 2, f: 20, satF: 13, fiber: 0 },
-  { id: 'p_mozzarella', cat: 'kahvalti', subCat: 'Peynir', name: 'Taze Mozzarella / Burrata', mode: 'gram', base: 100, kcal: 280, p: 20, c: 2.2, f: 21, satF: 13, fiber: 0 },
-  { id: 'p_cheddar', cat: 'kahvalti', subCat: 'Peynir', name: 'Cheddar / Gouda / Edam / Emmental', mode: 'gram', base: 100, kcal: 390, p: 25, c: 1.5, f: 31, satF: 20, fiber: 0 },
-
-  // KAHVALTI -> ZEYTİN
-  { id: 'z_gemlik', cat: 'kahvalti', subCat: 'Zeytin', name: 'Gemlik / Yağlı Sele Siyah Zeytin (1 adet ~4g)', mode: 'portion', label: 'Adet', base: 1, kcal: 11, p: 0.1, c: 0.2, f: 1.1, satF: 0.18, fiber: 0.1 },
-  { id: 'z_kuru_sele', cat: 'kahvalti', subCat: 'Zeytin', name: 'Kuru Sele Siyah Zeytin (1 adet ~4g)', mode: 'portion', label: 'Adet', base: 1, kcal: 13, p: 0.1, c: 0.2, f: 1.3, satF: 0.2, fiber: 0.2 },
-  { id: 'z_kalamata', cat: 'kahvalti', subCat: 'Zeytin', name: 'Kalamata / Çizik / Marine Siyah (1 adet ~4g)', mode: 'portion', label: 'Adet', base: 1, kcal: 10, p: 0.1, c: 0.2, f: 1.0, satF: 0.16, fiber: 0.1 },
-  { id: 'z_yesil_kirma', cat: 'kahvalti', subCat: 'Zeytin', name: 'Edremit / Kırma Yeşil Zeytin (1 adet ~4g)', mode: 'portion', label: 'Adet', base: 1, kcal: 6, p: 0.05, c: 0.1, f: 0.6, satF: 0.1, fiber: 0.1 },
-  { id: 'z_yesil_izgara', cat: 'kahvalti', subCat: 'Zeytin', name: 'Izgara / Çizik Yeşil Zeytin (1 adet ~4g)', mode: 'portion', label: 'Adet', base: 1, kcal: 7, p: 0.05, c: 0.1, f: 0.7, satF: 0.11, fiber: 0.1 },
-  { id: 'z_dolgulu', cat: 'kahvalti', subCat: 'Zeytin', name: 'Biber / Badem / Sarımsak / Peynir Dolgulu (1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 8, p: 0.1, c: 0.3, f: 0.7, satF: 0.12, fiber: 0.1 },
-  { id: 'z_salata', cat: 'kahvalti', subCat: 'Zeytin', name: 'Karışık Zeytin Salatası (Mantar, Mısır, Kuru Domates)', mode: 'gram', base: 100, kcal: 185, p: 2, c: 6, f: 17, satF: 2.5, fiber: 2.5 },
-  { id: 'z_ezme', cat: 'kahvalti', subCat: 'Zeytin', name: 'Siyah / Yeşil Zeytin Ezmesi', mode: 'gram', base: 30, kcal: 65, p: 0.5, c: 1.2, f: 6.5, satF: 0.9, fiber: 0.8 },
-
-  // KAHVALTI -> YUMURTA
-  { id: 'y_haslanmis', cat: 'kahvalti', subCat: 'Yumurta', name: 'Haşlanmış Yumurta (Rafadan/Kayısı/Katı, 1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 78, p: 6.3, c: 0.6, f: 5.3, satF: 1.6, fiber: 0 },
-  { id: 'y_sahanda', cat: 'kahvalti', subCat: 'Yumurta', name: 'Sahanda Yumurta (Sade/Tereyağlı, 1 porsiyon)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 185, p: 12.6, c: 1.2, f: 14.5, satF: 5.1, fiber: 0 },
-  { id: 'y_omlet', cat: 'kahvalti', subCat: 'Yumurta', name: 'Omlet (Peynirli/Kaşarlı/Sebzeli/Mantarlı)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 245, p: 17, c: 2.5, f: 18, satF: 6.5, fiber: 0.5 },
-  { id: 'y_patatesli', cat: 'kahvalti', subCat: 'Yumurta', name: 'Patatesli Yumurta (Kavrulmuş Patatesli)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 340, p: 14, c: 26, f: 19.5, satF: 5.5, fiber: 2.5 },
-  { id: 'y_menemen', cat: 'kahvalti', subCat: 'Yumurta', name: 'Menemen (Klasik/Soğanlı/Peynirli)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 290, p: 14, c: 12, f: 20, satF: 5.5, fiber: 2.5 },
-  { id: 'y_sucuklu', cat: 'kahvalti', subCat: 'Yumurta', name: 'Sucuklu Yumurta / Sucuklu Menemen', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 390, p: 20, c: 2.5, f: 33, satF: 12.5, fiber: 0 },
-  { id: 'y_kavurmali', cat: 'kahvalti', subCat: 'Yumurta', name: 'Kavurmalı Yumurta', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 420, p: 26, c: 1.5, f: 34, satF: 14, fiber: 0 },
-  { id: 'y_pastirmali', cat: 'kahvalti', subCat: 'Yumurta', name: 'Pastırmalı Yumurta', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 310, p: 25, c: 1.5, f: 22, satF: 8.5, fiber: 0 },
-  { id: 'y_kiymali', cat: 'kahvalti', subCat: 'Yumurta', name: 'Kıymalı Yumurta', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 345, p: 24, c: 2, f: 26, satF: 9.8, fiber: 0 },
-  { id: 'y_ispanakli', cat: 'kahvalti', subCat: 'Yumurta', name: 'Ispanaklı / Pazılı Yumurta', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 215, p: 15, c: 4.5, f: 15, satF: 4.8, fiber: 2.5 },
-  { id: 'y_cilbir', cat: 'kahvalti', subCat: 'Yumurta', name: 'Çılbır (Yoğurtlu & Tereyağlı)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 310, p: 17, c: 7.5, f: 23, satF: 10.5, fiber: 0 },
-  { id: 'y_kuymak', cat: 'kahvalti', subCat: 'Yumurta', name: 'Kuymak / Mıhlama', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 470, p: 16, c: 19, f: 37, satF: 21, fiber: 1.2 },
-  { id: 'y_ekmekli', cat: 'kahvalti', subCat: 'Yumurta', name: 'Yumurtalı Ekmek (1 dilim)', mode: 'portion', label: 'Dilim', base: 1, kcal: 165, p: 6.2, c: 16, f: 8.5, satF: 2.2, fiber: 1.2 },
-  { id: 'y_scrambled', cat: 'kahvalti', subCat: 'Yumurta', name: 'Çırpılmış Yumurta (Scrambled)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 210, p: 13.5, c: 1.8, f: 16.5, satF: 5.8, fiber: 0 },
-
-  // KAHVALTI -> ŞARKÜTERİ (ET & ŞARKÜTERİ'DEN AYRI)
-  { id: 'ks_hindi', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Füme Hindi Göğsü (Namet Yüksek Proteinli vb.)', mode: 'gram', base: 100, kcal: 105, p: 21, c: 1, f: 1.8, satF: 0.5, fiber: 0 },
-  { id: 'ks_tavuk', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Füme Tavuk Göğsü / Tavuk Füme', mode: 'gram', base: 100, kcal: 112, p: 22, c: 1.2, f: 2.1, satF: 0.6, fiber: 0 },
-  { id: 'ks_pastirma', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Pastırma (Kayseri / Çemensiz / Dilimli)', mode: 'gram', base: 50, kcal: 125, p: 18, c: 1, f: 5.2, satF: 2.1, fiber: 0 },
-  { id: 'ks_salam_dana', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Salam (Dana / Fıstıklı / Macar Tip)', mode: 'gram', base: 100, kcal: 265, p: 14, c: 2, f: 22, satF: 8.5, fiber: 0 },
-  { id: 'ks_salam_pilic', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Salam (Piliç / Hindi)', mode: 'gram', base: 100, kcal: 210, p: 14, c: 3, f: 15.5, satF: 4.5, fiber: 0 },
-  { id: 'ks_kavurma', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Kahvaltılık Kavurma (Dana / Kuzu)', mode: 'gram', base: 100, kcal: 345, p: 24, c: 0, f: 27, satF: 12, fiber: 0 },
-  { id: 'ks_roastbeef', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Füme Et / Roast Beef / Dana Jambon', mode: 'gram', base: 100, kcal: 145, p: 24, c: 1, f: 4.8, satF: 1.8, fiber: 0 },
-  { id: 'ks_dil', cat: 'kahvalti', subCat: 'Şarküteri', name: 'Dana Dil Füme', mode: 'gram', base: 100, kcal: 215, p: 19, c: 0.5, f: 15, satF: 6.2, fiber: 0 },
-
-  // KAHVALTI -> BAL/KAYMAK
-  { id: 'bk_bal', cat: 'kahvalti', subCat: 'Bal/Kaymak', name: 'Çiçek / Çam Balı (1 tatlı kaşığı ~10g)', mode: 'portion', label: 'Kaşık', base: 1, kcal: 30, p: 0, c: 8.2, f: 0, satF: 0, fiber: 0 },
-  { id: 'bk_kaymak', cat: 'kahvalti', subCat: 'Bal/Kaymak', name: 'Kaymak', mode: 'gram', base: 30, kcal: 175, p: 0.6, c: 1, f: 19, satF: 12.5, fiber: 0 },
-  { id: 'bk_recel', cat: 'kahvalti', subCat: 'Bal/Kaymak', name: 'Reçel / Marmelat (1 tatlı kaşığı ~15g)', mode: 'portion', label: 'Kaşık', base: 1, kcal: 42, p: 0.1, c: 10.5, f: 0, satF: 0, fiber: 0.2 },
-  { id: 'bk_tahin_pekmez', cat: 'kahvalti', subCat: 'Bal/Kaymak', name: 'Tahin & Pekmez Karışımı (1 yemek kaşığı ~25g)', mode: 'portion', label: 'Kaşık', base: 1, kcal: 110, p: 2.4, c: 11, f: 6.2, satF: 0.9, fiber: 1 },
+  // KAHVALTI
+  { cat:'kahvalti', sub:'Peynir', name:'Kaanlar Az Yağlı Beyaz Peynir', mode:'gram', base:100, kcal:210, p:18, c:2, f:14, satF:9, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Tam Yağlı Beyaz Peynir', mode:'gram', base:100, kcal:289, p:16, c:1.5, f:24, satF:15, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Lor Peyniri (Peyness/Tazen)', mode:'gram', base:100, kcal:85, p:14, c:3, f:1.5, satF:1, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Kaşar Peyniri', mode:'gram', base:100, kcal:345, p:25, c:1.5, f:27, satF:17, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Labne Peyniri', mode:'gram', base:100, kcal:200, p:5, c:4, f:18, satF:11, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Süzme Peynir', mode:'gram', base:100, kcal:230, p:13, c:2, f:19, satF:12, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Tulum Peyniri', mode:'gram', base:100, kcal:350, p:21, c:1, f:29, satF:18, fiber:0 },
+  { cat:'kahvalti', sub:'Peynir', name:'Cheddar Peyniri', mode:'gram', base:100, kcal:403, p:25, c:1.3, f:33, satF:21, fiber:0 },
+  { cat:'kahvalti', sub:'Zeytin', name:'Siyah Zeytin (yenilebilir)', mode:'gram', base:100, kcal:205, p:1.5, c:3.8, f:21, satF:2.8, fiber:3 },
+  { cat:'kahvalti', sub:'Zeytin', name:'Yeşil Zeytin (yenilebilir)', mode:'gram', base:100, kcal:145, p:1, c:3.8, f:15, satF:2, fiber:3.3 },
+  { cat:'kahvalti', sub:'Yumurta', name:'Haşlanmış Yumurta (1 Adet L)', mode:'portion', base:1, kcal:78, p:6.3, c:0.6, f:5.3, satF:1.6, fiber:0 },
+  { cat:'kahvalti', sub:'Yumurta', name:'Sahanda Yumurta (1 Adet)', mode:'portion', base:1, kcal:92, p:6.3, c:0.6, f:7, satF:2.2, fiber:0 },
+  { cat:'kahvalti', sub:'Yumurta', name:'Menemen (1 Tabak)', mode:'plate', base:1, kcal:220, p:11, c:9, f:16, satF:4.5, fiber:2 },
+  { cat:'kahvalti', sub:'Şarküteri', name:'Namet Hindi Füme', mode:'gram', base:100, kcal:108, p:18, c:2, f:3, satF:1, fiber:0 },
+  { cat:'kahvalti', sub:'Şarküteri', name:'Dana Jambon', mode:'gram', base:100, kcal:130, p:18, c:1.5, f:5.5, satF:2, fiber:0 },
+  { cat:'kahvalti', sub:'Şarküteri', name:'Dana Sucuk (ızgara/pişmiş)', mode:'gram', base:100, kcal:340, p:18, c:2, f:29, satF:12, fiber:0 },
+  { cat:'kahvalti', sub:'Şarküteri', name:'Pastırma (çemensiz)', mode:'gram', base:100, kcal:250, p:30, c:1, f:14, satF:6, fiber:0 },
+  { cat:'kahvalti', sub:'Bal/Kaymak', name:'Çiçek/Çam Balı', mode:'gram', base:100, kcal:304, p:0.3, c:82, f:0, satF:0, fiber:0.2 },
+  { cat:'kahvalti', sub:'Bal/Kaymak', name:'Kaymak', mode:'gram', base:100, kcal:580, p:2, c:3, f:62, satF:38, fiber:0 },
+  { cat:'kahvalti', sub:'Bal/Kaymak', name:'Tahin Pekmez Karışımı', mode:'gram', base:100, kcal:440, p:8.5, c:42, f:27, satF:4, fiber:4 },
 
   // EKMEK
-  { id: 'e_esmer', cat: 'ekmek', name: 'Esmer Ekmek (Tam Buğday/Tahıllı Fırın)', mode: 'gram', base: 100, kcal: 245, p: 9, c: 46, f: 2.2, satF: 0.4, fiber: 5.5 },
-  { id: 'e_beyaz', cat: 'ekmek', name: 'Beyaz Ekmek / Somun', mode: 'gram', base: 100, kcal: 266, p: 8.8, c: 51, f: 3.2, satF: 0.7, fiber: 2.4 },
-  { id: 'e_tambugday', cat: 'ekmek', name: 'Tam Buğday Ekmek', mode: 'gram', base: 100, kcal: 247, p: 9.5, c: 46, f: 2.5, satF: 0.5, fiber: 6.5 },
-  { id: 'e_tamtahil', cat: 'ekmek', name: 'Tam Tahıllı / Çok Tahıllı Ekmek', mode: 'gram', base: 100, kcal: 252, p: 10, c: 44, f: 3.4, satF: 0.6, fiber: 7.8 },
-  { id: 'e_cavdar', cat: 'ekmek', name: 'Çavdar Ekmeği', mode: 'gram', base: 100, kcal: 250, p: 9, c: 45, f: 3.3, satF: 0.6, fiber: 7.5 },
-  { id: 'e_uno_tam', cat: 'ekmek', name: 'Uno Paketli — Tam Buğday / Kepek', mode: 'gram', base: 100, kcal: 240, p: 9.2, c: 44, f: 2.6, satF: 0.5, fiber: 6.8 },
-  { id: 'e_uno_beyaz', cat: 'ekmek', name: 'Uno Paketli — Beyaz / Sandviç', mode: 'gram', base: 100, kcal: 262, p: 8.5, c: 50, f: 3.0, satF: 0.6, fiber: 2.5 },
-  { id: 'e_lavas', cat: 'ekmek', name: 'Lavaş (1 adet ~65g)', mode: 'portion', label: 'Adet', base: 1, kcal: 185, p: 5.5, c: 36, f: 1.8, satF: 0.4, fiber: 2 },
-  { id: 'e_bazlama', cat: 'ekmek', name: 'Bazlama / Pide (1 adet ~180g)', mode: 'portion', label: 'Adet', base: 1, kcal: 480, p: 14, c: 96, f: 4.5, satF: 0.9, fiber: 4 },
-  { id: 'e_simit', cat: 'ekmek', name: 'Simit (1 adet ~100g)', mode: 'portion', label: 'Adet', base: 1, kcal: 310, p: 9.5, c: 55, f: 6.5, satF: 1.2, fiber: 3 },
-  { id: 'e_acma_pogaca', cat: 'ekmek', name: 'Açma / Poğaça (1 adet ~90g)', mode: 'portion', label: 'Adet', base: 1, kcal: 335, p: 7, c: 42, f: 15.5, satF: 7.5, fiber: 2 },
+  { cat:'ekmek', name:'Tam Buğday / Esmer Ekmek', mode:'gram', base:100, kcal:247, p:9, c:44, f:3.5, satF:0.7, fiber:6.8 },
+  { cat:'ekmek', name:'Beyaz Ekmek', mode:'gram', base:100, kcal:265, p:8.5, c:51, f:2.5, satF:0.6, fiber:2.4 },
+  { cat:'ekmek', name:'Çavdar Ekmeği', mode:'gram', base:100, kcal:259, p:8.5, c:48, f:3.3, satF:0.6, fiber:5.8 },
+  { cat:'ekmek', name:'Ekşi Mayalı Ekmek', mode:'gram', base:100, kcal:255, p:9, c:49, f:2, satF:0.4, fiber:3.5 },
+  { cat:'ekmek', name:'Simit (1 Adet ~100g)', mode:'portion', base:1, kcal:320, p:10, c:58, f:6, satF:1.2, fiber:3.5 },
+  { cat:'ekmek', name:'Poğaça Peynirli (1 Adet)', mode:'portion', base:1, kcal:280, p:7, c:32, f:14, satF:6, fiber:1.5 },
+  { cat:'ekmek', name:'Lavaş (1 Adet Orta)', mode:'portion', base:1, kcal:170, p:5, c:32, f:2, satF:0.4, fiber:1.8 },
 
-  // BAKLİYAT (ETLİ / ETSİZ / TAVUKLU / KIYMALI)
-  { id: 'bk_kuru_sade', cat: 'bakliyat', name: 'Kuru Fasulye — Sade / Zeytinyağlı', mode: 'plate', base: 1, kcal: 320, p: 17, c: 46, f: 7.5, satF: 1.2, fiber: 13 },
-  { id: 'bk_kuru_etli', cat: 'bakliyat', name: 'Kuru Fasulye — Etli / Kıymalı', mode: 'plate', base: 1, kcal: 410, p: 26, c: 43, f: 14, satF: 4.2, fiber: 12 },
-  { id: 'bk_nohut_sade', cat: 'bakliyat', name: 'Nohut Yemeği — Sade / Salçalı', mode: 'plate', base: 1, kcal: 335, p: 16, c: 48, f: 8.5, satF: 1.3, fiber: 12 },
-  { id: 'bk_nohut_etli', cat: 'bakliyat', name: 'Nohut Yemeği — Etli / Tavuklu', mode: 'plate', base: 1, kcal: 420, p: 26, c: 45, f: 14.5, satF: 4.0, fiber: 11 },
-  { id: 'bk_mercimek_sade', cat: 'bakliyat', name: 'Yeşil Mercimek Yemeği — Sade / Ekşili', mode: 'plate', base: 1, kcal: 290, p: 18, c: 42, f: 5.5, satF: 1.0, fiber: 11 },
-  { id: 'bk_mercimek_etli', cat: 'bakliyat', name: 'Yeşil Mercimek Yemeği — Etli / Kıymalı', mode: 'plate', base: 1, kcal: 375, p: 26, c: 40, f: 12, satF: 3.5, fiber: 10 },
-  { id: 'bk_bezelye_sade', cat: 'bakliyat', name: 'Bezelye Yemeği — Havuç/Patates/Zeytinyağlı', mode: 'plate', base: 1, kcal: 265, p: 10, c: 34, f: 9.5, satF: 1.4, fiber: 8.5 },
-  { id: 'bk_bezelye_etli', cat: 'bakliyat', name: 'Bezelye Yemeği — Etli / Tavuklu', mode: 'plate', base: 1, kcal: 355, p: 22, c: 31, f: 15, satF: 4.0, fiber: 8 },
-  { id: 'bk_barbunya_pilaki', cat: 'bakliyat', name: 'Barbunya Pilaki — Zeytinyağlı', mode: 'plate', base: 1, kcal: 340, p: 15, c: 44, f: 11, satF: 1.6, fiber: 11 },
-  { id: 'bk_barbunya_etli', cat: 'bakliyat', name: 'Barbunya Yemeği — Etli', mode: 'plate', base: 1, kcal: 415, p: 24, c: 42, f: 16, satF: 4.8, fiber: 10 },
-  { id: 'bk_borulce_sade', cat: 'bakliyat', name: 'Börülce — Zeytinyağlı / Piyaz', mode: 'plate', base: 1, kcal: 270, p: 15, c: 38, f: 6, satF: 1.0, fiber: 10 },
-  { id: 'bk_borulce_etli', cat: 'bakliyat', name: 'Börülce Yemeği — Etli', mode: 'plate', base: 1, kcal: 355, p: 24, c: 36, f: 12, satF: 3.6, fiber: 9 },
-  { id: 'bk_mas_sade', cat: 'bakliyat', name: 'Maş Fasulyesi — Salçalı / Zeytinyağlı', mode: 'plate', base: 1, kcal: 310, p: 18, c: 44, f: 7, satF: 1.2, fiber: 12 },
-  { id: 'bk_bakla', cat: 'bakliyat', name: 'Bakla Yemeği — Zeytinyağlı / Dereotlu', mode: 'plate', base: 1, kcal: 245, p: 13, c: 30, f: 8, satF: 1.2, fiber: 9 },
-  { id: 'bk_guvec', cat: 'bakliyat', name: 'Karışık Bakliyat Güveç (Etli)', mode: 'plate', base: 1, kcal: 410, p: 25, c: 42, f: 15, satF: 4.2, fiber: 11 },
+  // BAKLİYAT
+  { cat:'bakliyat', name:'Kuru Fasulye (Yemek)', mode:'plate', base:1, kcal:290, p:14, c:38, f:8, satF:1.5, fiber:10 },
+  { cat:'bakliyat', name:'Nohut Yemeği', mode:'plate', base:1, kcal:310, p:13, c:41, f:9, satF:1.5, fiber:9 },
+  { cat:'bakliyat', name:'Yeşil Mercimek Yemeği', mode:'plate', base:1, kcal:260, p:14, c:35, f:7, satF:1.2, fiber:11 },
+  { cat:'bakliyat', name:'Barbunya Pilaki', mode:'plate', base:1, kcal:285, p:11, c:36, f:10, satF:1.6, fiber:9 },
+  { cat:'bakliyat', name:'Bulgur Pilavı', mode:'plate', base:1, kcal:250, p:6, c:42, f:6, satF:1, fiber:5.5 },
+  { cat:'bakliyat', name:'Pirinç / Basmati Pilavı', mode:'plate', base:1, kcal:270, p:4.5, c:48, f:6, satF:1.2, fiber:1 },
 
   // ÇORBA
-  { id: 'c_mercimek', cat: 'corba', name: 'Mercimek / Süzme Mercimek Çorbası', mode: 'plate', base: 1, kcal: 145, p: 6.5, c: 22, f: 3.5, satF: 0.9, fiber: 4 },
-  { id: 'c_ezogelin', cat: 'corba', name: 'Ezogelin Çorbası', mode: 'plate', base: 1, kcal: 160, p: 6, c: 25, f: 4, satF: 1.0, fiber: 4.5 },
-  { id: 'c_yayla', cat: 'corba', name: 'Yayla Çorbası (Pirinçli / Buğdaylı)', mode: 'plate', base: 1, kcal: 155, p: 6, c: 19, f: 6, satF: 3.2, fiber: 1.2 },
-  { id: 'c_tarhana', cat: 'corba', name: 'Tarhana Çorbası', mode: 'plate', base: 1, kcal: 170, p: 6.5, c: 24, f: 5, satF: 1.6, fiber: 2.5 },
-  { id: 'c_tavuk_suyu', cat: 'corba', name: 'Tavuk Suyu / Şehriyeli Çorba', mode: 'plate', base: 1, kcal: 135, p: 9, c: 15, f: 4, satF: 1.2, fiber: 1 },
-  { id: 'c_et_suyu', cat: 'corba', name: 'Et Suyu / Kemik Suyu Çorbası', mode: 'plate', base: 1, kcal: 165, p: 13, c: 8, f: 9, satF: 3.2, fiber: 0.5 },
-  { id: 'c_eksili_kofte', cat: 'corba', name: 'Ekşili Köfte / Terbiyeli Sulu Çorba', mode: 'plate', base: 1, kcal: 240, p: 15, c: 20, f: 11, satF: 3.8, fiber: 1.5 },
-  { id: 'c_iskembe', cat: 'corba', name: 'İşkembe / Tuzlama Çorbası', mode: 'plate', base: 1, kcal: 295, p: 22, c: 4, f: 21, satF: 9.5, fiber: 0 },
-  { id: 'c_kelle_paca', cat: 'corba', name: 'Kelle Paça / Beyran Çorbası', mode: 'plate', base: 1, kcal: 340, p: 25, c: 3, f: 25, satF: 11.5, fiber: 0 },
-  { id: 'c_dugun', cat: 'corba', name: 'Düğün Çorbası', mode: 'plate', base: 1, kcal: 210, p: 12, c: 14, f: 12, satF: 4.5, fiber: 0.8 },
-  { id: 'c_domates', cat: 'corba', name: 'Domates Çorbası (Kaşarlı/Sade)', mode: 'plate', base: 1, kcal: 150, p: 5, c: 18, f: 6.5, satF: 2.5, fiber: 2 },
-  { id: 'c_mantar', cat: 'corba', name: 'Kremalı Mantar Çorbası', mode: 'plate', base: 1, kcal: 195, p: 5, c: 17, f: 12, satF: 5.5, fiber: 1.5 },
+  { cat:'corba', name:'Mercimek Çorbası', mode:'plate', base:1, kcal:140, p:7, c:19, f:4, satF:0.8, fiber:4 },
+  { cat:'corba', name:'Ezogelin Çorbası', mode:'plate', base:1, kcal:155, p:6, c:22, f:4.5, satF:1, fiber:3.5 },
+  { cat:'corba', name:'Tarhana Çorbası', mode:'plate', base:1, kcal:165, p:6, c:23, f:5, satF:1.2, fiber:2.5 },
+  { cat:'corba', name:'Tavuk Suyu Çorbası', mode:'plate', base:1, kcal:130, p:8, c:12, f:5, satF:1.5, fiber:0.5 },
+  { cat:'corba', name:'Et Suyu / İşkembe Çorbası', mode:'plate', base:1, kcal:180, p:14, c:8, f:10, satF:3.5, fiber:0 },
+  { cat:'corba', name:'Yayla Çorbası', mode:'plate', base:1, kcal:150, p:5, c:18, f:6, satF:2.5, fiber:0.5 },
+  { cat:'corba', name:'Domates Çorbası', mode:'plate', base:1, kcal:120, p:3, c:16, f:4.5, satF:1.5, fiber:2 },
 
   // ANA YEMEK
-  { id: 'a_taze_fasulye', cat: 'ana_yemek', name: 'Taze Fasulye — Etli / Kıymalı / Zeytinyağlı', mode: 'plate', base: 1, kcal: 230, p: 11, c: 17, f: 13, satF: 2.5, fiber: 7 },
-  { id: 'a_ispanak', cat: 'ana_yemek', name: 'Ispanak Yemeği — Kıymalı / Etli / Yoğurtlu', mode: 'plate', base: 1, kcal: 220, p: 14, c: 12, f: 13, satF: 3.1, fiber: 6 },
-  { id: 'a_kabak_pirasa', cat: 'ana_yemek', name: 'Kabak / Pırasa / Kapuska Yemeği', mode: 'plate', base: 1, kcal: 210, p: 9, c: 18, f: 11, satF: 2.0, fiber: 6.5 },
-  { id: 'a_turlu', cat: 'ana_yemek', name: 'Türlü — Etli / Zeytinyağlı', mode: 'plate', base: 1, kcal: 260, p: 13, c: 22, f: 13, satF: 3.2, fiber: 7 },
-  { id: 'a_karniyarik', cat: 'ana_yemek', name: 'Karnıyarık / Patlıcan Musakka', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 420, p: 22, c: 24, f: 26, satF: 8.5, fiber: 7 },
-  { id: 'a_izmir_kofte', cat: 'ana_yemek', name: 'İzmir Köfte / Hasanpaşa Köfte', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 450, p: 32, c: 23, f: 25, satF: 9.0, fiber: 3 },
-  { id: 'a_anne_kofte', cat: 'ana_yemek', name: 'Anne / Izgara / Kasap / İnegöl Köfte', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 430, p: 34, c: 10, f: 28, satF: 11, fiber: 1.5 },
-  { id: 'a_sulu_kofte', cat: 'ana_yemek', name: 'Sulu Köfte / Kadınbudu Köfte', mode: 'plate', base: 1, kcal: 360, p: 24, c: 26, f: 17, satF: 5.8, fiber: 3.5 },
-  { id: 'a_tavuk_sote', cat: 'ana_yemek', name: 'Tavuk Sote (Sebzeli / Mantarlı / Köri)', mode: 'plate', base: 1, kcal: 340, p: 38, c: 12, f: 15, satF: 3.8, fiber: 3 },
-  { id: 'a_dana_sote', cat: 'ana_yemek', name: 'Dana Sote / Çoban Kavurma / Tas Kebabı', mode: 'plate', base: 1, kcal: 390, p: 36, c: 14, f: 21, satF: 7.5, fiber: 3 },
-  { id: 'a_hunkar', cat: 'ana_yemek', name: 'Hünkar Beğendi', mode: 'plate', base: 1, kcal: 490, p: 30, c: 24, f: 30, satF: 12, fiber: 4 },
-  { id: 'a_sarma', cat: 'ana_yemek', name: 'Yaprak Sarma / Biber-Kabak Dolması', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 310, p: 9, c: 36, f: 14, satF: 2.4, fiber: 5 },
-  { id: 'a_tavuk_pilav', cat: 'ana_yemek', name: 'Tavuklu / Nohutlu Pilav', mode: 'plate', base: 1, kcal: 540, p: 34, c: 64, f: 15, satF: 3.6, fiber: 3 },
+  { cat:'anayemek', name:'Tavuk Göğsü (Izgara/Haşlama)', mode:'gram', base:100, kcal:165, p:31, c:0, f:3.6, satF:1, fiber:0 },
+  { cat:'anayemek', name:'Tavuk But (Derisiz Pişmiş)', mode:'gram', base:100, kcal:209, p:26, c:0, f:11, satF:3, fiber:0 },
+  { cat:'anayemek', name:'Dana Kuşbaşı / Sote', mode:'plate', base:1, kcal:320, p:28, c:8, f:19, satF:7, fiber:1.5 },
+  { cat:'anayemek', name:'Izgara Köfte (1 Porsiyon ~150g)', mode:'plate', base:1, kcal:340, p:24, c:10, f:22, satF:9, fiber:1 },
+  { cat:'anayemek', name:'Karnıyarık', mode:'plate', base:1, kcal:310, p:14, c:16, f:21, satF:6, fiber:4 },
+  { cat:'anayemek', name:'Kuru Patlıcan/Biber Dolma', mode:'plate', base:1, kcal:270, p:7, c:38, f:10, satF:2, fiber:5 },
+  { cat:'anayemek', name:'Taze Fasulye (Zeytinyağlı)', mode:'plate', base:1, kcal:160, p:4, c:15, f:9, satF:1.3, fiber:5 },
+  { cat:'anayemek', name:'Ispanak Yemeği', mode:'plate', base:1, kcal:150, p:6, c:14, f:8, satF:1.2, fiber:4.5 },
 
   // FIRIN YEMEKLERİ
-  { id: 'fr_tavuk_patates', cat: 'firin', name: 'Fırında Tavuk & Patates', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 460, p: 38, c: 34, f: 18, satF: 4.5, fiber: 4 },
-  { id: 'fr_guvec_et', cat: 'firin', name: 'Fırında Etli Sebzeli Güveç', mode: 'plate', base: 1, kcal: 410, p: 32, c: 22, f: 21, satF: 7.2, fiber: 5 },
-  { id: 'fr_graten', cat: 'firin', name: 'Beşamel Soslu Fırın Tavuk / Karnabahar Graten', mode: 'plate', base: 1, kcal: 440, p: 26, c: 28, f: 24, satF: 11, fiber: 3.5 },
-  { id: 'fr_firin_makarna', cat: 'firin', name: 'Fırın Makarna (Beşamelli & Kaşarlı)', mode: 'portion', label: 'Dilim', base: 1, kcal: 480, p: 18, c: 54, f: 21, satF: 10.5, fiber: 2.8 },
-  { id: 'fr_tepsi_kebap', cat: 'firin', name: 'Fırında Tepsi Kebabı / Patates Oturtma', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 495, p: 31, c: 26, f: 29, satF: 11, fiber: 4 },
-  { id: 'fr_borek_su', cat: 'firin', name: 'Su Böreği / Kol Böreği / Tepsi Böreği', mode: 'portion', label: 'Dilim', base: 1, kcal: 390, p: 13, c: 42, f: 18.5, satF: 8.5, fiber: 2 },
-  { id: 'fr_kiymali_pide', cat: 'firin', name: 'Kıymalı / Kuşbaşılı / Kaşarlı Pide', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 580, p: 28, c: 64, f: 22, satF: 9.2, fiber: 3.5 },
-  { id: 'fr_lahmacun', cat: 'firin', name: 'Lahmacun (1 adet ~140g)', mode: 'portion', label: 'Adet', base: 1, kcal: 320, p: 14, c: 38, f: 12, satF: 4.5, fiber: 2.8 },
+  { cat:'firin', name:'Fırın Tavuk Patates', mode:'plate', base:1, kcal:340, p:28, c:26, f:13, satF:3.5, fiber:3 },
+  { cat:'firin', name:'Patlıcan Musakka (Fırın)', mode:'plate', base:1, kcal:310, p:16, c:16, f:20, satF:6.5, fiber:4 },
+  { cat:'firin', name:'Su Böreği (1 Dilim ~150g)', mode:'portion', base:1, kcal:360, p:13, c:38, f:17, satF:8, fiber:1.5 },
+  { cat:'firin', name:'Kol Böreği Kıymalı (1 Porsiyon)', mode:'portion', base:1, kcal:390, p:14, c:36, f:21, satF:7, fiber:1.5 },
+  { cat:'firin', name:'Tepsi Böreği Peynirli (1 Dilim)', mode:'portion', base:1, kcal:340, p:12, c:34, f:17, satF:7.5, fiber:1.2 },
+  { cat:'firin', name:'Kır Pidesi (1 Adet)', mode:'portion', base:1, kcal:380, p:14, c:48, f:14, satF:4.5, fiber:2 },
 
   // MAKARNA & MANTI
-  { id: 'm_normal_sade', cat: 'makarna_manti', name: 'Normal Makarna — Sossuz / Sade', mode: 'plate', base: 1, kcal: 310, p: 10.5, c: 62, f: 1.8, satF: 0.4, fiber: 3.2 },
-  { id: 'm_normal_bolonez', cat: 'makarna_manti', name: 'Normal Makarna — Domates / Bolonez', mode: 'plate', base: 1, kcal: 460, p: 19, c: 65, f: 13, satF: 3.8, fiber: 4.5 },
-  { id: 'm_normal_kremali', cat: 'makarna_manti', name: 'Normal Makarna — Kremalı / Mantarlı / Tavuklu', mode: 'plate', base: 1, kcal: 520, p: 25, c: 58, f: 20, satF: 9.2, fiber: 3.8 },
-  { id: 'm_tb_sade', cat: 'makarna_manti', name: 'Tam Buğday Makarna — Sossuz / Sade', mode: 'plate', base: 1, kcal: 295, p: 12, c: 56, f: 2.2, satF: 0.4, fiber: 7.5 },
-  { id: 'm_tb_soslu', cat: 'makarna_manti', name: 'Tam Buğday Makarna — Soslu / Tavuklu / Lorlu', mode: 'plate', base: 1, kcal: 440, p: 28, c: 54, f: 11, satF: 2.6, fiber: 8 },
-  { id: 'm_eriste', cat: 'makarna_manti', name: 'Erişte — Tereyağlı / Cevizli / Peynirli', mode: 'plate', base: 1, kcal: 430, p: 15, c: 56, f: 16, satF: 5.5, fiber: 3.5 },
-  { id: 'm_noodle', cat: 'makarna_manti', name: 'Noodle — Sebzeli / Tavuklu / Soslu', mode: 'plate', base: 1, kcal: 450, p: 16, c: 62, f: 15, satF: 4.8, fiber: 3.2 },
-  { id: 'm_lazanya', cat: 'makarna_manti', name: 'Lazanya / Cannelloni', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 540, p: 26, c: 46, f: 27, satF: 12, fiber: 3.5 },
-  { id: 'm_manti_sossuz', cat: 'makarna_manti', name: 'Mantı — Sossuz / Sade', mode: 'plate', base: 1, kcal: 360, p: 16, c: 52, f: 9.5, satF: 3.1, fiber: 3 },
-  { id: 'm_manti_soslu', cat: 'makarna_manti', name: 'Mantı — Yoğurtlu & Salçalı Soslu', mode: 'plate', base: 1, kcal: 540, p: 22, c: 56, f: 24, satF: 10, fiber: 3.5 },
+  { cat:'makarna', name:'Sade Makarna (Haşlanmış)', mode:'plate', base:1, kcal:260, p:9, c:51, f:2, satF:0.4, fiber:2.5 },
+  { cat:'makarna', name:'Domates Soslu Makarna', mode:'plate', base:1, kcal:310, p:10, c:54, f:6, satF:1, fiber:3.5 },
+  { cat:'makarna', name:'Kıymalı Makarna', mode:'plate', base:1, kcal:390, p:18, c:48, f:13, satF:4.5, fiber:3 },
+  { cat:'makarna', name:'Mantı (Yoğurtlu Soslu)', mode:'plate', base:1, kcal:420, p:16, c:52, f:16, satF:6, fiber:2.5 },
 
-  // BALIK (PİŞİRME TİPİNE GÖRE AYRILMIŞ ALT KATEGORİLER)
-  { id: 'b_tm_hamsi', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'Hamsi Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 265, p: 17, c: 14, f: 15, satF: 2.5, fiber: 1.5 },
-  { id: 'b_tm_istavrit', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'İstavrit Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 255, p: 18, c: 13, f: 14, satF: 2.4, fiber: 1.4 },
-  { id: 'b_tm_cinekop', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'Çinekop / Sarıkanat Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 235, p: 19, c: 12, f: 12, satF: 2.3, fiber: 1.2 },
-  { id: 'b_tm_mezgit', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'Mezgit Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 215, p: 18, c: 13, f: 9.8, satF: 1.9, fiber: 1.2 },
-  { id: 'b_tm_barbun', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'Barbun / Sardalya Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 250, p: 18, c: 12, f: 14, satF: 2.6, fiber: 1.2 },
-  { id: 'b_tm_palamut', cat: 'balik', subCat: 'Tava - Mısır Unlu', name: 'Palamut Tava (Mısır Unlu)', mode: 'gram', base: 100, kcal: 280, p: 20, c: 11, f: 17, satF: 3.4, fiber: 1.1 },
-
-  { id: 'b_tu_hamsi', cat: 'balik', subCat: 'Tava - Mısır Unsuz', name: 'Hamsi / İstavrit Tava (Unsuz)', mode: 'gram', base: 100, kcal: 195, p: 19, c: 0, f: 13, satF: 2.8, fiber: 0 },
-  { id: 'b_tu_cinekop', cat: 'balik', subCat: 'Tava - Mısır Unsuz', name: 'Çinekop Tava (Unsuz)', mode: 'gram', base: 100, kcal: 170, p: 21, c: 0, f: 9.2, satF: 2.1, fiber: 0 },
-  { id: 'b_tu_levrek', cat: 'balik', subCat: 'Tava - Mısır Unsuz', name: 'Levrek / Çupra Fileto (Unsuz)', mode: 'gram', base: 100, kcal: 145, p: 21, c: 0, f: 6.5, satF: 1.4, fiber: 0 },
-  { id: 'b_tu_mezgit', cat: 'balik', subCat: 'Tava - Mısır Unsuz', name: 'Mezgit Fileto (Unsuz)', mode: 'gram', base: 100, kcal: 125, p: 20, c: 0, f: 4.8, satF: 1.0, fiber: 0 },
-
-  { id: 'b_iz_somon', cat: 'balik', subCat: 'Izgara / Fırın', name: 'Somon (Izgara / Fırın)', mode: 'gram', base: 100, kcal: 208, p: 20, c: 0, f: 13, satF: 3.1, fiber: 0 },
-  { id: 'b_iz_levrek', cat: 'balik', subCat: 'Izgara / Fırın', name: 'Levrek / Çupra (Izgara / Fırın)', mode: 'gram', base: 100, kcal: 135, p: 21, c: 0, f: 5.2, satF: 1.2, fiber: 0 },
-  { id: 'b_iz_palamut', cat: 'balik', subCat: 'Izgara / Fırın', name: 'Palamut / Lüfer / Uskumru (Izgara)', mode: 'gram', base: 100, kcal: 195, p: 21, c: 0, f: 12, satF: 2.8, fiber: 0 },
-  { id: 'b_iz_alabalik', cat: 'balik', subCat: 'Izgara / Fırın', name: 'Alabalık (Izgara / Fırın)', mode: 'gram', base: 100, kcal: 148, p: 21, c: 0, f: 6.6, satF: 1.4, fiber: 0 },
-
-  { id: 'b_bg_bugulama', cat: 'balik', subCat: 'Buğulama / Diğer', name: 'Levrek / Çupra / Somon Buğulama', mode: 'gram', base: 100, kcal: 140, p: 19, c: 2.5, f: 5.8, satF: 1.3, fiber: 0.6 },
-  { id: 'b_bg_karides', cat: 'balik', subCat: 'Buğulama / Diğer', name: 'Karides / Kalamar (Izgara / Haşlama)', mode: 'gram', base: 100, kcal: 110, p: 21, c: 1.5, f: 2.0, satF: 0.5, fiber: 0 },
-  { id: 'b_bg_midye', cat: 'balik', subCat: 'Buğulama / Diğer', name: 'Midye Dolma (1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 42, p: 2.6, c: 5.2, f: 1.1, satF: 0.2, fiber: 0.2 },
-
-  { id: 'b_kon_yagli', cat: 'balik', subCat: 'Konserve (104g)', name: 'Dardanel / Vava Ton (104g Süzülmüş, Yağlı)', mode: 'gram', base: 104, kcal: 205, p: 25.5, c: 0, f: 11.2, satF: 1.6, fiber: 0 },
-  { id: 'b_kon_light', cat: 'balik', subCat: 'Konserve (104g)', name: 'Dardanel Ton Light / Suda (104g Süzülmüş)', mode: 'gram', base: 104, kcal: 115, p: 25.5, c: 0, f: 1.1, satF: 0.3, fiber: 0 },
+  // BALIK
+  { cat:'balik', sub:'Konserve', name:'Dardanel Ton Balığı (104g Süzülmüş)', mode:'portion', base:1, kcal:198, p:26, c:0, f:10, satF:1.8, fiber:0 },
+  { cat:'balik', sub:'Izgara / Fırın', name:'Somon Izgara/Fırın', mode:'gram', base:100, kcal:208, p:20, c:0, f:13, satF:3.1, fiber:0 },
+  { cat:'balik', sub:'Izgara / Fırın', name:'Levrek / Çipura Izgara', mode:'gram', base:100, kcal:135, p:23, c:0, f:4.5, satF:1.2, fiber:0 },
+  { cat:'balik', sub:'Tava (Mısır Unlu)', name:'Hamsi Tava (Mısır Unlu)', mode:'gram', base:100, kcal:260, p:18, c:14, f:15, satF:3.5, fiber:0.8 },
+  { cat:'balik', sub:'Tava (Unsuz)', name:'Hamsi / İstavrit Tava (Unsuz)', mode:'gram', base:100, kcal:210, p:19, c:1, f:14, satF:3.2, fiber:0 },
+  { cat:'balik', sub:'Buğulama', name:'Palamut / Levrek Buğulama', mode:'gram', base:100, kcal:145, p:22, c:2, f:5, satF:1.3, fiber:0.5 },
 
   // SALATA
-  { id: 's_domates', cat: 'salata', name: 'Sadece Domates Salatası', mode: 'plate', base: 1, kcal: 45, p: 1.8, c: 8.5, f: 0.5, satF: 0.1, fiber: 2.6 },
-  { id: 's_salatalik', cat: 'salata', name: 'Sadece Salatalık Salatası', mode: 'plate', base: 1, kcal: 30, p: 1.2, c: 6.5, f: 0.2, satF: 0, fiber: 1.4 },
-  { id: 's_coban', cat: 'salata', name: 'Çoban / Mevsim / Domates-Salatalık-Soğan', mode: 'plate', base: 1, kcal: 78, p: 2.4, c: 12, f: 1.8, satF: 0.3, fiber: 3.5 },
-  { id: 's_mor_lahana', cat: 'salata', name: 'Mor Lahana / Havuç Tarator / Köz Patlıcan', mode: 'plate', base: 1, kcal: 135, p: 3.2, c: 16, f: 6.5, satF: 1.5, fiber: 4.5 },
-  { id: 's_gavurdagi', cat: 'salata', name: 'Gavurdağı / Acılı Ezme', mode: 'plate', base: 1, kcal: 235, p: 5.5, c: 14, f: 17.5, satF: 2.3, fiber: 4 },
-  { id: 's_kisir', cat: 'salata', name: 'Kısır / Bulgur-Kinoa Salatası', mode: 'plate', base: 1, kcal: 310, p: 8, c: 48, f: 9.5, satF: 1.4, fiber: 6.5 },
-  { id: 's_piyaz', cat: 'salata', name: 'Piyaz / Nohutlu-Mercimekli-Börülceli Salata', mode: 'plate', base: 1, kcal: 290, p: 13, c: 34, f: 11, satF: 1.6, fiber: 9 },
-  { id: 's_ton_tavuk', cat: 'salata', name: 'Ton Balıklı / Izgara Tavuklu / Sezar Salata', mode: 'plate', base: 1, kcal: 340, p: 29, c: 14, f: 18, satF: 4.2, fiber: 4.2 },
+  { cat:'salata', name:'Çoban Salata (Yağsız)', mode:'plate', base:1, kcal:70, p:2, c:14, f:0.5, satF:0.1, fiber:3.5 },
+  { cat:'salata', name:'Mevsim Salata (Yağsız)', mode:'plate', base:1, kcal:55, p:2, c:10, f:0.5, satF:0.1, fiber:3.5 },
+  { cat:'salata', name:'Cacık (1 Kase)', mode:'plate', base:1, kcal:95, p:5, c:7, f:5, satF:3, fiber:0.8 },
+  { cat:'salata', name:'Gavurdağı Salatası', mode:'plate', base:1, kcal:190, p:4, c:15, f:13, satF:2, fiber:3.5 },
 
   // FAST FOOD & KEBAP
-  { id: 'ff_adana', cat: 'fast_food', name: 'Adana / Urfa Kebap (Porsiyon)', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 560, p: 36, c: 18, f: 38, satF: 15, fiber: 2 },
-  { id: 'ff_kuzu_sis', cat: 'fast_food', name: 'Kuzu Şiş / Pirzola / Çöp Şiş', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 520, p: 42, c: 8, f: 35, satF: 14, fiber: 1 },
-  { id: 'ff_tavuk_sis', cat: 'fast_food', name: 'Tavuk Şiş / Kanat Şiş', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 410, p: 46, c: 10, f: 20, satF: 5.2, fiber: 1.5 },
-  { id: 'ff_iskender', cat: 'fast_food', name: 'İskender / Bursa Kebap', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 790, p: 44, c: 58, f: 42, satF: 19, fiber: 4 },
-  { id: 'ff_beyti', cat: 'fast_food', name: 'Ali Nazik / Beyti / Çökertme Kebap', mode: 'portion', label: 'Porsiyon', base: 1, kcal: 670, p: 39, c: 28, f: 44, satF: 15, fiber: 4 },
-  { id: 'ff_burger', cat: 'fast_food', name: 'Klasik Hamburger / Cheeseburger', mode: 'gram', base: 180, kcal: 480, p: 24, c: 38, f: 24, satF: 9.5, fiber: 2.2 },
-  { id: 'ff_double_burger', cat: 'fast_food', name: 'Double / Smash Burger', mode: 'gram', base: 280, kcal: 740, p: 42, c: 42, f: 44, satF: 18, fiber: 2.5 },
-  { id: 'ff_islak_burger', cat: 'fast_food', name: 'Islak Hamburger (1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 310, p: 13, c: 34, f: 13.5, satF: 5.2, fiber: 1.8 },
-  { id: 'ff_tavuk_durum', cat: 'fast_food', name: 'Tavuk Dürüm (Klasik / Hatay / Zurna)', mode: 'gram', base: 280, kcal: 610, p: 35, c: 52, f: 27, satF: 7.0, fiber: 3.2 },
-  { id: 'ff_doner', cat: 'fast_food', name: 'Et / Tavuk Döner (Dürüm / Tombik / Kutu)', mode: 'gram', base: 280, kcal: 620, p: 38, c: 46, f: 30, satF: 10, fiber: 2.8 },
-  { id: 'ff_tantuni', cat: 'fast_food', name: 'Tantuni (Et / Tavuk)', mode: 'gram', base: 220, kcal: 490, p: 28, c: 42, f: 23, satF: 7.5, fiber: 2.5 },
-  { id: 'ff_kokorec', cat: 'fast_food', name: 'Kokoreç', mode: 'gram', base: 220, kcal: 540, p: 29, c: 26, f: 34, satF: 13, fiber: 2 },
-  { id: 'ff_kumru_tost', cat: 'fast_food', name: 'Kumru / Ayvalık / Karışık Tost', mode: 'gram', base: 260, kcal: 650, p: 28, c: 54, f: 35, satF: 14, fiber: 3.0 },
-  { id: 'ff_patates', cat: 'fast_food', name: 'Patates Kızartması', mode: 'gram', base: 150, kcal: 420, p: 5, c: 52, f: 21, satF: 3.5, fiber: 4.5 },
-  { id: 'ff_pizza', cat: 'fast_food', name: 'Pizza (Karışık / Sucuklu / Margarita)', mode: 'gram', base: 180, kcal: 470, p: 19, c: 52, f: 20, satF: 8.5, fiber: 3.0 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'Adana Dürüm (1 Adet)', mode:'portion', base:1, kcal:590, p:26, c:52, f:31, satF:12, fiber:3 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'Urfa Dürüm (1 Adet)', mode:'portion', base:1, kcal:560, p:26, c:52, f:28, satF:11, fiber:3 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'İskender Kebap (1 Porsiyon)', mode:'plate', base:1, kcal:780, p:34, c:62, f:44, satF:21, fiber:3 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'Hatay Tavuk Dürüm', mode:'portion', base:1, kcal:580, p:28, c:56, f:26, satF:6, fiber:3 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'Et Döner Dürüm', mode:'portion', base:1, kcal:540, p:27, c:48, f:26, satF:10, fiber:2.5 },
+  { cat:'fastfood', sub:'Kebap & Dürüm', name:'Lahmacun (1 Adet)', mode:'portion', base:1, kcal:290, p:12, c:38, f:9, satF:3.5, fiber:2.5 },
+  { cat:'fastfood', sub:'Burger & Pizza', name:'Cheeseburger (1 Adet)', mode:'portion', base:1, kcal:310, p:15, c:32, f:14, satF:6, fiber:1.8 },
+  { cat:'fastfood', sub:'Burger & Pizza', name:'Pizza Karışık (1 Dilim)', mode:'portion', base:1, kcal:280, p:12, c:32, f:11, satF:5, fiber:2 },
+  { cat:'fastfood', sub:'Tost & Sandviç', name:'Kaşarlı Tost', mode:'portion', base:1, kcal:320, p:14, c:34, f:14, satF:7, fiber:1.5 },
+  { cat:'fastfood', sub:'Tost & Sandviç', name:'Karışık Tost (Kaşar + Sucuk)', mode:'portion', base:1, kcal:410, p:17, c:34, f:22, satF:10, fiber:1.5 },
 
   // TATLILAR
-  { id: 't_baklava', cat: 'tatli', subCat: 'Şerbetli', name: 'Baklava (Cevizli / Fıstıklı)', mode: 'gram', base: 100, kcal: 425, p: 6.5, c: 49, f: 23, satF: 9.0, fiber: 2.0 },
-  { id: 't_soguk_baklava', cat: 'tatli', subCat: 'Şerbetli', name: 'Soğuk Baklava / Sütlü Nuriye', mode: 'gram', base: 100, kcal: 360, p: 6.2, c: 42, f: 18.5, satF: 8.2, fiber: 1.5 },
-  { id: 't_kunefe', cat: 'tatli', subCat: 'Şerbetli', name: 'Künefe / Kadayıf / Katmer', mode: 'gram', base: 150, kcal: 540, p: 9, c: 58, f: 30, satF: 15, fiber: 1.5 },
-  { id: 't_revani', cat: 'tatli', subCat: 'Şerbetli', name: 'Revani', mode: 'gram', base: 120, kcal: 380, p: 5.2, c: 62, f: 12, satF: 4.5, fiber: 1.5 },
-  { id: 't_sekerpare', cat: 'tatli', subCat: 'Şerbetli', name: 'Şekerpare / Kalburabastı', mode: 'gram', base: 100, kcal: 390, p: 4.8, c: 58, f: 15, satF: 6.2, fiber: 1.2 },
-  { id: 't_tulumba', cat: 'tatli', subCat: 'Şerbetli', name: 'Tulumba / Halka Tatlısı', mode: 'gram', base: 100, kcal: 345, p: 4.2, c: 54, f: 12.5, satF: 3.5, fiber: 1.0 },
-  { id: 't_sutlac', cat: 'tatli', subCat: 'Sütlü & Puding', name: 'Sütlaç / Fırın Sütlaç', mode: 'gram', base: 160, kcal: 230, p: 6.2, c: 36, f: 6.5, satF: 3.8, fiber: 0.4 },
-  { id: 't_kazandibi', cat: 'tatli', subCat: 'Sütlü & Puding', name: 'Kazandibi / Tavuk Göğsü', mode: 'gram', base: 150, kcal: 215, p: 6.5, c: 33, f: 6.2, satF: 3.6, fiber: 0.3 },
-  { id: 't_puding', cat: 'tatli', subCat: 'Sütlü & Puding', name: 'Puding / Supangle', mode: 'gram', base: 150, kcal: 220, p: 5.5, c: 34, f: 7.0, satF: 4.1, fiber: 1.0 },
-  { id: 't_ekler', cat: 'tatli', subCat: 'Sütlü & Puding', name: 'Ekler / Profiterol / Magnolia', mode: 'gram', base: 120, kcal: 360, p: 6.5, c: 38, f: 20, satF: 11, fiber: 1.2 },
-  { id: 't_trilece', cat: 'tatli', subCat: 'Sütlü & Puding', name: 'Trileçe / Güllaç / İrmik Helvası', mode: 'gram', base: 150, kcal: 340, p: 7.2, c: 48, f: 13, satF: 6.5, fiber: 1.0 },
-  { id: 't_sanseb', cat: 'tatli', subCat: 'Pasta, Kek & Kurabiye', name: 'San Sebastian / Cheesecake', mode: 'gram', base: 130, kcal: 445, p: 7.5, c: 34, f: 31, satF: 18, fiber: 0.6 },
-  { id: 't_tiramisu', cat: 'tatli', subCat: 'Pasta, Kek & Kurabiye', name: 'Tiramisu / Mozaik Pasta', mode: 'gram', base: 120, kcal: 385, p: 6.0, c: 39, f: 22, satF: 11.5, fiber: 1.2 },
-  { id: 't_kek', cat: 'tatli', subCat: 'Pasta, Kek & Kurabiye', name: 'Islak Kek / Brownie / Sufle', mode: 'gram', base: 100, kcal: 395, p: 5.5, c: 48, f: 20, satF: 7.0, fiber: 2.0 },
-  { id: 't_waffle', cat: 'tatli', subCat: 'Pasta, Kek & Kurabiye', name: 'Waffle / Krep / Kruvasan', mode: 'gram', base: 150, kcal: 490, p: 8, c: 56, f: 26, satF: 12, fiber: 2 },
-  { id: 't_dondurma', cat: 'tatli', subCat: 'Soğuk', name: 'Maraş Dondurması / Külah / Kornet', mode: 'gram', base: 100, kcal: 210, p: 4.0, c: 25, f: 10.5, satF: 6.8, fiber: 0.4 },
-  { id: 't_sorbe', cat: 'tatli', subCat: 'Soğuk', name: 'Sorbe / Meyveli Buz', mode: 'gram', base: 100, kcal: 120, p: 0.5, c: 29, f: 0.2, satF: 0, fiber: 0.6 },
+  { cat:'tatli', sub:'Şerbetli', name:'Fıstıklı Baklava (1 Dilim ~40g)', mode:'portion', base:1, kcal:180, p:2.5, c:21, f:9.5, satF:3.5, fiber:1 },
+  { cat:'tatli', sub:'Şerbetli', name:'Cevizli Baklava (1 Dilim ~40g)', mode:'portion', base:1, kcal:175, p:2.3, c:21, f:9, satF:3.2, fiber:1 },
+  { cat:'tatli', sub:'Şerbetli', name:'Soğuk Baklava (1 Dilim ~55g)', mode:'portion', base:1, kcal:195, p:3.2, c:24, f:9.5, satF:4.5, fiber:0.8 },
+  { cat:'tatli', sub:'Şerbetli', name:'Sütlü Nuriye (1 Dilim ~50g)', mode:'portion', base:1, kcal:170, p:2.8, c:22, f:7.5, satF:3.2, fiber:0.7 },
+  { cat:'tatli', sub:'Şerbetli', name:'Künefe (1 Porsiyon ~150g)', mode:'portion', base:1, kcal:460, p:9, c:58, f:21, satF:10, fiber:1.5 },
+  { cat:'tatli', sub:'Şerbetli', name:'Tel Kadayıf (1 Dilim)', mode:'portion', base:1, kcal:280, p:4, c:42, f:11, satF:4.5, fiber:1.2 },
+  { cat:'tatli', sub:'Şerbetli', name:'Katmer Antep (1 Porsiyon)', mode:'portion', base:1, kcal:490, p:8, c:56, f:26, satF:11, fiber:2 },
+  { cat:'tatli', sub:'Şerbetli', name:'Şekerpare (1 Adet)', mode:'portion', base:1, kcal:165, p:2, c:26, f:6, satF:2.5, fiber:0.5 },
+  { cat:'tatli', sub:'Şerbetli', name:'Kalburabastı (1 Adet)', mode:'portion', base:1, kcal:190, p:2.5, c:25, f:9, satF:3, fiber:0.8 },
+  { cat:'tatli', sub:'Şerbetli', name:'Revani (1 Dilim)', mode:'portion', base:1, kcal:260, p:4, c:44, f:8, satF:3, fiber:0.8 },
+  { cat:'tatli', sub:'Şerbetli', name:'Tulumba Tatlısı (1 Adet)', mode:'portion', base:1, kcal:110, p:1.2, c:17, f:4, satF:1, fiber:0.3 },
+  { cat:'tatli', sub:'Şerbetli', name:'Halka Tatlısı (1 Adet)', mode:'portion', base:1, kcal:310, p:4, c:45, f:12.5, satF:2.8, fiber:1 },
+  { cat:'tatli', sub:'Şerbetli', name:'Şambali (1 Dilim)', mode:'portion', base:1, kcal:290, p:4.5, c:52, f:7, satF:2, fiber:1.5 },
+  { cat:'tatli', sub:'Sütlü', name:'Sütlaç / Fırın Sütlaç (1 Kase)', mode:'portion', base:1, kcal:260, p:6, c:46, f:5.5, satF:3.2, fiber:0.2 },
+  { cat:'tatli', sub:'Sütlü', name:'Kazandibi (1 Porsiyon)', mode:'portion', base:1, kcal:245, p:6.5, c:40, f:6.5, satF:3.8, fiber:0 },
+  { cat:'tatli', sub:'Sütlü', name:'Tavukgöğsü (1 Porsiyon)', mode:'portion', base:1, kcal:235, p:6, c:39, f:6, satF:3.5, fiber:0 },
+  { cat:'tatli', sub:'Sütlü', name:'Güllaç (1 Dilim)', mode:'portion', base:1, kcal:230, p:5.5, c:38, f:6, satF:3.2, fiber:0.5 },
+  { cat:'tatli', sub:'Sütlü', name:'Profiterol (1 Kase)', mode:'portion', base:1, kcal:340, p:6, c:38, f:18, satF:9, fiber:1.5 },
+  { cat:'tatli', sub:'Sütlü', name:'Supangle (1 Kase)', mode:'portion', base:1, kcal:280, p:5, c:40, f:11, satF:6, fiber:1.5 },
+  { cat:'tatli', sub:'Sütlü', name:'Trileçe (1 Dilim)', mode:'portion', base:1, kcal:290, p:6, c:44, f:10, satF:5.5, fiber:0.3 },
+  { cat:'tatli', sub:'Sütlü', name:'Magnolia (1 Kase)', mode:'portion', base:1, kcal:350, p:5.5, c:46, f:16, satF:8.5, fiber:1 },
+  { cat:'tatli', sub:'Sütlü', name:'Keşkül (1 Kase)', mode:'portion', base:1, kcal:240, p:6, c:36, f:8, satF:3.2, fiber:1 },
+  { cat:'tatli', sub:'Sütlü', name:'Muhallebi (1 Kase)', mode:'portion', base:1, kcal:220, p:5.5, c:35, f:6, satF:3.5, fiber:0 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'San Sebastian Cheesecake (1 Dilim)', mode:'portion', base:1, kcal:420, p:8, c:30, f:30, satF:18, fiber:0.5 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Limonlu / Frambuazlı Cheesecake', mode:'portion', base:1, kcal:380, p:6.5, c:36, f:23, satF:13, fiber:1 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Tiramisu (1 Dilim)', mode:'portion', base:1, kcal:330, p:5, c:36, f:18, satF:10, fiber:0.8 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Çikolatalı Yaş Pasta (1 Dilim)', mode:'portion', base:1, kcal:370, p:5, c:45, f:19, satF:10, fiber:2 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Islak Kek / Brownie (1 Dilim)', mode:'portion', base:1, kcal:320, p:4.5, c:42, f:15, satF:6, fiber:2 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Waffle (Meyveli Çikolatalı)', mode:'portion', base:1, kcal:560, p:9, c:68, f:28, satF:12, fiber:3 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Sufle (1 Adet)', mode:'portion', base:1, kcal:390, p:6, c:42, f:22, satF:12, fiber:2 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Mozaik Pasta (1 Dilim)', mode:'portion', base:1, kcal:290, p:4, c:35, f:15, satF:8, fiber:1.5 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Ekler (1 Adet)', mode:'portion', base:1, kcal:180, p:3, c:20, f:10, satF:5, fiber:0.5 },
+  { cat:'tatli', sub:'Geleneksel', name:'Aşure (1 Kase)', mode:'portion', base:1, kcal:290, p:6, c:54, f:5, satF:0.8, fiber:5 },
+  { cat:'tatli', sub:'Geleneksel', name:'İrmik Helvası (1 Porsiyon)', mode:'portion', base:1, kcal:320, p:4, c:46, f:13, satF:6, fiber:1 },
+  { cat:'tatli', sub:'Geleneksel', name:'Un Helvası (1 Porsiyon)', mode:'portion', base:1, kcal:340, p:3.5, c:42, f:17, satF:8, fiber:1 },
+  { cat:'tatli', sub:'Geleneksel', name:'Tahin Helvası (100g)', mode:'gram', base:100, kcal:530, p:12, c:46, f:33, satF:5.5, fiber:4 },
+  { cat:'tatli', sub:'Geleneksel', name:'Lokum (100g)', mode:'gram', base:100, kcal:345, p:0.5, c:84, f:0.5, satF:0.1, fiber:0.5 },
+  { cat:'tatli', sub:'Geleneksel', name:'Kabak Tatlısı (1 Porsiyon, tahinsiz)', mode:'portion', base:1, kcal:190, p:1.5, c:46, f:0.3, satF:0.1, fiber:2 },
+  { cat:'tatli', sub:'Geleneksel', name:'Cezerye (100g)', mode:'gram', base:100, kcal:380, p:4, c:68, f:10, satF:1.5, fiber:3 },
+  { cat:'tatli', sub:'Dondurma', name:'Sade / Vanilyalı Dondurma (1 Top)', mode:'portion', base:1, kcal:105, p:2, c:13, f:5, satF:3, fiber:0 },
+  { cat:'tatli', sub:'Dondurma', name:'Çikolatalı Dondurma (1 Top)', mode:'portion', base:1, kcal:115, p:2.2, c:14, f:5.5, satF:3.3, fiber:0.5 },
+  { cat:'tatli', sub:'Dondurma', name:'Maraş Dondurması (100g)', mode:'gram', base:100, kcal:210, p:4, c:26, f:10, satF:6, fiber:0 },
+  { cat:'tatli', sub:'Dondurma', name:'Külahlı Magnum Tipi Dondurma (1 Adet)', mode:'portion', base:1, kcal:260, p:3.5, c:26, f:16, satF:10, fiber:1 },
 
-  // MEYVELER (TÜRKİYE'DE EN ÇOK TÜKETİLENLER)
-  { id: 'my_portakal', cat: 'meyve', subCat: 'Narenciye', name: 'Portakal (1 orta boy ~150g)', mode: 'portion', label: 'Adet', base: 1, kcal: 70, p: 1.4, c: 17.5, f: 0.2, satF: 0, fiber: 3.6 },
-  { id: 'my_mandalina', cat: 'meyve', subCat: 'Narenciye', name: 'Mandalina (1 adet ~80g)', mode: 'portion', label: 'Adet', base: 1, kcal: 42, p: 0.7, c: 10.6, f: 0.2, satF: 0, fiber: 1.4 },
-  { id: 'my_greyfurt', cat: 'meyve', subCat: 'Narenciye', name: 'Greyfurt (1 adet ~200g)', mode: 'portion', label: 'Adet', base: 1, kcal: 84, p: 1.5, c: 21, f: 0.3, satF: 0, fiber: 3.2 },
-  { id: 'my_seftali', cat: 'meyve', subCat: 'Çekirdekli', name: 'Şeftali / Nektarin (1 adet ~140g)', mode: 'portion', label: 'Adet', base: 1, kcal: 55, p: 1.3, c: 13.5, f: 0.4, satF: 0, fiber: 2.1 },
-  { id: 'my_kayisi', cat: 'meyve', subCat: 'Çekirdekli', name: 'Taze Kayısı (1 adet ~35g)', mode: 'portion', label: 'Adet', base: 1, kcal: 17, p: 0.5, c: 3.9, f: 0.1, satF: 0, fiber: 0.7 },
-  { id: 'my_erik', cat: 'meyve', subCat: 'Çekirdekli', name: 'Erik (Yeşil/Papaz/Mürdüm, 1 adet ~40g)', mode: 'portion', label: 'Adet', base: 1, kcal: 18, p: 0.3, c: 4.6, f: 0.1, satF: 0, fiber: 0.6 },
-  { id: 'my_kiraz', cat: 'meyve', subCat: 'Çekirdekli', name: 'Kiraz / Vişne (100g)', mode: 'gram', base: 100, kcal: 63, p: 1.1, c: 16, f: 0.2, satF: 0, fiber: 2.1 },
-  { id: 'my_elma', cat: 'meyve', subCat: 'Yumuşak / Kabuklu', name: 'Elma (Kırmızı/Yeşil/Altın, 1 orta boy ~150g)', mode: 'portion', label: 'Adet', base: 1, kcal: 78, p: 0.4, c: 21, f: 0.3, satF: 0.05, fiber: 3.6 },
-  { id: 'my_armut', cat: 'meyve', subCat: 'Yumuşak / Kabuklu', name: 'Armut (Deveci/Ankara, 1 orta boy ~160g)', mode: 'portion', label: 'Adet', base: 1, kcal: 91, p: 0.6, c: 24, f: 0.2, satF: 0.04, fiber: 5.0 },
-  { id: 'my_ayva', cat: 'meyve', subCat: 'Yumuşak / Kabuklu', name: 'Ayva (1 orta boy ~200g)', mode: 'portion', label: 'Adet', base: 1, kcal: 114, p: 0.8, c: 30, f: 0.2, satF: 0, fiber: 3.8 },
-  { id: 'my_karpuz', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Karpuz (1 dilim ~250g)', mode: 'portion', label: 'Dilim', base: 1, kcal: 75, p: 1.5, c: 19, f: 0.4, satF: 0, fiber: 1.0 },
-  { id: 'my_kavun', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Kavun (1 dilim ~200g)', mode: 'portion', label: 'Dilim', base: 1, kcal: 68, p: 1.7, c: 16, f: 0.4, satF: 0, fiber: 1.8 },
-  { id: 'my_uzum', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Üzüm (Siyah / Beyaz / Çekirdeksiz)', mode: 'gram', base: 100, kcal: 69, p: 0.7, c: 18, f: 0.2, satF: 0, fiber: 0.9 },
-  { id: 'my_incir', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Taze İncir (1 adet ~50g)', mode: 'portion', label: 'Adet', base: 1, kcal: 37, p: 0.4, c: 9.6, f: 0.2, satF: 0, fiber: 1.5 },
-  { id: 'my_nar', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Nar (100g tane)', mode: 'gram', base: 100, kcal: 83, p: 1.7, c: 19, f: 1.2, satF: 0.1, fiber: 4.0 },
-  { id: 'my_hurma', cat: 'meyve', subCat: 'Kavun, Karpuz & Üzüm', name: 'Hurma (1 adet ~15g)', mode: 'portion', label: 'Adet', base: 1, kcal: 42, p: 0.4, c: 11.2, f: 0.05, satF: 0, fiber: 1.2 },
-  { id: 'my_muz', cat: 'meyve', subCat: 'Tropikal & Egzotik', name: 'Muz (1 orta boy ~110g)', mode: 'portion', label: 'Adet', base: 1, kcal: 98, p: 1.2, c: 25, f: 0.4, satF: 0.1, fiber: 2.9 },
-  { id: 'my_kivi', cat: 'meyve', subCat: 'Tropikal & Egzotik', name: 'Kivi (1 adet ~70g)', mode: 'portion', label: 'Adet', base: 1, kcal: 43, p: 0.8, c: 10.3, f: 0.4, satF: 0, fiber: 2.1 },
-  { id: 'my_avokado', cat: 'meyve', subCat: 'Tropikal & Egzotik', name: 'Avokado (100g)', mode: 'gram', base: 100, kcal: 160, p: 2, c: 8.5, f: 14.7, satF: 2.1, fiber: 6.7 },
-  { id: 'my_ananas', cat: 'meyve', subCat: 'Tropikal & Egzotik', name: 'Ananas (100g)', mode: 'gram', base: 100, kcal: 50, p: 0.5, c: 13, f: 0.1, satF: 0, fiber: 1.4 },
-  { id: 'my_cilek', cat: 'meyve', subCat: 'Orman & Dut', name: 'Çilek (100g)', mode: 'gram', base: 100, kcal: 32, p: 0.7, c: 7.7, f: 0.3, satF: 0, fiber: 2.0 },
-  { id: 'my_yaban', cat: 'meyve', subCat: 'Orman & Dut', name: 'Yaban Mersini / Böğürtlen / Ahududu', mode: 'gram', base: 100, kcal: 52, p: 1.0, c: 12, f: 0.4, satF: 0, fiber: 4.5 },
-  { id: 'my_dut', cat: 'meyve', subCat: 'Orman & Dut', name: 'Karadut / Beyaz Dut', mode: 'gram', base: 100, kcal: 43, p: 1.4, c: 9.8, f: 0.4, satF: 0, fiber: 1.7 },
+  // MEYVE
+  { cat:'meyve', name:'Elma (1 Orta)', mode:'portion', base:1, kcal:78, p:0.4, c:21, f:0.2, satF:0, fiber:3.6 },
+  { cat:'meyve', name:'Armut (1 Orta)', mode:'portion', base:1, kcal:96, p:0.6, c:26, f:0.2, satF:0, fiber:5.1 },
+  { cat:'meyve', name:'Muz (1 Orta)', mode:'portion', base:1, kcal:105, p:1.3, c:27, f:0.4, satF:0.1, fiber:3.1 },
+  { cat:'meyve', name:'Portakal / Mandalina (1 Orta)', mode:'portion', base:1, kcal:62, p:1.2, c:15, f:0.2, satF:0, fiber:3 },
+  { cat:'meyve', name:'Çilek (100g)', mode:'gram', base:100, kcal:32, p:0.7, c:7.7, f:0.3, satF:0, fiber:2 },
+  { cat:'meyve', name:'Karpuz (1 Dilim ~250g)', mode:'portion', base:1, kcal:75, p:1.5, c:19, f:0.4, satF:0.1, fiber:1 },
 
   // SOS & SÜRÜLEBİLİR
-  { id: 'so_mayonez', cat: 'sos', name: 'Mayonez / Sarımsaklı / Ranch Sos', mode: 'gram', base: 30, kcal: 195, p: 0.3, c: 1.5, f: 21, satF: 3.2, fiber: 0 },
-  { id: 'so_ketcap', cat: 'sos', name: 'Ketçap / BBQ Sos', mode: 'gram', base: 30, kcal: 36, p: 0.4, c: 8.5, f: 0.1, satF: 0, fiber: 0.2 },
-  { id: 'so_nar_eksisi', cat: 'sos', name: 'Nar Ekşisi / Acı Sos / Hardal', mode: 'gram', base: 20, kcal: 48, p: 0.3, c: 11, f: 0.2, satF: 0, fiber: 0.2 },
-  { id: 'so_tahin', cat: 'sos', name: 'Tahin / Fıstık Ezmesi', mode: 'gram', base: 30, kcal: 180, p: 5.8, c: 6.2, f: 15.5, satF: 2.5, fiber: 2.4 },
-  { id: 'so_findik_krema', cat: 'sos', name: 'Kakaolu Fındık Kreması', mode: 'gram', base: 30, kcal: 162, p: 1.9, c: 17, f: 9.3, satF: 3.2, fiber: 1.1 },
+  { cat:'sos', name:'Zeytinyağı', mode:'gram', base:100, kcal:884, p:0, c:0, f:100, satF:14, fiber:0 },
+  { cat:'sos', name:'Tereyağı', mode:'gram', base:100, kcal:717, p:0.9, c:0.1, f:81, satF:51, fiber:0 },
+  { cat:'sos', name:'Ketçap', mode:'gram', base:100, kcal:112, p:1, c:26, f:0.2, satF:0, fiber:0.3 },
+  { cat:'sos', name:'Mayonez', mode:'gram', base:100, kcal:680, p:1, c:2, f:75, satF:11, fiber:0 },
+  { cat:'sos', name:'Fıstık Ezmesi (Şekersiz)', mode:'gram', base:100, kcal:595, p:25, c:18, f:50, satF:7, fiber:8 },
 
   // İÇECEK & KAHVE
-  { id: 'i_kola', cat: 'icecek', isDrink: true, canSugar: false, name: 'Kola Klasik', mode: 'gram', base: 100, kcal: 42, p: 0, c: 10.6, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_kola_zero', cat: 'icecek', isDrink: true, canSugar: false, name: 'Kola Zero / Şekersiz Gazoz', mode: 'gram', base: 100, kcal: 0.3, p: 0, c: 0, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_soda', cat: 'icecek', isDrink: true, canSugar: false, name: 'Maden Suyu / Soda (Sade / Meyveli)', mode: 'gram', base: 100, kcal: 0, p: 0, c: 0, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_meyve_suyu', cat: 'icecek', isDrink: true, canSugar: false, name: 'Meyve Suyu / Limonata / Ice Tea', mode: 'gram', base: 100, kcal: 42, p: 0.5, c: 10, f: 0.1, satF: 0, fiber: 0.2 },
-  { id: 'i_salgam', cat: 'icecek', isDrink: true, canSugar: false, name: 'Şalgam Suyu', mode: 'gram', base: 100, kcal: 12, p: 0.4, c: 2.5, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_ayran', cat: 'icecek', isDrink: true, canSugar: false, name: 'Ayran', mode: 'gram', base: 100, kcal: 38, p: 2.1, c: 2.7, f: 1.9, satF: 1.2, fiber: 0 },
-  { id: 'i_kefir', cat: 'icecek', isDrink: true, canSugar: false, name: 'Kefir (Sade)', mode: 'gram', base: 100, kcal: 58, p: 3.4, c: 4, f: 3, satF: 1.9, fiber: 0 },
-  { id: 'i_sut', cat: 'icecek', isDrink: true, canSugar: false, name: 'Süt (Tam / Yarım / Laktozsuz)', mode: 'gram', base: 100, kcal: 52, p: 3.3, c: 4.8, f: 2.0, satF: 1.3, fiber: 0 },
-  { id: 'i_cay', cat: 'icecek', isDrink: true, canSugar: true, name: 'Çay (Şeker seçimi aktif)', mode: 'gram', base: 100, kcal: 1, p: 0, c: 0.2, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_turk_kahve', cat: 'icecek', isDrink: true, canSugar: true, name: 'Türk Kahvesi / Dibek / Menengiç', mode: 'gram', base: 75, kcal: 12, p: 0.4, c: 1.5, f: 0.5, satF: 0.2, fiber: 0 },
-  { id: 'i_granul_3in1', cat: 'icecek', isDrink: true, canSugar: true, name: 'Hazır Granül / 3ü 1 Arada Kahve', mode: 'gram', base: 200, kcal: 90, p: 1.2, c: 14, f: 3.2, satF: 2.8, fiber: 0 },
-  { id: 'i_filtre', cat: 'icecek', isDrink: true, canSugar: true, name: 'Filtre Kahve / Americano / Espresso', mode: 'gram', base: 200, kcal: 4, p: 0.3, c: 0.4, f: 0, satF: 0, fiber: 0 },
-  { id: 'i_latte', cat: 'icecek', isDrink: true, canSugar: true, name: 'Latte / Cappuccino / Mocha', mode: 'gram', base: 200, kcal: 115, p: 6, c: 10, f: 5.2, satF: 3.2, fiber: 0 },
-  { id: 'i_protein_kahve', cat: 'icecek', isDrink: true, canSugar: false, name: 'Yüksek Proteinli Soğuk Kahve (Tazelen vb.)', mode: 'gram', base: 250, kcal: 165, p: 20, c: 13, f: 3.5, satF: 1.2, fiber: 0 },
+  { cat:'icecek', name:'Siyah Çay', mode:'cup', base:100, kcal:1, p:0, c:0.2, f:0, satF:0, fiber:0, sugarable:true },
+  { cat:'icecek', name:'Türk Kahvesi', mode:'cup', base:100, kcal:2, p:0.1, c:0.3, f:0, satF:0, fiber:0, sugarable:true },
+  { cat:'icecek', name:'Sade Filtre Kahve / Americano', mode:'cup', base:100, kcal:2, p:0.1, c:0, f:0, satF:0, fiber:0, sugarable:true },
+  { cat:'icecek', name:'Ayran', mode:'cup', base:100, kcal:38, p:2, c:2.8, f:2, satF:1.2, fiber:0 },
+  { cat:'icecek', name:'Kefir (Sade)', mode:'cup', base:100, kcal:52, p:3.2, c:4.5, f:2.5, satF:1.5, fiber:0 },
+  { cat:'icecek', name:'Tazelen Yüksek Proteinli Kahve', mode:'cup', base:100, kcal:65, p:10, c:4.5, f:0.5, satF:0.3, fiber:0 },
+  { cat:'icecek', name:'Kola (Normal)', mode:'cup', base:100, kcal:42, p:0, c:10.6, f:0, satF:0, fiber:0 },
+  { cat:'icecek', name:'Kola Zero / Şekersiz', mode:'cup', base:100, kcal:0, p:0, c:0, f:0, satF:0, fiber:0 },
+  { cat:'icecek', name:'Maden Suyu (Sade)', mode:'cup', base:100, kcal:0, p:0, c:0, f:0, satF:0, fiber:0 },
+  { cat:'icecek', name:'Maden Suyu (Meyveli)', mode:'cup', base:100, kcal:22, p:0, c:5.5, f:0, satF:0, fiber:0 },
 
-  // ATIŞTIRMALIK / KURUYEMİŞ / ÇİKOLATA / ET & ŞARKÜTERİ
-  { id: 'at_cips_klasik', cat: 'atistirmalik', name: 'Patates Cipsi (Klasik / Baharatlı)', mode: 'gram', base: 100, kcal: 535, p: 6.3, c: 54, f: 32, satF: 9.5, fiber: 4.3 },
-  { id: 'at_misir_cips', cat: 'atistirmalik', name: 'Mısır / Tortilla Cipsi', mode: 'gram', base: 100, kcal: 505, p: 6.8, c: 60, f: 26, satF: 8.0, fiber: 5.0 },
-  { id: 'at_patlamis', cat: 'atistirmalik', name: 'Mısır / Pirinç Patlağı', mode: 'gram', base: 50, kcal: 210, p: 4.5, c: 36, f: 5.5, satF: 1.2, fiber: 5.0 },
-  { id: 'kr_badem', cat: 'kuruyemis', name: 'Badem / Fındık / Kaju', mode: 'gram', base: 30, kcal: 178, p: 5.8, c: 6, f: 16, satF: 1.4, fiber: 3.2 },
-  { id: 'kr_ceviz', cat: 'kuruyemis', name: 'Ceviz İçi', mode: 'gram', base: 30, kcal: 196, p: 4.6, c: 4.1, f: 19.6, satF: 1.8, fiber: 2.0 },
-  { id: 'kr_antep', cat: 'kuruyemis', name: 'Antep Fıstığı', mode: 'gram', base: 30, kcal: 168, p: 6, c: 8.2, f: 13.6, satF: 1.8, fiber: 3.1 },
-  { id: 'kr_leblebi', cat: 'kuruyemis', name: 'Leblebi / Soslu Mısır', mode: 'gram', base: 50, kcal: 195, p: 8.5, c: 32, f: 4.5, satF: 0.6, fiber: 6.5 },
-  { id: 'cg_gofret', cat: 'cikolata_gofret', name: 'Klasik Sütlü / Fındıklı Gofret (1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 185, p: 2.3, c: 22, f: 9.8, satF: 5.8, fiber: 0.7 },
-  { id: 'cg_bar', cat: 'cikolata_gofret', name: 'Karamelli / Fıstıklı Bar Gofret (1 adet)', mode: 'portion', label: 'Adet', base: 1, kcal: 225, p: 3.8, c: 28, f: 11, satF: 6.2, fiber: 1.0 },
-  { id: 'cg_tablet', cat: 'cikolata_gofret', name: 'Sütlü / Bitter Tablet Çikolata', mode: 'gram', base: 50, kcal: 270, p: 3.8, c: 25, f: 17, satF: 9.5, fiber: 2.5 },
-  { id: 'es_tavuk_gogus', cat: 'et_sarkuteri', name: 'Tavuk Göğsü', mode: 'gram', base: 100, kcal: 165, p: 31, c: 0, f: 3.6, satF: 1.0, fiber: 0 },
-  { id: 'es_tavuk_kanat', cat: 'et_sarkuteri', name: 'Tavuk Kanat / İncik / Baget', mode: 'gram', base: 100, kcal: 190, p: 19, c: 0, f: 12, satF: 3.2, fiber: 0 },
-  { id: 'es_dana_kiyma', cat: 'et_sarkuteri', name: 'Dana Kıyma (Orta Yağlı)', mode: 'gram', base: 100, kcal: 254, p: 17, c: 0, f: 20, satF: 7.8, fiber: 0 },
-  { id: 'es_dana_kusbasi', cat: 'et_sarkuteri', name: 'Dana Kuşbaşı / Bonfile / Antrikot', mode: 'gram', base: 100, kcal: 235, p: 22, c: 0, f: 16, satF: 6.5, fiber: 0 },
-  { id: 'es_kuzu', cat: 'et_sarkuteri', name: 'Kuzu Pirzola / Kuşbaşı', mode: 'gram', base: 100, kcal: 282, p: 21, c: 0, f: 22, satF: 9.5, fiber: 0 },
-  { id: 'es_sucuk', cat: 'et_sarkuteri', name: 'Dana / Piliç / Hindi Sucuk', mode: 'gram', base: 100, kcal: 340, p: 18, c: 2.5, f: 28, satF: 10.5, fiber: 0 },
-  { id: 'es_sosis', cat: 'et_sarkuteri', name: 'Dana / Piliç / Hindi Sosis', mode: 'gram', base: 100, kcal: 265, p: 13.5, c: 3, f: 22, satF: 7.8, fiber: 0 }
+  // ATIŞTIRMALIK
+  { cat:'atistirmalik', sub:'Cips', name:'Patates Cipsi Klasik Sade (Lays/Ruffles)', mode:'gram', base:100, kcal:536, p:6.5, c:51, f:34, satF:11, fiber:4 },
+  { cat:'atistirmalik', sub:'Cips', name:'Patates Cipsi Baharatlı / Yoğurt Mevsim Yeşillikli', mode:'gram', base:100, kcal:528, p:6.5, c:52, f:32, satF:10, fiber:4 },
+  { cat:'atistirmalik', sub:'Cips', name:'Patates Cipsi Barbekü / Ketçaplı', mode:'gram', base:100, kcal:530, p:6.5, c:53, f:32, satF:10, fiber:4 },
+  { cat:'atistirmalik', sub:'Cips', name:'Patates Cipsi Peynir & Soğan', mode:'gram', base:100, kcal:532, p:6.5, c:52, f:33, satF:10.5, fiber:4 },
+  { cat:'atistirmalik', sub:'Cips', name:'Patates Cipsi Fırınlanmış (Az Yağlı)', mode:'gram', base:100, kcal:435, p:6.5, c:70, f:14, satF:2, fiber:4.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Pringles Sade / Orijinal', mode:'gram', base:100, kcal:534, p:4.5, c:56, f:32, satF:10, fiber:3.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Pringles Ekşi Krema & Soğan', mode:'gram', base:100, kcal:529, p:5, c:55, f:31, satF:9.5, fiber:3.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Pringles Paprika / Acılı', mode:'gram', base:100, kcal:530, p:5, c:55, f:31, satF:9.5, fiber:3.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Mısır Cipsi Nacho / Peynirli (Doritos)', mode:'gram', base:100, kcal:498, p:7, c:61, f:25, satF:8, fiber:4.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Mısır Cipsi Taco / Baharatlı (Doritos)', mode:'gram', base:100, kcal:495, p:6.8, c:62, f:24, satF:7.5, fiber:4.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Mısır Cipsi Acılı / Hot', mode:'gram', base:100, kcal:496, p:6.8, c:61, f:25, satF:8, fiber:4.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Cheetos Peynirli / Fıstıklı', mode:'gram', base:100, kcal:510, p:7, c:59, f:27, satF:9, fiber:2.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Cheetos Çıtır / Acılı', mode:'gram', base:100, kcal:515, p:6.5, c:58, f:28, satF:9, fiber:2.5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Tortilla Cipsi Sade', mode:'gram', base:100, kcal:485, p:7, c:64, f:22, satF:3, fiber:5 },
+  { cat:'atistirmalik', sub:'Cips', name:'Cerezza / Mısır Çerezi', mode:'gram', base:100, kcal:505, p:6.5, c:60, f:26, satF:9, fiber:3 },
+  { cat:'atistirmalik', sub:'Cips', name:'Lavas / Ekmek Cipsi (Bake Rolls vb.)', mode:'gram', base:100, kcal:445, p:11, c:66, f:15, satF:2.5, fiber:4 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Çubuk Kraker', mode:'gram', base:100, kcal:380, p:10, c:75, f:4, satF:1, fiber:3 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Tuzlu Kraker (Tuzlu Bisküvi)', mode:'gram', base:100, kcal:460, p:8.5, c:65, f:18, satF:8, fiber:2.5 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Susamlı / Çörekotlu Kraker', mode:'gram', base:100, kcal:475, p:9, c:62, f:21, satF:8, fiber:3 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Peynirli Kraker (Crax/Biskrem tipi)', mode:'gram', base:100, kcal:480, p:9.5, c:60, f:22, satF:9, fiber:2.5 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Galeta (Sade / Kepekli)', mode:'gram', base:100, kcal:390, p:12, c:72, f:5, satF:1, fiber:6 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Grissini', mode:'gram', base:100, kcal:410, p:11, c:70, f:9, satF:1.5, fiber:3.5 },
+  { cat:'atistirmalik', sub:'Kraker & Tuzlu', name:'Tuzlu Pretzel', mode:'gram', base:100, kcal:390, p:10, c:77, f:4, satF:0.8, fiber:3 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Kuru Kayısı', mode:'gram', base:100, kcal:241, p:3.4, c:63, f:0.5, satF:0, fiber:7.3 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Kuru İncir', mode:'gram', base:100, kcal:249, p:3.3, c:64, f:0.9, satF:0.1, fiber:9.8 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Hurma (Medjool)', mode:'gram', base:100, kcal:277, p:1.8, c:75, f:0.2, satF:0, fiber:6.7 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Kuru Üzüm', mode:'gram', base:100, kcal:299, p:3.1, c:79, f:0.5, satF:0.1, fiber:3.7 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Kuru Dut', mode:'gram', base:100, kcal:330, p:9, c:72, f:1.5, satF:0.2, fiber:9 },
+  { cat:'atistirmalik', sub:'Kuru Meyve', name:'Kuru Yaban Mersini (Cranberry)', mode:'gram', base:100, kcal:308, p:0.2, c:82, f:1.1, satF:0.1, fiber:5.3 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Patlamış Mısır (Yağlı/Tuzlu)', mode:'gram', base:100, kcal:500, p:9, c:57, f:26, satF:5, fiber:10 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Patlamış Mısır (Hava/Yağsız)', mode:'gram', base:100, kcal:387, p:12, c:78, f:4.5, satF:0.6, fiber:14.5 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Pirinç Patlağı', mode:'gram', base:100, kcal:387, p:8, c:81, f:2.8, satF:0.6, fiber:4 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Mısır Patlağı', mode:'gram', base:100, kcal:382, p:7.5, c:80, f:3, satF:0.5, fiber:4.5 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Jelibon / Yumuşak Şeker', mode:'gram', base:100, kcal:343, p:6.5, c:77, f:0.2, satF:0, fiber:0 },
+  { cat:'atistirmalik', sub:'Patlak & Diğer', name:'Müsli / Yulaf Bar (Sade/Meyveli)', mode:'gram', base:100, kcal:410, p:7, c:64, f:13, satF:4, fiber:6 },
+
+  // KURUYEMİŞ (TÜRE GÖRE AYRI AVUÇ GRAMAJI + SOSLU MISIR)
+  { cat:'kuruyemis', sub:'Çiğ', name:'Çiğ Badem (1 avuç ~25–28g)', mode:'gram', base:100, kcal:579, p:21, c:22, f:50, satF:3.8, fiber:12.5 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Çiğ Fındık (1 avuç ~25–28g)', mode:'gram', base:100, kcal:628, p:15, c:17, f:61, satF:4.5, fiber:9.7 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Ceviz İçi Kelebek/Yarım (1 avuç ~18–22g)', mode:'gram', base:100, kcal:654, p:15, c:14, f:65, satF:6.1, fiber:6.7 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Kırık Ceviz İçi (1 avuç ~20–24g)', mode:'gram', base:100, kcal:654, p:15, c:14, f:65, satF:6.1, fiber:6.7 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Çiğ Kaju (1 avuç ~22–26g)', mode:'gram', base:100, kcal:553, p:18, c:30, f:44, satF:7.8, fiber:3.3 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Çiğ Yer Fıstığı (1 avuç ~25–30g)', mode:'gram', base:100, kcal:567, p:26, c:16, f:49, satF:6.8, fiber:8.5 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Kırmızı Kabuklu Yer Fıstığı (1 avuç ~25–28g)', mode:'gram', base:100, kcal:567, p:26, c:16, f:49, satF:6.8, fiber:8.5 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Brezilya Cevizi (1 avuç ~22–25g)', mode:'gram', base:100, kcal:656, p:14, c:12, f:66, satF:16, fiber:7.5 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Pekan Cevizi (1 avuç ~20–24g)', mode:'gram', base:100, kcal:691, p:9, c:14, f:72, satF:6.2, fiber:9.6 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Makadamya Fındığı (1 avuç ~22–26g)', mode:'gram', base:100, kcal:718, p:8, c:14, f:76, satF:12, fiber:8.6 },
+  { cat:'kuruyemis', sub:'Çiğ', name:'Çam Fıstığı İç (1 avuç ~18–22g)', mode:'gram', base:100, kcal:673, p:14, c:13, f:68, satF:4.9, fiber:3.7 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Badem Tuzsuz (1 avuç ~25–28g)', mode:'gram', base:100, kcal:598, p:21, c:21, f:52, satF:4, fiber:11.8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Badem Tuzlu (1 avuç ~25–28g)', mode:'gram', base:100, kcal:598, p:21, c:21, f:52, satF:4, fiber:11.8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'File / Dilimli Badem (1 avuç ~12–15g)', mode:'gram', base:100, kcal:598, p:21, c:21, f:52, satF:4, fiber:11.8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Fümeli / Acılı Badem (1 avuç ~25–28g)', mode:'gram', base:100, kcal:595, p:20.5, c:22, f:51, satF:4, fiber:11.5 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Fındık Tuzsuz (1 avuç ~25–28g)', mode:'gram', base:100, kcal:646, p:15, c:18, f:62, satF:4.6, fiber:9.4 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Fındık Tuzlu (1 avuç ~25–28g)', mode:'gram', base:100, kcal:646, p:15, c:18, f:62, satF:4.6, fiber:9.4 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Giresun / Tombul Fındık (1 avuç ~25–28g)', mode:'gram', base:100, kcal:645, p:15, c:17, f:62, satF:4.5, fiber:9.5 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kırık / File Fındık (1 avuç ~15–18g)', mode:'gram', base:100, kcal:646, p:15, c:18, f:62, satF:4.6, fiber:9.4 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Antep Fıstığı Kabuklu Tuzlu (1 avuç ~30–35g)', mode:'gram', base:100, kcal:562, p:20, c:28, f:45, satF:5.6, fiber:10 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Antep Fıstığı Kabuklu Tuzsuz (1 avuç ~30–35g)', mode:'gram', base:100, kcal:562, p:20, c:28, f:45, satF:5.6, fiber:10 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Antep Fıstığı Boz İç (1 avuç ~20–24g)', mode:'gram', base:100, kcal:560, p:20.5, c:27.5, f:45, satF:5.5, fiber:10.2 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Antep İç (1 avuç ~20–25g)', mode:'gram', base:100, kcal:570, p:20, c:28, f:46, satF:5.8, fiber:9.8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Siirt Fıstığı (1 avuç ~30–35g)', mode:'gram', base:100, kcal:565, p:20, c:27, f:46, satF:5.7, fiber:9.9 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Kaju Tuzsuz (1 avuç ~22–26g)', mode:'gram', base:100, kcal:574, p:15, c:33, f:46, satF:9.2, fiber:3 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Kaju Tuzlu (1 avuç ~22–26g)', mode:'gram', base:100, kcal:574, p:15, c:33, f:46, satF:9.2, fiber:3 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Ballı / Karamelli Kaju (1 avuç ~25–30g)', mode:'gram', base:100, kcal:545, p:13, c:42, f:38, satF:7.5, fiber:2.5 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Baharatlı / Acılı Kaju (1 avuç ~22–26g)', mode:'gram', base:100, kcal:572, p:15, c:33, f:46, satF:9, fiber:3.2 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Yer Fıstığı Tuzsuz (1 avuç ~25–30g)', mode:'gram', base:100, kcal:585, p:24, c:21, f:49, satF:6.8, fiber:8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Yer Fıstığı Tuzlu (1 avuç ~25–30g)', mode:'gram', base:100, kcal:585, p:24, c:21, f:49, satF:6.8, fiber:8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Kavrulmuş Kabuklu Yer Fıstığı (1 avuç ~35–40g)', mode:'gram', base:100, kcal:580, p:24, c:20, f:48, satF:6.7, fiber:8.2 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Soslu Mısır Klasik / Tuzlu (1 avuç ~28–32g)', mode:'gram', base:100, kcal:440, p:7, c:68, f:16, satF:3, fiber:6 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Soslu Mısır Acılı / Baharatlı (1 avuç ~28–32g)', mode:'gram', base:100, kcal:442, p:7, c:68, f:16.5, satF:3.1, fiber:6 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Soslu Mısır Barbekü / Peynirli (1 avuç ~28–32g)', mode:'gram', base:100, kcal:448, p:7.2, c:67, f:17, satF:3.5, fiber:5.8 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Soslu Yer Fıstığı (1 avuç ~28–32g)', mode:'gram', base:100, kcal:545, p:16, c:36, f:38, satF:6, fiber:5.5 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Ballı / Susamlı Yer Fıstığı (1 avuç ~28–32g)', mode:'gram', base:100, kcal:550, p:18, c:35, f:39, satF:6, fiber:5 },
+  { cat:'kuruyemis', sub:'Kavrulmuş & Tuzlu', name:'Acılı Yer Fıstığı (1 avuç ~25–30g)', mode:'gram', base:100, kcal:575, p:23, c:22, f:48, satF:6.8, fiber:7.8 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Kabak Çekirdeği İç (1 avuç ~20–25g)', mode:'gram', base:100, kcal:559, p:30, c:11, f:49, satF:8.7, fiber:6 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Kabuklu Kabak Çekirdeği (1 avuç ~30–35g)', mode:'gram', base:100, kcal:540, p:27, c:12, f:46, satF:8, fiber:6.2 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Ay Çekirdeği İç (1 avuç ~22–26g)', mode:'gram', base:100, kcal:584, p:21, c:20, f:51, satF:4.5, fiber:8.6 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Kabuklu Ay Çekirdeği (1 avuç ~25–30g)', mode:'gram', base:100, kcal:565, p:20, c:20, f:49, satF:4.3, fiber:8.5 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Karpuz Çekirdeği (1 avuç ~20–25g)', mode:'gram', base:100, kcal:557, p:28, c:15, f:47, satF:9.8, fiber:4 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Kenevir Tohumu (1 avuç ~20–25g)', mode:'gram', base:100, kcal:553, p:31.6, c:8.7, f:48.8, satF:4.6, fiber:4 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Chia Tohumu (1 avuç ~25–30g)', mode:'gram', base:100, kcal:486, p:17, c:42, f:31, satF:3.3, fiber:34.4 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Sarı Leblebi (1 avuç ~30–35g)', mode:'gram', base:100, kcal:357, p:20, c:58, f:5, satF:0.6, fiber:12 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Beyaz Leblebi (1 avuç ~30–35g)', mode:'gram', base:100, kcal:348, p:19, c:57, f:4.5, satF:0.5, fiber:11 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Çıtır / Soslu Leblebi (1 avuç ~28–34g)', mode:'gram', base:100, kcal:410, p:16, c:56, f:13, satF:2, fiber:9 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Acılı Leblebi (1 avuç ~30–35g)', mode:'gram', base:100, kcal:365, p:19.5, c:58, f:5.5, satF:0.7, fiber:11.5 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Şekerli Leblebi (1 avuç ~35–40g)', mode:'gram', base:100, kcal:390, p:9, c:82, f:2.5, satF:0.3, fiber:4 },
+  { cat:'kuruyemis', sub:'Çekirdek & Leblebi', name:'Çikolatalı / Draje Leblebi (1 avuç ~30–35g)', mode:'gram', base:100, kcal:470, p:10, c:62, f:20, satF:10, fiber:5 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kabuklu Badem (1 avuç ~35–40g)', mode:'gram', base:100, kcal:570, p:20, c:21, f:49, satF:3.7, fiber:12 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kabuklu Fındık (1 avuç ~40–45g)', mode:'gram', base:100, kcal:620, p:14, c:17, f:60, satF:4.4, fiber:9 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kabuklu Ceviz (1 avuç ~45–50g)', mode:'gram', base:100, kcal:650, p:15, c:14, f:64, satF:6, fiber:6.5 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kabuklu Çam Fıstığı (1 avuç ~35–40g)', mode:'gram', base:100, kcal:660, p:13.5, c:13, f:66, satF:4.8, fiber:3.6 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Haşlanmış Kestane (1 avuç ~40–50g)', mode:'gram', base:100, kcal:196, p:2.4, c:44, f:1.3, satF:0.2, fiber:5.1 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kestane Şekeri (1 avuç ~30–35g)', mode:'gram', base:100, kcal:340, p:2, c:70, f:5, satF:0.8, fiber:3 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Cevizli Sucuk / Köme (1 avuç ~35–45g)', mode:'gram', base:100, kcal:390, p:7, c:62, f:13, satF:1.8, fiber:3 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Pekmezli Ceviz (1 avuç ~30–35g)', mode:'gram', base:100, kcal:430, p:8, c:58, f:18, satF:2.2, fiber:3.5 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'İğde (1 avuç ~25–30g)', mode:'gram', base:100, kcal:150, p:3, c:34, f:1.5, satF:0.2, fiber:6 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Hünnap (1 avuç ~25–30g)', mode:'gram', base:100, kcal:79, p:1.2, c:20, f:0.2, satF:0, fiber:1.5 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kavrulmuş Soya Fasulyesi (1 avuç ~25–30g)', mode:'gram', base:100, kcal:450, p:39, c:32, f:25, satF:3.6, fiber:17 },
+  { cat:'kuruyemis', sub:'Özel & Diğer', name:'Kavrulmuş Nohut / Nohut Cipsi (1 avuç ~30–35g)', mode:'gram', base:100, kcal:364, p:19, c:61, f:6, satF:0.7, fiber:17 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Karışık Kuruyemiş Lüx (1 avuç ~25–30g)', mode:'gram', base:100, kcal:600, p:18, c:21, f:51, satF:5.8, fiber:8.5 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Tuzsuz Diyet Karışık (1 avuç ~25–30g)', mode:'gram', base:100, kcal:590, p:19, c:20, f:50, satF:5.5, fiber:9 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Kokteyl Kuruyemiş + Kuru Meyve (1 avuç ~28–32g)', mode:'gram', base:100, kcal:485, p:12, c:44, f:30, satF:4, fiber:7 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Draje Karışık Kuruyemiş (1 avuç ~28–34g)', mode:'gram', base:100, kcal:520, p:9, c:52, f:31, satF:13, fiber:4 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Soslu Mısır / Fıstık Karışık (1 avuç ~28–32g)', mode:'gram', base:100, kcal:500, p:13, c:48, f:29, satF:5, fiber:6 },
+  { cat:'kuruyemis', sub:'Karışık', name:'Kakaolu / Şekerli Kaplama Fındık (1 avuç ~30–35g)', mode:'gram', base:100, kcal:530, p:10, c:54, f:31, satF:11, fiber:5 },
+
+  // ÇİKOLATA & GOFRET
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Sütlü Tablet Çikolata', mode:'gram', base:100, kcal:535, p:7.5, c:59, f:30, satF:18, fiber:3.4 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Bitter Çikolata (%60)', mode:'gram', base:100, kcal:546, p:6.5, c:51, f:35, satF:21, fiber:8 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Bitter Çikolata (%70–85)', mode:'gram', base:100, kcal:598, p:7.8, c:46, f:43, satF:25, fiber:10.9 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Beyaz Çikolata', mode:'gram', base:100, kcal:539, p:5.9, c:59, f:32, satF:19, fiber:0 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Fındıklı Sütlü Çikolata', mode:'gram', base:100, kcal:555, p:8.5, c:50, f:35, satF:15, fiber:4.5 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Antep Fıstıklı Çikolata', mode:'gram', base:100, kcal:550, p:9, c:52, f:34, satF:14, fiber:4 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Bademli Çikolata', mode:'gram', base:100, kcal:552, p:9, c:51, f:34, satF:14, fiber:4.8 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Karamelli Tablet Çikolata', mode:'gram', base:100, kcal:520, p:6, c:62, f:28, satF:16, fiber:2 },
+  { cat:'cikolata', sub:'Tablet Çikolata', name:'Üzümlü Fındıklı Çikolata', mode:'gram', base:100, kcal:505, p:6.5, c:58, f:27, satF:13, fiber:3.5 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Ülker Albeni Caramel (40g paket)', mode:'gram', base:100, kcal:472, p:5, c:65, f:21.2, satF:12.5, fiber:1.2 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Karamelli / Nuga Bar (Snickers/Metro tipi)', mode:'gram', base:100, kcal:488, p:7.5, c:60, f:24, satF:9.5, fiber:2.5 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Hindistan Cevizli Bar (Coco Star/Bounty)', mode:'gram', base:100, kcal:487, p:4, c:58, f:26, satF:21, fiber:4.5 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Sütlü Dolgulu Bar (Kinder tipi)', mode:'gram', base:100, kcal:566, p:8.7, c:53, f:35, satF:22, fiber:1 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Çikolatalı Kurabiye / Bisküvi Bar (Biskrem/Tutku)', mode:'gram', base:100, kcal:505, p:6, c:63, f:25, satF:11, fiber:2.5 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Marshmallow Kaplı Bar (Halley/Puf)', mode:'gram', base:100, kcal:435, p:4.5, c:66, f:17, satF:10, fiber:1.5 },
+  { cat:'cikolata', sub:'Bar & Dolgulu', name:'Protein Bar (Çikolatalı)', mode:'gram', base:100, kcal:380, p:30, c:34, f:12, satF:6, fiber:8 },
+  { cat:'cikolata', sub:'Gofret', name:'Çikolata Kaplı Gofret (Ülker Çikolatalı Gofret vb.)', mode:'gram', base:100, kcal:530, p:6.5, c:58, f:30, satF:16, fiber:2.5 },
+  { cat:'cikolata', sub:'Gofret', name:'Bitter Çikolatalı Gofret (Karam vb.)', mode:'gram', base:100, kcal:542, p:6.8, c:54, f:33, satF:18, fiber:4.5 },
+  { cat:'cikolata', sub:'Gofret', name:'Fındık Kremalı Gofret (Çizmeci/Klasik)', mode:'gram', base:100, kcal:518, p:5.5, c:61, f:28, satF:14, fiber:2 },
+  { cat:'cikolata', sub:'Gofret', name:'Kakaolu Kremalı Gofret', mode:'gram', base:100, kcal:510, p:5.2, c:63, f:26, satF:13, fiber:2.5 },
+  { cat:'cikolata', sub:'Gofret', name:'Vanilyalı Kremalı Gofret', mode:'gram', base:100, kcal:505, p:4.8, c:64, f:25, satF:12, fiber:1 },
+  { cat:'cikolata', sub:'Gofret', name:'Sütlü Kremalı Gofret', mode:'gram', base:100, kcal:520, p:5.8, c:60, f:28, satF:15, fiber:1 },
+  { cat:'cikolata', sub:'Gofret', name:'Fındık Ezme Dolgulu İnce Gofret (Bueno tipi)', mode:'gram', base:100, kcal:572, p:8.6, c:49, f:37, satF:17, fiber:2.5 },
+  { cat:'cikolata', sub:'Draje & Kaplı', name:'Çikolatalı Draje / Bonbon', mode:'gram', base:100, kcal:495, p:4.5, c:69, f:22, satF:13, fiber:2 },
+  { cat:'cikolata', sub:'Draje & Kaplı', name:'Fındık / Badem Draje (Çikolata Kaplı)', mode:'gram', base:100, kcal:565, p:9, c:46, f:38, satF:15, fiber:5 },
+  { cat:'cikolata', sub:'Draje & Kaplı', name:'Üzüm Draje (Çikolata Kaplı)', mode:'gram', base:100, kcal:455, p:4, c:66, f:19, satF:11, fiber:3 },
+  { cat:'cikolata', sub:'Draje & Kaplı', name:'Krokan / Fındık Krokan', mode:'gram', base:100, kcal:530, p:9, c:52, f:32, satF:4, fiber:4 },
+
+  // ET & ŞARKÜTERİ
+  { cat:'et', sub:'Tavuk & Hindi', name:'Tavuk Göğsü (Pişmiş)', mode:'gram', base:100, kcal:165, p:31, c:0, f:3.6, satF:1, fiber:0 },
+  { cat:'et', sub:'Tavuk & Hindi', name:'Tavuk Kanat / İncik / Baget (Pişmiş)', mode:'gram', base:100, kcal:220, p:24, c:0, f:13, satF:3.5, fiber:0 },
+  { cat:'et', sub:'Tavuk & Hindi', name:'Tavuk But / Kalça (Derisiz Pişmiş)', mode:'gram', base:100, kcal:195, p:26, c:0, f:9.5, satF:2.6, fiber:0 },
+  { cat:'et', sub:'Tavuk & Hindi', name:'Hindi Göğüs (Pişmiş)', mode:'gram', base:100, kcal:150, p:29, c:0, f:3.5, satF:1, fiber:0 },
+  { cat:'et', sub:'Dana', name:'Dana Kıyma (Orta Yağlı Pişmiş)', mode:'gram', base:100, kcal:254, p:26, c:0, f:16, satF:6.5, fiber:0 },
+  { cat:'et', sub:'Dana', name:'Dana Kuşbaşı / Bonfile / Antrikot', mode:'gram', base:100, kcal:245, p:27, c:0, f:15, satF:6, fiber:0 },
+  { cat:'et', sub:'Dana', name:'Dana Kavurma', mode:'gram', base:100, kcal:345, p:27, c:0, f:26, satF:11, fiber:0 },
+  { cat:'et', sub:'Dana', name:'Dana Ciğer (Pişmiş)', mode:'gram', base:100, kcal:175, p:26, c:4, f:5, satF:1.8, fiber:0 },
+  { cat:'et', sub:'Kuzu', name:'Kuzu Pirzola / Kuşbaşı (Pişmiş)', mode:'gram', base:100, kcal:294, p:25, c:0, f:21, satF:9, fiber:0 },
+  { cat:'et', sub:'Kuzu', name:'Kuzu Kıyma (Pişmiş)', mode:'gram', base:100, kcal:283, p:24, c:0, f:20, satF:8.5, fiber:0 },
+  { cat:'et', sub:'Sucuk & Sosis & Şarküteri', name:'Dana / Piliç / Hindi Sucuk', mode:'gram', base:100, kcal:340, p:18, c:2, f:29, satF:12, fiber:0 },
+  { cat:'et', sub:'Sucuk & Sosis & Şarküteri', name:'Dana / Piliç / Hindi Sosis', mode:'gram', base:100, kcal:260, p:13, c:3, f:22, satF:8.5, fiber:0 },
+  { cat:'et', sub:'Sucuk & Sosis & Şarküteri', name:'Dana Salam (Macar/Fıstıklı)', mode:'gram', base:100, kcal:275, p:14, c:2, f:23, satF:9, fiber:0 },
+  { cat:'et', sub:'Sucuk & Sosis & Şarküteri', name:'Pastırma (Çemensiz)', mode:'gram', base:100, kcal:250, p:30, c:1, f:14, satF:6, fiber:0 },
+  { cat:'et', sub:'Sucuk & Sosis & Şarküteri', name:'Füme Hindi Göğüs', mode:'gram', base:100, kcal:108, p:18, c:2, f:3, satF:1, fiber:0 }
 ];
 
-const KEY = 'kuzen_fit_v5';
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || { days: {}, weighIns: [], favorites: [] };
-let activeCat = 'kahvalti';
-let activeSubCat = 'Peynir';
-let coachMode = false;
+let state = { days: {}, weighIns: [], favorites: [], coachMode: false };
+let currentTab = 'food';
+let currentCat = 'kahvalti';
+let currentSub = 'Peynir';
 
-const save = () => {
-  localStorage.setItem(KEY, JSON.stringify(state));
-  pushCloud();
-};
+function getDate() { return document.getElementById('dateInput').value || new Date().toISOString().slice(0,10); }
+function ensureDay(d) {
+  if (!state.days[d]) state.days[d] = { foods: [], workouts: [], steps: 0, water: 0 };
+  return state.days[d];
+}
+function setSyncText(txt, color) {
+  const el = document.getElementById('syncStatus');
+  el.textContent = txt;
+  el.style.color = color || 'var(--green)';
+}
 
 async function pullCloud() {
-  if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.apiKey) return;
   try {
-    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}/latest`, {
-      headers: { 'X-Master-Key': JSONBIN_CONFIG.apiKey }
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}/latest?ts=${Date.now()}`, {
+      headers: { 'X-Master-Key': JSONBIN_CONFIG.apiKey },
+      cache: 'no-store'
     });
-    if (!res.ok) return;
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if (data && data.record && data.record.days) {
-      state = {
-        days: data.record.days || {},
-        weighIns: data.record.weighIns || [],
-        favorites: data.record.favorites || []
-      };
-      localStorage.setItem(KEY, JSON.stringify(state));
-      document.getElementById('syncStatus').textContent = 'Senkronize ✓';
-      renderWeigh(); renderFavs(); renderDay();
+    if (data && data.record) {
+      state.days = data.record.days || {};
+      state.weighIns = data.record.weighIns || [];
+      state.favorites = data.record.favorites || [];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSyncText('Senkronize ✓', 'var(--green)');
+      renderAll();
     }
-  } catch (_) {}
+  } catch (e) { setSyncText('Çevrimdışı (yerel)', 'var(--orange)'); }
 }
 
 async function pushCloud() {
-  if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.apiKey) return;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  setSyncText('Kaydediliyor...', 'var(--orange)');
   try {
-    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}`, {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_CONFIG.binId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_CONFIG.apiKey },
-      body: JSON.stringify(state)
+      body: JSON.stringify({ days: state.days, weighIns: state.weighIns, favorites: state.favorites })
     });
-    document.getElementById('syncStatus').textContent = 'Senkronize ✓';
-  } catch (_) {
-    document.getElementById('syncStatus').textContent = 'Yerel Kayıt ✓';
-  }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setSyncText('Senkronize ✓', 'var(--green)');
+  } catch (e) { setSyncText('Bulut hatası (yerelde)', 'var(--red)'); }
 }
 
-const getDay = (d) => (state.days[d] ||= { foods: [], workouts: [], steps: 0, waterMl: 0 });
+function switchTab(t) {
+  currentTab = t;
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
+  ['food','workout','steps','water','weight','fav'].forEach(id => {
+    document.getElementById('tab-' + id).classList.toggle('hidden', id !== t);
+  });
+  if (t === 'weight') renderWeights();
+  if (t === 'fav') renderFavs();
+}
+
+function toggleCoach() {
+  state.coachMode = !state.coachMode;
+  document.getElementById('modeBadge').textContent = state.coachMode ? 'Coach Modu' : 'Kuzen Modu';
+  document.getElementById('coachBtn').textContent = state.coachMode ? 'Kuzen' : 'Coach';
+}
 
 function renderCategories() {
-  document.getElementById('catCount').textContent = FOODS.length;
-  const wrap = document.getElementById('catPills');
-  wrap.innerHTML = '';
-  CATEGORIES.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'pill' + (c.id === activeCat ? ' active' : '');
-    b.textContent = c.label;
-    b.onclick = () => {
-      activeCat = c.id;
-      activeSubCat = SUBCATS[c.id]?.[0] || '';
-      renderCategories(); renderSubcategories(); renderFoods();
-    };
-    wrap.appendChild(b);
-  });
+  document.getElementById('foodCount').textContent = FOODS.length;
+  document.getElementById('catPills').innerHTML = CATEGORIES.map(c =>
+    `<div class="pill ${c.id===currentCat?'active':''}" onclick="selectCat('${c.id}')">${c.name}</div>`
+  ).join('');
+  renderSubCats();
 }
 
-function renderSubcategories() {
-  const wrap = document.getElementById('subcatPills');
-  const subs = SUBCATS[activeCat];
-  if (!subs) { wrap.style.display = 'none'; return; }
-  wrap.style.display = 'flex'; wrap.innerHTML = '';
-  subs.forEach(sc => {
-    const b = document.createElement('button');
-    b.className = 'pill' + (sc === activeSubCat ? ' active' : '');
-    b.textContent = sc;
-    b.onclick = () => { activeSubCat = sc; renderSubcategories(); renderFoods(); };
-    wrap.appendChild(b);
-  });
+function selectCat(id) {
+  currentCat = id;
+  const subs = SUBCATS[id];
+  currentSub = subs ? subs[0] : null;
+  renderCategories();
 }
 
-function renderFoods() {
-  const sel = document.getElementById('foodSelect');
-  const list = FOODS.filter(f => f.cat === activeCat && (!activeSubCat || f.subCat === activeSubCat));
-  sel.innerHTML = '';
-  list.forEach(f => {
-    const o = document.createElement('option');
-    o.value = f.id; o.textContent = f.name;
-    sel.appendChild(o);
-  });
+function renderSubCats() {
+  const subs = SUBCATS[currentCat];
+  const wrap = document.getElementById('subCatWrap');
+  const pills = document.getElementById('subCatPills');
+  if (!subs) { wrap.classList.add('hidden'); }
+  else {
+    wrap.classList.remove('hidden');
+    pills.innerHTML = subs.map(s =>
+      `<div class="pill ${s===currentSub?'active':''}" onclick="selectSub('${s}')">${s}</div>`
+    ).join('');
+  }
+  renderFoodSelect();
+}
+
+function selectSub(s) { currentSub = s; renderSubCats(); }
+
+function renderFoodSelect() {
+  const list = FOODS.filter(f => f.cat === currentCat && (!currentSub || !f.sub || f.sub === currentSub));
+  document.getElementById('foodSelect').innerHTML = list.map(f =>
+    `<option value="${FOODS.indexOf(f)}">${f.name}</option>`
+  ).join('');
   syncControls();
+  calcMacro();
 }
 
-const getFood = () => FOODS.find(f => f.id === document.getElementById('foodSelect').value) || FOODS[0];
+function getSelectedFood() { return FOODS[Number(document.getElementById('foodSelect').value)] || FOODS[0]; }
 
 function syncControls() {
-  const item = getFood();
-  const isDrink = !!item.isDrink;
-  document.getElementById('vesselBox').style.display = isDrink ? 'block' : 'none';
-  document.getElementById('sugarBox').style.display = (isDrink && item.canSugar) ? 'block' : 'none';
-  document.getElementById('plateBox').style.display = (!isDrink && item.mode === 'plate') ? 'block' : 'none';
-  document.getElementById('portionBox').style.display = (!isDrink && item.mode === 'portion') ? 'block' : 'none';
-  document.getElementById('gramBox').style.display = (!isDrink && item.mode === 'gram') ? 'block' : 'none';
-  if (item.mode === 'portion') document.getElementById('portionLabel').textContent = `3. ${item.label || 'Adet'} Seçimi`;
-  if (item.mode === 'gram' && !isDrink) document.getElementById('gramInput').value = item.base;
-  syncVesselInput();
-  updatePreview();
-}
-
-function syncVesselInput() {
-  const v = document.getElementById('vesselSelect').value;
-  document.getElementById('customMlInput').style.display = v === 'custom' ? 'block' : 'none';
+  const f = getSelectedFood();
+  document.getElementById('ctrlGram').classList.toggle('hidden', f.mode !== 'gram');
+  document.getElementById('ctrlPlate').classList.toggle('hidden', f.mode !== 'plate');
+  document.getElementById('ctrlPortion').classList.toggle('hidden', f.mode !== 'portion');
+  document.getElementById('ctrlCup').classList.toggle('hidden', f.mode !== 'cup');
+  document.getElementById('ctrlSugar').classList.toggle('hidden', !f.sugarable);
+  document.getElementById('ctrlOil').classList.toggle('hidden', ['icecek','cikolata','kuruyemis','atistirmalik','tatli'].includes(f.cat));
+  document.getElementById('gramLabel').textContent = f.cat === 'kuruyemis'
+    ? '3. Gramaj (g) — Türe göre 1 avuç karşılığı ürün adında'
+    : '3. Gramaj (g)';
 }
 
 function calcMacro() {
-  const item = getFood();
-  let factor = 1, unitText = '';
-  if (item.isDrink) {
-    const v = document.getElementById('vesselSelect').value;
-    const ml = v === 'custom' ? Math.max(10, parseFloat(document.getElementById('customMlInput').value || '200')) : parseFloat(v);
-    factor = ml / item.base;
-    const labelMap = { '330': 'Kutu', '200': 'Su bardağı', '100': 'Çay bardağı', '75': 'Fincan', '250': 'Bardak', 'custom': 'Özel' };
-    unitText = `${labelMap[v]} (${ml} ml)`;
-  } else if (item.mode === 'plate') {
-    const p = parseFloat(document.getElementById('plateSelect').value || '1');
-    factor = p / item.base; unitText = `${p} tabak`;
-  } else if (item.mode === 'portion') {
-    const q = parseFloat(document.getElementById('portionSelect').value || '1');
-    factor = q / item.base; unitText = `${q} ${item.label || 'adet'}`;
-  } else {
-    const g = Math.max(1, parseFloat(document.getElementById('gramInput').value || item.base));
-    factor = g / item.base; unitText = `${g} g`;
+  const f = getSelectedFood();
+  let mult = 1, qtyText = '';
+  if (f.mode === 'gram') { const g = Number(document.getElementById('gramInput').value) || 0; mult = g / f.base; qtyText = `${g}g`; }
+  else if (f.mode === 'plate') { const p = Number(document.getElementById('plateSelect').value) || 1; mult = p / f.base; qtyText = `${p} tabak`; }
+  else if (f.mode === 'portion') { const a = Number(document.getElementById('portionInput').value) || 1; mult = a / f.base; qtyText = `${a} adet`; }
+  else if (f.mode === 'cup') { const ml = Number(document.getElementById('cupSelect').value) || 200; mult = ml / f.base; qtyText = `${ml} ml`; }
+
+  let kcal = f.kcal * mult, p = f.p * mult, c = f.c * mult, fat = f.f * mult, satF = (f.satF||0) * mult, fiber = (f.fiber||0) * mult;
+  if (f.sugarable) {
+    const sq = Number(document.getElementById('sugarSelect').value) || 0;
+    kcal += sq * 16; c += sq * 4;
+    if (sq > 0) qtyText += ` + ${sq} şeker`;
   }
-
-  let sugarG = 0;
-  if (item.isDrink && item.canSugar) {
-    const sOpt = document.getElementById('sugarType').selectedOptions[0];
-    const sCount = parseFloat(document.getElementById('sugarCount').value || '0');
-    sugarG = parseFloat(sOpt.dataset.g || '0') * sCount;
+  if (!document.getElementById('ctrlOil').classList.contains('hidden')) {
+    const ov = document.getElementById('oilSelect').value;
+    if (ov === '5') { kcal += 44; fat += 5; satF += 0.7; qtyText += ' + 5g zeytinyağı'; }
+    if (ov === '10') { kcal += 88; fat += 10; satF += 1.4; qtyText += ' + 10g zeytinyağı'; }
+    if (ov === '15') { kcal += 132; fat += 15; satF += 2.1; qtyText += ' + 15g zeytinyağı'; }
+    if (ov === '5b') { kcal += 36; fat += 4; satF += 2.5; qtyText += ' + 5g tereyağı'; }
+    if (ov === '10b') { kcal += 72; fat += 8; satF += 5.1; qtyText += ' + 10g tereyağı'; }
   }
-
-  const oilOpt = document.getElementById('oilType').selectedOptions[0];
-  const oilG = parseFloat(document.getElementById('oilGrams').value || '0');
-  const oilKcal = oilG * parseFloat(oilOpt.dataset.kcal || '0');
-  const oilFat = oilG * parseFloat(oilOpt.dataset.f || '0');
-  const oilSat = oilG * parseFloat(oilOpt.dataset.sat || '0');
-
-  return {
-    id: Date.now() + Math.random(),
-    name: item.name, unitText, sugarG, oilG,
-    kcal: Math.round(item.kcal * factor + sugarG * 4 + oilKcal),
-    p: +(item.p * factor).toFixed(1),
-    c: +(item.c * factor + sugarG).toFixed(1),
-    f: +(item.f * factor + oilFat).toFixed(1),
-    satF: +(item.satF * factor + oilSat).toFixed(1),
-    fiber: +(item.fiber * factor).toFixed(1)
+  const res = {
+    name: f.name, qtyText,
+    kcal: Math.round(kcal), p: Math.round(p*10)/10, c: Math.round(c*10)/10,
+    f: Math.round(fat*10)/10, satF: Math.round(satF*10)/10, fiber: Math.round(fiber*10)/10
   };
+  document.getElementById('macroPreview').innerHTML =
+    `<b>${res.name}</b> (${res.qtyText})<br><span style="color:#93c5fd;">${res.kcal} kcal</span> | P: ${res.p}g | K: ${res.c}g | Y: ${res.f}g | Doymuş: ${res.satF}g | Lif: ${res.fiber}g`;
+  return res;
 }
 
-function updatePreview() {
-  const m = calcMacro();
-  document.getElementById('previewMacro').innerHTML =
-    `<strong>Tahmini Makro:</strong> ${m.kcal} kcal · Karb: ${m.c}g · Protein: ${m.p}g · Yağ: ${m.f}g · Lif: ${m.fiber}g` +
-    (m.sugarG ? ` · Şeker: +${m.sugarG}g` : '');
+function addFoodLog() { ensureDay(getDate()).foods.push(calcMacro()); renderAll(); pushCloud(); }
+function addFavorite() { state.favorites.push(calcMacro()); pushCloud(); alert('Favorilere eklendi!'); }
+function addWorkout() {
+  const [name, kcalPerMin] = document.getElementById('woType').value.split('|');
+  const min = Number(document.getElementById('woMin').value) || 0;
+  ensureDay(getDate()).workouts.push({ name, min, burn: Math.round(min * Number(kcalPerMin)) });
+  renderAll(); pushCloud();
 }
-
-window.addWater = (ml) => {
-  const day = getDay(document.getElementById('dateInput').value);
-  day.waterMl = (day.waterMl || 0) + ml;
-  save(); renderDay();
-};
-
-function renderWeigh() {
-  const target = parseFloat(document.getElementById('targetKgInput').value || '68');
-  const list = state.weighIns;
-  const wrap = document.getElementById('weighList');
-  wrap.innerHTML = '';
-  list.forEach((w, i) => {
-    const prev = list[i - 1];
-    const diff = prev ? (w.kg - prev.kg).toFixed(1) : '—';
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `
-      <div><strong>${w.kg} kg</strong> · <span class="muted">${w.date}</span> · Fark: ${diff === '—' ? '—' : (diff > 0 ? '+' : '') + diff + ' kg'}</div>
-      <button class="danger-btn" onclick="delWeigh(${i})">Sil</button>`;
-    wrap.appendChild(div);
-  });
-  if (!list.length) { document.getElementById('weighSummary').textContent = 'Henüz tartım yok.'; return; }
-  const last = list[list.length - 1].kg;
-  const rem = +(last - target).toFixed(1);
-  const periods = rem > 0 ? Math.ceil(rem / 0.6) : 0;
-  document.getElementById('weighSummary').innerHTML =
-    `Son tartım: <strong>${last} kg</strong> · Hedefe kalan: <strong>${rem} kg</strong> · Tahmini 12 günlük periyot (~0.6 kg/periyot): <strong>${periods} periyot (${periods * 12} gün)</strong>`;
+function saveSteps() { ensureDay(getDate()).steps = Number(document.getElementById('stepsInput').value) || 0; renderAll(); pushCloud(); }
+function addWater(ml) { const d = ensureDay(getDate()); d.water = (d.water || 0) + (ml || 0); renderAll(); pushCloud(); }
+function addWeight() {
+  const w = Number(document.getElementById('weightInput').value); if (!w) return;
+  state.weighIns.unshift({ date: getDate(), kg: w });
+  document.getElementById('weightInput').value = '';
+  renderWeights(); pushCloud();
 }
-
-window.delWeigh = (idx) => { state.weighIns.splice(idx, 1); save(); renderWeigh(); };
-
+function delWeight(i) { state.weighIns.splice(i, 1); renderWeights(); pushCloud(); }
+function renderWeights() {
+  const el = document.getElementById('weightList');
+  el.innerHTML = state.weighIns.length ? state.weighIns.map((w, i) =>
+    `<div class="item"><div><div class="item-title">${w.kg} kg</div><div class="item-sub">${w.date}</div></div><button class="del" onclick="delWeight(${i})">✕</button></div>`
+  ).join('') : '<div class="item-sub">Henüz tartım yok.</div>';
+}
 function renderFavs() {
-  const wrap = document.getElementById('favList');
-  wrap.innerHTML = state.favorites.length ? '' : '<div class="muted">Henüz favori eklenmedi.</div>';
-  state.favorites.forEach((f, idx) => {
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `
-      <div><strong>${f.name}</strong> <span class="muted">(${f.unitText} · ${f.kcal} kcal)</span></div>
-      <div class="row">
-        <button onclick="useFav(${idx})">Ekle</button>
-        <button class="danger-btn" onclick="delFav(${idx})">Sil</button>
-      </div>`;
-    wrap.appendChild(div);
+  const el = document.getElementById('favList');
+  el.innerHTML = state.favorites.length ? state.favorites.map((f, i) =>
+    `<div class="item"><div><div class="item-title">${f.name}</div><div class="item-sub">${f.qtyText} | ${f.kcal} kcal | P:${f.p}g K:${f.c}g Y:${f.f}g</div></div><div style="display:flex;gap:4px;"><button class="btn btn-blue" style="padding:5px 8px;font-size:11px;" onclick="useFav(${i})">Ekle</button><button class="del" onclick="delFav(${i})">✕</button></div></div>`
+  ).join('') : '<div class="item-sub">Favori yok.</div>';
+}
+function useFav(i) { ensureDay(getDate()).foods.push(state.favorites[i]); renderAll(); pushCloud(); }
+function delFav(i) { state.favorites.splice(i, 1); renderFavs(); pushCloud(); }
+function delFood(i) { ensureDay(getDate()).foods.splice(i, 1); renderAll(); pushCloud(); }
+function delWorkout(i) { ensureDay(getDate()).workouts.splice(i, 1); renderAll(); pushCloud(); }
+
+function renderAll() {
+  const d = ensureDay(getDate());
+  let kcal = 0, p = 0, c = 0, f = 0, satF = 0, fib = 0;
+  d.foods.forEach(x => { kcal += x.kcal; p += x.p; c += x.c; f += x.f; satF += (x.satF||0); fib += (x.fiber||0); });
+  const woBurn = d.workouts.reduce((a, b) => a + b.burn, 0);
+  const stepBurn = Math.round((d.steps || 0) * 0.04);
+
+  document.getElementById('totKcal').textContent = Math.round(kcal);
+  document.getElementById('totP').textContent = p.toFixed(1) + 'g';
+  document.getElementById('totC').textContent = c.toFixed(1) + 'g';
+  document.getElementById('totF').textContent = f.toFixed(1) + 'g';
+  document.getElementById('totSatF').textContent = satF.toFixed(1) + 'g';
+  document.getElementById('totFib').textContent = fib.toFixed(1) + 'g';
+  document.getElementById('totWater').textContent = (d.water || 0) + 'ml';
+  document.getElementById('totSteps').textContent = d.steps || 0;
+  document.getElementById('summaryBurn').textContent = `Yakım: ${woBurn + stepBurn} kcal (Ant:${woBurn} + Adım:${stepBurn})`;
+  document.getElementById('stepsInput').value = d.steps || 0;
+  document.getElementById('stepsInfo').textContent = `${d.steps || 0} adım ≈ ${stepBurn} kcal yakım`;
+
+  let html = '';
+  d.foods.forEach((x, i) => {
+    html += `<div class="item"><div><div class="item-title">🍽️ ${x.name}</div><div class="item-sub">${x.qtyText} | ${x.kcal} kcal | P:${x.p}g K:${x.c}g Y:${x.f}g</div></div><button class="del no-print" onclick="delFood(${i})">✕</button></div>`;
   });
+  d.workouts.forEach((x, i) => {
+    html += `<div class="item"><div><div class="item-title">🏋️ ${x.name}</div><div class="item-sub">${x.min} dk | ${x.burn} kcal yakım</div></div><button class="del no-print" onclick="delWorkout(${i})">✕</button></div>`;
+  });
+  document.getElementById('logList').innerHTML = html || '<div class="item-sub">Bu gün için henüz kayıt yok.</div>';
 }
 
-window.useFav = (idx) => {
-  const day = getDay(document.getElementById('dateInput').value);
-  day.foods.push({ ...state.favorites[idx], id: Date.now() + Math.random() });
-  save(); renderDay();
-};
-window.delFav = (idx) => { state.favorites.splice(idx, 1); save(); renderFavs(); };
-
-function renderDay() {
-  const d = document.getElementById('dateInput').value;
-  const day = getDay(d);
-
-  const fList = document.getElementById('foodList');
-  fList.innerHTML = day.foods.length ? '' : '<div class="muted" style="margin-top:6px;">Bugün henüz yemek eklenmedi.</div>';
-  day.foods.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `
-      <div><strong>${item.name}</strong> <span class="muted">(${item.unitText}${item.sugarG ? ` + ${item.sugarG}g şeker` : ''}${item.oilG ? ` + ${item.oilG}g yağ` : ''})</span><br/>
-      <span class="muted">${item.kcal} kcal · P:${item.p}g · K:${item.c}g · Y:${item.f}g · L:${item.fiber || 0}g</span></div>
-      <button class="danger-btn" onclick="delFood(${item.id})">Sil</button>`;
-    fList.appendChild(div);
-  });
-
-  const wList = document.getElementById('workoutList');
-  wList.innerHTML = '';
-  day.workouts.forEach(w => {
-    const div = document.createElement('div');
-    div.className = 'list-item';
-    div.innerHTML = `<div><strong>${w.name}</strong> · ${w.min} dk · <span style="color:#4ade80;">${w.kcal} kcal</span></div>
-      <button class="danger-btn" onclick="delWorkout(${w.id})">Sil</button>`;
-    wList.appendChild(div);
-  });
-
-  document.getElementById('stepInput').value = day.steps || 0;
-  const stepKcal = Math.round((day.steps || 0) * 0.039);
-  document.getElementById('stepKcalText').textContent = `${stepKcal} kcal`;
-  document.getElementById('waterTotalText').textContent = `${day.waterMl || 0} ml`;
-
-  const intake = day.foods.reduce((s, x) => s + x.kcal, 0);
-  const p = day.foods.reduce((s, x) => s + x.p, 0);
-  const c = day.foods.reduce((s, x) => s + x.c, 0);
-  const f = day.foods.reduce((s, x) => s + x.f, 0);
-  const fiber = day.foods.reduce((s, x) => s + (x.fiber || 0), 0);
-  const wKcal = day.workouts.reduce((s, x) => s + x.kcal, 0);
-  const burned = stepKcal + wKcal;
-
-  document.getElementById('sumIntake').textContent = intake;
-  document.getElementById('sumBurned').textContent = burned;
-  document.getElementById('sumNet').textContent = intake - burned;
-  document.getElementById('sumProtein').textContent = `${p.toFixed(0)}g`;
-  document.getElementById('bdStep').textContent = `${stepKcal} kcal`;
-  document.getElementById('bdWorkout').textContent = `${wKcal} kcal`;
-  document.getElementById('bdCarb').textContent = `${c.toFixed(0)}g`;
-  document.getElementById('bdFat').textContent = `${f.toFixed(0)}g`;
-  document.getElementById('bdFiber').textContent = `${fiber.toFixed(0)}g`;
-}
-
-window.delFood = (id) => { const day = getDay(document.getElementById('dateInput').value); day.foods = day.foods.filter(x => x.id !== id); save(); renderDay(); };
-window.delWorkout = (id) => { const day = getDay(document.getElementById('dateInput').value); day.workouts = day.workouts.filter(x => x.id !== id); save(); renderDay(); };
-
-document.querySelectorAll('.tabs button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const t = btn.dataset.tab;
-    ['yemek','workout','adim','sivi','kilo','favori'].forEach(id => {
-      document.getElementById(`tab-${id}`).style.display = id === t ? 'block' : 'none';
-    });
-  };
-});
-
-document.getElementById('coachToggleBtn').onclick = () => {
-  coachMode = !coachMode;
-  document.getElementById('modeBadge').textContent = coachMode ? 'Coach Modu' : 'Kuzen Modu';
-};
-
-['foodSelect','vesselSelect','customMlInput','plateSelect','portionSelect','gramInput','sugarType','sugarCount','oilType','oilGrams'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => { syncVesselInput(); updatePreview(); });
-  document.getElementById(id).addEventListener('input', updatePreview);
-});
-document.getElementById('foodSelect').addEventListener('change', syncControls);
-
-document.getElementById('addFoodBtn').onclick = () => {
-  const day = getDay(document.getElementById('dateInput').value);
-  day.foods.push(calcMacro()); save(); renderDay();
-};
-
-document.getElementById('addManualBtn').onclick = () => {
-  const name = (document.getElementById('mName').value || '').trim();
-  const kcal = parseFloat(document.getElementById('mKcal').value || '0');
-  if (!name || !kcal) return;
-  const day = getDay(document.getElementById('dateInput').value);
-  day.foods.push({
-    id: Date.now() + Math.random(),
-    name, unitText: 'Manuel', sugarG: 0, oilG: 0,
-    kcal: Math.round(kcal),
-    p: +(parseFloat(document.getElementById('mP').value || '0')).toFixed(1),
-    c: +(parseFloat(document.getElementById('mC').value || '0')).toFixed(1),
-    f: +(parseFloat(document.getElementById('mF').value || '0')).toFixed(1),
-    satF: 0,
-    fiber: +(parseFloat(document.getElementById('mFiber').value || '0')).toFixed(1)
-  });
-  document.getElementById('mName').value = '';
-  document.getElementById('mKcal').value = '';
-  save(); renderDay();
-};
-
-document.getElementById('saveFavBtn').onclick = () => {
-  state.favorites.push(calcMacro()); save(); renderFavs();
-};
-
-document.getElementById('addWorkoutBtn').onclick = () => {
-  const opt = document.getElementById('workoutType').selectedOptions[0];
-  const met = parseFloat(opt.dataset.met || '5');
-  const min = Math.max(1, parseFloat(document.getElementById('workoutMin').value || '30'));
-  const kg = Math.max(35, parseFloat(document.getElementById('workoutKg').value || '71'));
-  const day = getDay(document.getElementById('dateInput').value);
-  day.workouts.push({ id: Date.now() + Math.random(), name: opt.textContent, min, kcal: Math.round(met * kg * (min / 60)) });
-  save(); renderDay();
-};
-
-document.getElementById('saveStepBtn').onclick = () => {
-  const day = getDay(document.getElementById('dateInput').value);
-  day.steps = Math.max(0, parseInt(document.getElementById('stepInput').value || '0', 10));
-  save(); renderDay();
-};
-
-document.getElementById('addWeighBtn').onclick = () => {
-  const kg = parseFloat(document.getElementById('weighKgInput').value);
-  const date = document.getElementById('dateInput').value;
-  if (!kg) return;
-  state.weighIns.push({ date, kg });
-  save(); renderWeigh();
-};
-document.getElementById('targetKgInput').addEventListener('input', renderWeigh);
-document.getElementById('dateInput').addEventListener('change', renderDay);
-document.getElementById('dailyPdfBtn').onclick = () => window.print();
-document.getElementById('weeklyPdfBtn').onclick = () => window.print();
-
-document.getElementById('dateInput').value = new Date().toISOString().slice(0, 10);
-renderCategories(); renderSubcategories(); renderFoods(); renderWeigh(); renderFavs(); renderDay();
-pullCloud();
+(function init() {
+  document.getElementById('dateInput').value = new Date().toISOString().slice(0,10);
+  document.getElementById('dateInput').addEventListener('change', renderAll);
+  try {
+    const local = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (local) state = Object.assign(state, local);
+  } catch (e) {}
+  renderCategories();
+  renderAll();
+  pullCloud();
+})();
 </script>
 </body>
 </html>
