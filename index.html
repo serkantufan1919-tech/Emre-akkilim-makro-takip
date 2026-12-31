@@ -87,12 +87,25 @@
   .item-title { font-weight: 700; }
   .item-sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
   .del { background: transparent; border: none; color: #f87171; font-size: 15px; font-weight: 800; cursor: pointer; padding: 4px 7px; }
+  .coach-note {
+    background: #0f172a; border-left: 3px solid var(--accent); border-radius: 10px;
+    padding: 9px 11px; margin-top: 7px; font-size: 12.5px;
+  }
+  .coach-note.warn { border-left-color: var(--orange); }
+  .coach-note.risk { border-left-color: var(--red); }
+  .coach-note.ok { border-left-color: var(--green); }
+  .weekly-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; }
+  .weekly-table th, .weekly-table td { border: 1px solid var(--border); padding: 6px 5px; text-align: center; }
+  .weekly-table th { background: #0f172a; color: #cbd5e1; }
   .hidden { display: none !important; }
+  .print-only { display: none; }
   @media print {
     body { background: #fff; color: #000; padding: 0; }
     .no-print { display: none !important; }
+    .print-only { display: block !important; }
     .card { border: 1px solid #ccc; background: #fff; color: #000; }
-    .kpi, .item { border: 1px solid #ddd; background: #fff; color: #000; }
+    .kpi, .item, .coach-note { border: 1px solid #ddd; background: #fff; color: #000; }
+    .weekly-table th, .weekly-table td { border: 1px solid #bbb; background: #fff; color: #000; }
   }
 </style>
 </head>
@@ -110,12 +123,12 @@
 
     <div class="row no-print">
       <input type="date" id="dateInput">
-      <button class="btn btn-green" style="flex:0 0 auto;" onclick="window.print()">Haftalık PDF</button>
+      <button class="btn btn-green" style="flex:0 0 auto;" onclick="printReport('weekly')">Haftalık PDF</button>
     </div>
 
     <div class="row no-print" style="margin-top:8px;">
       <button class="btn" style="flex:0 0 auto;" onclick="pullCloud(true)">Yenile</button>
-      <button class="btn" style="flex:0 0 auto;" onclick="window.print()">Günlük PDF</button>
+      <button class="btn" style="flex:0 0 auto;" onclick="printReport('daily')">Günlük PDF</button>
       <div class="sync-txt" id="syncStatus">Yerel / Beklemede</div>
     </div>
 
@@ -139,13 +152,31 @@
       <div class="kpi"><b id="totKcal">0</b><span>Alınan kcal</span></div>
       <div class="kpi"><b id="totP">0g</b><span>Protein</span></div>
       <div class="kpi"><b id="totC">0g</b><span>Karb</span></div>
-      <div class="kpi"><b id="totF">0g</b><span>Yağ</span></div>
+      <div class="kpi"><b id="totF">0g</b><span>Toplam Yağ</span></div>
     </div>
     <div class="grid4" style="margin-top:6px;">
-      <div class="kpi"><b id="totSatF">0g</b><span>Doymuş</span></div>
+      <div class="kpi"><b id="totSatF">0g</b><span>Doymuş Yağ</span></div>
+      <div class="kpi"><b id="totUnsatF">0g</b><span>Doymamış Yağ</span></div>
       <div class="kpi"><b id="totFib">0g</b><span>Lif</span></div>
       <div class="kpi"><b id="totWater">0ml</b><span>Su/Sıvı</span></div>
+    </div>
+    <div class="grid4" style="margin-top:6px;">
       <div class="kpi"><b id="totSteps">0</b><span>Adım</span></div>
+      <div class="kpi"><b id="totNetKcal">0</b><span>Net kcal</span></div>
+      <div class="kpi" style="grid-column:span 2;"><b id="totBalance">Dengeli</b><span>Enerji Durumu</span></div>
+    </div>
+  </div>
+
+  <!-- KOÇ YORUMU & RAPOR -->
+  <div class="card" id="coachCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:13.5px;" id="reportTitle">Koç Yorumu & Makro Analizi</b>
+      <span id="reportDateLabel" style="font-size:11.5px;color:var(--muted);"></span>
+    </div>
+    <div id="coachList" style="margin-top:8px;"></div>
+    <div id="weeklySection" class="hidden print-only" style="margin-top:12px;">
+      <b style="font-size:13px;">Son 7 Gün Özeti</b>
+      <div id="weeklyTableWrap"></div>
     </div>
   </div>
 
@@ -167,17 +198,17 @@
     </div>
 
     <div id="ctrlPlate" class="hidden">
-      <label>3. Porsiyon / Tabak Seçimi</label>
+      <label>3. Porsiyon / Tabak / Dilim Seçimi</label>
       <select id="plateSelect" onchange="calcMacro()">
-        <option value="0.5">Yarım Tabak / 0.5 Porsiyon</option>
-        <option value="1" selected>1 Normal Tabak / Porsiyon</option>
-        <option value="1.5">1.5 Tabak / Büyük Porsiyon</option>
-        <option value="2">2 Tabak / Duble Porsiyon</option>
+        <option value="0.5">Yarım Tabak / 0.5 Dilim</option>
+        <option value="1" selected>1 Normal Tabak / Dilim</option>
+        <option value="1.5">1.5 Tabak / Dilim</option>
+        <option value="2">2 Tabak / Dilim</option>
       </select>
     </div>
 
     <div id="ctrlPortion" class="hidden">
-      <label id="portionLabel">3. Adet</label>
+      <label id="portionLabel">3. Adet / Dilim</label>
       <input type="number" id="portionInput" value="1" min="0.5" step="0.5" oninput="calcMacro()">
     </div>
 
@@ -299,6 +330,17 @@ const JSONBIN_CONFIG = {
 const STORAGE_KEY = 'kuzen_fit_v5';
 const FETCH_TIMEOUT_MS = 8000;
 
+const TARGETS = {
+  kcal: 1850,
+  p: 120,
+  c: 200,
+  satF: 24,
+  unsatF: 45,
+  fiber: 22,
+  water: 2500,
+  steps: 10000
+};
+
 const CATEGORIES = [
   { id:'kahvalti', name:'Kahvaltı' },
   { id:'ekmek', name:'Ekmek' },
@@ -340,8 +382,8 @@ const FOODS = [
   { cat:'kahvalti', sub:'Peynir', name:'Süzme Peynir', mode:'gram', base:100, kcal:230, p:13, c:2, f:19, satF:12, fiber:0 },
   { cat:'kahvalti', sub:'Peynir', name:'Tulum Peyniri', mode:'gram', base:100, kcal:350, p:21, c:1, f:29, satF:18, fiber:0 },
   { cat:'kahvalti', sub:'Peynir', name:'Cheddar Peyniri', mode:'gram', base:100, kcal:403, p:25, c:1.3, f:33, satF:21, fiber:0 },
-  { cat:'kahvalti', sub:'Zeytin', name:'Siyah Zeytin (yenilebilir)', mode:'gram', base:100, kcal:205, p:1.5, c:3.8, f:21, satF:2.8, fiber:3 },
-  { cat:'kahvalti', sub:'Zeytin', name:'Yeşil Zeytin (yenilebilir)', mode:'gram', base:100, kcal:145, p:1, c:3.8, f:15, satF:2, fiber:3.3 },
+  { cat:'kahvalti', sub:'Zeytin', name:'Siyah Zeytin (çekirdek düşülmüş yenilebilir)', mode:'gram', base:100, kcal:205, p:1.5, c:3.8, f:21, satF:2.8, fiber:3 },
+  { cat:'kahvalti', sub:'Zeytin', name:'Yeşil Zeytin (çekirdek düşülmüş yenilebilir)', mode:'gram', base:100, kcal:145, p:1, c:3.8, f:15, satF:2, fiber:3.3 },
   { cat:'kahvalti', sub:'Yumurta', name:'Haşlanmış Yumurta (1 Adet L)', mode:'portion', base:1, kcal:78, p:6.3, c:0.6, f:5.3, satF:1.6, fiber:0 },
   { cat:'kahvalti', sub:'Yumurta', name:'Sahanda Yumurta (1 Adet)', mode:'portion', base:1, kcal:92, p:6.3, c:0.6, f:7, satF:2.2, fiber:0 },
   { cat:'kahvalti', sub:'Yumurta', name:'Menemen (1 Tabak)', mode:'plate', base:1, kcal:220, p:11, c:9, f:16, satF:4.5, fiber:2 },
@@ -383,7 +425,7 @@ const FOODS = [
   { cat:'firin', name:'Fırın Tavuk Patates', mode:'plate', base:1, kcal:340, p:28, c:26, f:13, satF:3.5, fiber:3 },
   { cat:'firin', name:'Patlıcan Musakka (Fırın)', mode:'plate', base:1, kcal:310, p:16, c:16, f:20, satF:6.5, fiber:4 },
   { cat:'firin', name:'Su Böreği (1 Dilim ~150g)', mode:'portion', base:1, kcal:360, p:13, c:38, f:17, satF:8, fiber:1.5 },
-  { cat:'firin', name:'Kol Böreği Kıymalı (1 Porsiyon)', mode:'portion', base:1, kcal:390, p:14, c:36, f:21, satF:7, fiber:1.5 },
+  { cat:'firin', name:'Kol Böreği Kıymalı (1 Dilim)', mode:'portion', base:1, kcal:390, p:14, c:36, f:21, satF:7, fiber:1.5 },
   { cat:'firin', name:'Tepsi Böreği Peynirli (1 Dilim)', mode:'portion', base:1, kcal:340, p:12, c:34, f:17, satF:7.5, fiber:1.2 },
   { cat:'firin', name:'Kır Pidesi (1 Adet)', mode:'portion', base:1, kcal:380, p:14, c:48, f:14, satF:4.5, fiber:2 },
   { cat:'makarna', name:'Sade Makarna (Haşlanmış)', mode:'plate', base:1, kcal:260, p:9, c:51, f:2, satF:0.4, fiber:2.5 },
@@ -434,7 +476,7 @@ const FOODS = [
   { cat:'tatli', sub:'Sütlü', name:'Keşkül (1 Kase)', mode:'portion', base:1, kcal:240, p:6, c:36, f:8, satF:3.2, fiber:1 },
   { cat:'tatli', sub:'Sütlü', name:'Muhallebi (1 Kase)', mode:'portion', base:1, kcal:220, p:5.5, c:35, f:6, satF:3.5, fiber:0 },
   { cat:'tatli', sub:'Hamur & Pasta', name:'San Sebastian Cheesecake (1 Dilim)', mode:'portion', base:1, kcal:420, p:8, c:30, f:30, satF:18, fiber:0.5 },
-  { cat:'tatli', sub:'Hamur & Pasta', name:'Limonlu / Frambuazlı Cheesecake', mode:'portion', base:1, kcal:380, p:6.5, c:36, f:23, satF:13, fiber:1 },
+  { cat:'tatli', sub:'Hamur & Pasta', name:'Limonlu / Frambuazlı Cheesecake (1 Dilim)', mode:'portion', base:1, kcal:380, p:6.5, c:36, f:23, satF:13, fiber:1 },
   { cat:'tatli', sub:'Hamur & Pasta', name:'Tiramisu (1 Dilim)', mode:'portion', base:1, kcal:330, p:5, c:36, f:18, satF:10, fiber:0.8 },
   { cat:'tatli', sub:'Hamur & Pasta', name:'Çikolatalı Yaş Pasta (1 Dilim)', mode:'portion', base:1, kcal:370, p:5, c:45, f:19, satF:10, fiber:2 },
   { cat:'tatli', sub:'Hamur & Pasta', name:'Islak Kek / Brownie (1 Dilim)', mode:'portion', base:1, kcal:320, p:4.5, c:42, f:15, satF:6, fiber:2 },
@@ -628,6 +670,7 @@ let currentSub = 'Peynir';
 let isSyncing = false;
 let pendingPush = false;
 let retryTimer = null;
+let printMode = 'daily';
 
 function getDate() { return document.getElementById('dateInput').value || new Date().toISOString().slice(0,10); }
 function getDayData(d) { return state.days[d] || { foods: [], workouts: [], steps: 0, water: 0 }; }
@@ -715,6 +758,7 @@ function toggleCoach() {
   state.coachMode = !state.coachMode;
   document.getElementById('modeBadge').textContent = state.coachMode ? 'Coach Modu' : 'Kuzen Modu';
   document.getElementById('coachBtn').textContent = state.coachMode ? 'Kuzen' : 'Coach';
+  renderAll();
 }
 
 function renderCategories() {
@@ -777,10 +821,11 @@ function calcMacro() {
   let mult = 1, qtyText = '';
   if (f.mode === 'gram') { const g = Number(document.getElementById('gramInput').value) || 0; mult = g / f.base; qtyText = `${g}g`; }
   else if (f.mode === 'plate') { const p = Number(document.getElementById('plateSelect').value) || 1; mult = p / f.base; qtyText = `${p} tabak`; }
-  else if (f.mode === 'portion') { const a = Number(document.getElementById('portionInput').value) || 1; mult = a / f.base; qtyText = `${a} adet`; }
+  else if (f.mode === 'portion') { const a = Number(document.getElementById('portionInput').value) || 1; mult = a / f.base; qtyText = `${a} adet/dilim`; }
   else if (f.mode === 'cup') { const ml = Number(document.getElementById('cupSelect').value) || 200; mult = ml / f.base; qtyText = `${ml} ml`; }
 
   let kcal = f.kcal * mult, p = f.p * mult, c = f.c * mult, fat = f.f * mult, satF = (f.satF||0) * mult, fiber = (f.fiber||0) * mult;
+  let unsatF = Math.max(0, fat - satF);
   if (f.sugarable) {
     const sq = Number(document.getElementById('sugarSelect').value) || 0;
     kcal += sq * 16; c += sq * 4;
@@ -788,19 +833,20 @@ function calcMacro() {
   }
   if (!document.getElementById('ctrlOil').classList.contains('hidden')) {
     const ov = document.getElementById('oilSelect').value;
-    if (ov === '5') { kcal += 44; fat += 5; satF += 0.7; qtyText += ' + 5g zeytinyağı'; }
-    if (ov === '10') { kcal += 88; fat += 10; satF += 1.4; qtyText += ' + 10g zeytinyağı'; }
-    if (ov === '15') { kcal += 132; fat += 15; satF += 2.1; qtyText += ' + 15g zeytinyağı'; }
-    if (ov === '5b') { kcal += 36; fat += 4; satF += 2.5; qtyText += ' + 5g tereyağı'; }
-    if (ov === '10b') { kcal += 72; fat += 8; satF += 5.1; qtyText += ' + 10g tereyağı'; }
+    if (ov === '5') { kcal += 44; fat += 5; satF += 0.7; unsatF += 4.3; qtyText += ' + 5g zeytinyağı'; }
+    if (ov === '10') { kcal += 88; fat += 10; satF += 1.4; unsatF += 8.6; qtyText += ' + 10g zeytinyağı'; }
+    if (ov === '15') { kcal += 132; fat += 15; satF += 2.1; unsatF += 12.9; qtyText += ' + 15g zeytinyağı'; }
+    if (ov === '5b') { kcal += 36; fat += 4; satF += 2.5; unsatF += 1.5; qtyText += ' + 5g tereyağı'; }
+    if (ov === '10b') { kcal += 72; fat += 8; satF += 5.1; unsatF += 2.9; qtyText += ' + 10g tereyağı'; }
   }
   const res = {
     name: f.name, qtyText,
     kcal: Math.round(kcal), p: Math.round(p*10)/10, c: Math.round(c*10)/10,
-    f: Math.round(fat*10)/10, satF: Math.round(satF*10)/10, fiber: Math.round(fiber*10)/10
+    f: Math.round(fat*10)/10, satF: Math.round(satF*10)/10, unsatF: Math.round(unsatF*10)/10,
+    fiber: Math.round(fiber*10)/10
   };
   document.getElementById('macroPreview').innerHTML =
-    `<b>${res.name}</b> (${res.qtyText})<br><span style="color:#93c5fd;">${res.kcal} kcal</span> | P: ${res.p}g | K: ${res.c}g | Y: ${res.f}g | Doymuş: ${res.satF}g | Lif: ${res.fiber}g`;
+    `<b>${res.name}</b> (${res.qtyText})<br><span style="color:#93c5fd;">${res.kcal} kcal</span> | P: ${res.p}g | K: ${res.c}g | Yağ: ${res.f}g (Doymuş: ${res.satF}g, Doymamış: ${res.unsatF}g) | Lif: ${res.fiber}g`;
   return res;
 }
 
@@ -829,37 +875,150 @@ function renderWeights() {
 }
 function renderFavs() {
   const el = document.getElementById('favList');
-  el.innerHTML = state.favorites.length ? state.favorites.map((f, i) =>
-    `<div class="item"><div><div class="item-title">${f.name}</div><div class="item-sub">${f.qtyText} | ${f.kcal} kcal | P:${f.p}g K:${f.c}g Y:${f.f}g</div></div><div style="display:flex;gap:4px;"><button class="btn btn-blue" style="padding:5px 8px;font-size:11px;" onclick="useFav(${i})">Ekle</button><button class="del" onclick="delFav(${i})">✕</button></div></div>`
-  ).join('') : '<div class="item-sub">Favori yok.</div>';
+  el.innerHTML = state.favorites.length ? state.favorites.map((f, i) => {
+    const unsat = f.unsatF != null ? f.unsatF : Math.max(0, (f.f||0) - (f.satF||0));
+    return `<div class="item"><div><div class="item-title">${f.name}</div><div class="item-sub">${f.qtyText} | ${f.kcal} kcal | P:${f.p}g K:${f.c}g Doymuş:${(f.satF||0).toFixed(1)}g Doymamış:${unsat.toFixed(1)}g</div></div><div style="display:flex;gap:4px;"><button class="btn btn-blue" style="padding:5px 8px;font-size:11px;" onclick="useFav(${i})">Ekle</button><button class="del" onclick="delFav(${i})">✕</button></div></div>`;
+  }).join('') : '<div class="item-sub">Favori yok.</div>';
 }
 function useFav(i) { ensureDay(getDate()).foods.push(state.favorites[i]); renderAll(); pushCloud(); }
 function delFav(i) { state.favorites.splice(i, 1); renderFavs(); pushCloud(); }
 function delFood(i) { ensureDay(getDate()).foods.splice(i, 1); renderAll(); pushCloud(); }
 function delWorkout(i) { ensureDay(getDate()).workouts.splice(i, 1); renderAll(); pushCloud(); }
 
+function buildCoachComments(m) {
+  const notes = [];
+  const net = m.kcal - m.burn;
+
+  if (net > TARGETS.kcal * 1.15) {
+    notes.push({ cls:'risk', txt:`<b>Net Kalori Fazlası (${Math.round(net)} kcal):</b> Hedefin çok üzerinde; fazla enerji yağ dokusuna dönebilir ve haftalık kilo hedefine ters işler.` });
+  } else if (net > TARGETS.kcal * 1.03) {
+    notes.push({ cls:'warn', txt:`<b>Hafif Kalori Fazlası (${Math.round(net)} kcal):</b> Açık daraldı; kas kazanım dönemindeysen kontrollü, yağ yakımındaysan porsiyonları kısmak gerekir.` });
+  } else if (net < TARGETS.kcal * 0.55) {
+    notes.push({ cls:'risk', txt:`<b>Sert Kalori Açığı (${Math.round(net)} kcal):</b> Açık çok büyümüş; halsizlik, kas kaybı ve toparlanma düşüşü riski artar.` });
+  } else if (net < TARGETS.kcal * 0.85) {
+    notes.push({ cls:'ok', txt:`<b>Kontrollü Kalori Açığı (${Math.round(net)} kcal):</b> Yağ kaybı için makul aralıkta; protein ve uyku korunursa dengeli ilerler.` });
+  } else {
+    notes.push({ cls:'ok', txt:`<b>Net Kalori Dengeli (${Math.round(net)} kcal):</b> Alınan ve yakılan enerji hedef bandında.` });
+  }
+
+  if (m.c > TARGETS.c * 1.35) {
+    notes.push({ cls:'risk', txt:`<b>Karbonhidrat Aşırı Yüksek (${m.c.toFixed(0)}/${TARGETS.c}g):</b> İnsülin ve enerji fazlasıyla özellikle bel ve karın (visseral) çevresinde yağlanma riski artar.` });
+  } else if (m.c > TARGETS.c * 1.1) {
+    notes.push({ cls:'warn', txt:`<b>Karbonhidrat Yüksek (${m.c.toFixed(0)}/${TARGETS.c}g):</b> Glikojen depoları dolu ama günün geri kalanında basit karb eklenirse göbek çevresi birikimi hızlanabilir.` });
+  } else if (m.c < TARGETS.c * 0.5) {
+    notes.push({ cls:'warn', txt:`<b>Karbonhidrat Düşük (${m.c.toFixed(0)}/${TARGETS.c}g):</b> Antrenman verimi, glikojen yenilenmesi ve zihinsel odak düşebilir.` });
+  }
+
+  if (m.fiber < TARGETS.fiber * 0.7) {
+    notes.push({ cls:'warn', txt:`<b>Lif Düşük (${m.fiber.toFixed(1)}/${TARGETS.fiber}g):</b> Kabızlık, zayıf tokluk ve kan şekeri dalgalanması görülebilir.` });
+  } else if (m.fiber > TARGETS.fiber * 1.8) {
+    notes.push({ cls:'risk', txt:`<b>Lif Aşırı Yüksek (${m.fiber.toFixed(1)}/${TARGETS.fiber}g):</b> Bağırsaklarda gaz, şişkinlik, kramp, ishal ve bazı minerallerin emiliminde azalma yapabilir.` });
+  }
+
+  if (m.p < TARGETS.p * 0.75) {
+    notes.push({ cls:'warn', txt:`<b>Protein Düşük (${m.p.toFixed(1)}/${TARGETS.p}g):</b> Kas onarımı ve tokluk zayıf kalır.` });
+  } else if (m.p > TARGETS.p * 1.45) {
+    notes.push({ cls:'warn', txt:`<b>Protein Çok Yüksek (${m.p.toFixed(1)}/${TARGETS.p}g):</b> Ekstra kalori yükü, sindirim ağırlığı ve daha fazla su ihtiyacı oluşturur.` });
+  }
+
+  if (m.satF > TARGETS.satF * 1.2) {
+    notes.push({ cls:'risk', txt:`<b>Doymuş Yağ Aşırı Yüksek (${m.satF.toFixed(1)}/${TARGETS.satF}g):</b> LDL kolesterolü yükseltip damar sertliği ve kalp-damar riskini artırır.` });
+  } else if (m.satF > TARGETS.satF) {
+    notes.push({ cls:'warn', txt:`<b>Doymuş Yağ Sınırda/Üstünde (${m.satF.toFixed(1)}/${TARGETS.satF}g):</b> Kalp-damar sağlığı için sonraki öğünlerde tereyağı, kaymak ve yağlı şarküteriyi azalt.` });
+  } else if (m.satF < TARGETS.satF * 0.35) {
+    notes.push({ cls:'warn', txt:`<b>Doymuş Yağ Çok Düşük (${m.satF.toFixed(1)}/${TARGETS.satF}g):</b> Hormon sentezi ve yağda çözünen vitamin desteği zayıf kalabilir.` });
+  }
+
+  if (m.unsatF > TARGETS.unsatF * 1.35) {
+    notes.push({ cls:'warn', txt:`<b>Doymamış Yağ Çok Yüksek (${m.unsatF.toFixed(1)}/${TARGETS.unsatF}g):</b> Kalp dostu olsa da yoğun kalori (9 kcal/g) nedeniyle toplam enerji fazlası ve kilo alımı yapar.` });
+  } else if (m.unsatF < TARGETS.unsatF * 0.5) {
+    notes.push({ cls:'warn', txt:`<b>Doymamış Yağ Düşük (${m.unsatF.toFixed(1)}/${TARGETS.unsatF}g):</b> Omega ve damar koruyucu yağ desteği az.` });
+  }
+
+  if (m.water < TARGETS.water * 0.65) {
+    notes.push({ cls:'warn', txt:`<b>Su Düşük (${m.water}/${TARGETS.water}ml):</b> Odak düşüşü, baş ağrısı ve idrar koyulaşması görülebilir.` });
+  } else if (m.water > TARGETS.water * 1.8) {
+    notes.push({ cls:'risk', txt:`<b>Su Aşırı Yüksek (${m.water}/${TARGETS.water}ml):</b> Elektrolit seyrelmesi (hiponatremi) ve uyku/gün içi sık tuvalet bölünmesi riski doğar.` });
+  }
+
+  if (m.steps < TARGETS.steps * 0.5) {
+    notes.push({ cls:'warn', txt:`<b>Adım Düşük (${m.steps}/${TARGETS.steps}):</b> Günlük NEAT düşük; gün sonu toparlanma ve enerji harcaması zayıf kalır.` });
+  } else if (m.steps > 22000) {
+    notes.push({ cls:'risk', txt:`<b>Aşırı Adım (${m.steps}):</b> Genel zararı olmasa da baldır, kaval, ayak tabanı yorgunluğu ve aşil/diz zorlanması riski artar.` });
+  } else if (m.steps > 15000) {
+    notes.push({ cls:'ok', txt:`<b>Yüksek Adım (${m.steps}):</b> Kondisyon ve yakım iyi; bacak/eklem sertliği hissedersen esneme ekle.` });
+  }
+
+  return notes;
+}
+
+function renderWeeklyTable(baseDate) {
+  const ref = new Date(baseDate + 'T00:00:00');
+  let rows = '';
+  for (let i = 6; i >= 0; i--) {
+    const dt = new Date(ref);
+    dt.setDate(ref.getDate() - i);
+    const key = dt.toISOString().slice(0,10);
+    const d = getDayData(key);
+    let kcal = 0, p = 0, c = 0, satF = 0, unsatF = 0;
+    d.foods.forEach(x => {
+      const u = x.unsatF != null ? x.unsatF : Math.max(0, (x.f||0) - (x.satF||0));
+      kcal += x.kcal||0; p += x.p||0; c += x.c||0; satF += x.satF||0; unsatF += u;
+    });
+    rows += `<tr><td>${key.slice(5)}</td><td>${Math.round(kcal)}</td><td>${p.toFixed(0)}g</td><td>${c.toFixed(0)}g</td><td>${satF.toFixed(0)}g</td><td>${unsatF.toFixed(0)}g</td><td>${d.steps||0}</td></tr>`;
+  }
+  document.getElementById('weeklyTableWrap').innerHTML =
+    `<table class="weekly-table"><thead><tr><th>Gün</th><th>Kcal</th><th>P</th><th>K</th><th>Doymuş</th><th>Doymamış</th><th>Adım</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function printReport(mode) {
+  printMode = mode;
+  const isWeekly = mode === 'weekly';
+  document.getElementById('reportTitle').textContent = isWeekly ? 'Haftalık Koç Raporu' : 'Günlük Koç Raporu';
+  document.getElementById('weeklySection').classList.toggle('hidden', !isWeekly);
+  if (isWeekly) renderWeeklyTable(getDate());
+  window.print();
+}
+
 function renderAll() {
-  const d = getDayData(getDate());
-  let kcal = 0, p = 0, c = 0, f = 0, satF = 0, fib = 0;
-  d.foods.forEach(x => { kcal += x.kcal; p += x.p; c += x.c; f += x.f; satF += (x.satF||0); fib += (x.fiber||0); });
-  const woBurn = d.workouts.reduce((a, b) => a + b.burn, 0);
+  const dKey = getDate();
+  const d = getDayData(dKey);
+  let kcal = 0, p = 0, c = 0, f = 0, satF = 0, unsatF = 0, fib = 0;
+  d.foods.forEach(x => {
+    const u = x.unsatF != null ? x.unsatF : Math.max(0, (x.f||0) - (x.satF||0));
+    kcal += x.kcal||0; p += x.p||0; c += x.c||0; f += x.f||0; satF += x.satF||0; unsatF += u; fib += x.fiber||0;
+  });
+  const woBurn = d.workouts.reduce((a, b) => a + (b.burn||0), 0);
   const stepBurn = Math.round((d.steps || 0) * 0.04);
+  const totalBurn = woBurn + stepBurn;
+  const net = kcal - totalBurn;
 
   document.getElementById('totKcal').textContent = Math.round(kcal);
   document.getElementById('totP').textContent = p.toFixed(1) + 'g';
   document.getElementById('totC').textContent = c.toFixed(1) + 'g';
   document.getElementById('totF').textContent = f.toFixed(1) + 'g';
   document.getElementById('totSatF').textContent = satF.toFixed(1) + 'g';
+  document.getElementById('totUnsatF').textContent = unsatF.toFixed(1) + 'g';
   document.getElementById('totFib').textContent = fib.toFixed(1) + 'g';
   document.getElementById('totWater').textContent = (d.water || 0) + 'ml';
   document.getElementById('totSteps').textContent = d.steps || 0;
-  document.getElementById('summaryBurn').textContent = `Yakım: ${woBurn + stepBurn} kcal (Ant:${woBurn} + Adım:${stepBurn})`;
+  document.getElementById('totNetKcal').textContent = Math.round(net);
+  document.getElementById('totBalance').textContent = net > TARGETS.kcal ? `+${Math.round(net - TARGETS.kcal)} Fazla` : `${Math.round(TARGETS.kcal - net)} Açık/Pay`;
+  document.getElementById('summaryBurn').textContent = `Yakım: ${totalBurn} kcal (Ant:${woBurn} + Adım:${stepBurn})`;
   document.getElementById('stepsInput').value = d.steps || 0;
   document.getElementById('stepsInfo').textContent = `${d.steps || 0} adım ≈ ${stepBurn} kcal yakım`;
+  document.getElementById('reportDateLabel').textContent = dKey;
+
+  const notes = buildCoachComments({
+    kcal, p, c, f, satF, unsatF, fiber: fib,
+    water: d.water || 0, steps: d.steps || 0, burn: totalBurn
+  });
+  document.getElementById('coachList').innerHTML = notes.map(n => `<div class="coach-note ${n.cls}">${n.txt}</div>`).join('');
 
   let html = '';
   d.foods.forEach((x, i) => {
-    html += `<div class="item"><div><div class="item-title">🍽️ ${x.name}</div><div class="item-sub">${x.qtyText} | ${x.kcal} kcal | P:${x.p}g K:${x.c}g Y:${x.f}g</div></div><button class="del no-print" onclick="delFood(${i})">✕</button></div>`;
+    const u = x.unsatF != null ? x.unsatF : Math.max(0, (x.f||0) - (x.satF||0));
+    html += `<div class="item"><div><div class="item-title">🍽️ ${x.name}</div><div class="item-sub">${x.qtyText} | ${x.kcal} kcal | P:${x.p}g K:${x.c}g | Doymuş:${(x.satF||0).toFixed(1)}g Doymamış:${u.toFixed(1)}g</div></div><button class="del no-print" onclick="delFood(${i})">✕</button></div>`;
   });
   d.workouts.forEach((x, i) => {
     html += `<div class="item"><div><div class="item-title">🏋️ ${x.name}</div><div class="item-sub">${x.min} dk | ${x.burn} kcal yakım</div></div><button class="del no-print" onclick="delWorkout(${i})">✕</button></div>`;
