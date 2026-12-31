@@ -54,7 +54,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
     th { font-size: 12px; color: var(--muted); background: #f8fafc; }
-    .status-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e2e8f0; color: var(--navy); font-weight: 600; }
+    .status-pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e2e8f0; color: var(--navy); font-weight: 600; max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .status-pill.ok { background: #d1fae5; color: #065f46; }
     .status-pill.err { background: #fee2e2; color: #991b1b; }
     .report-wrap { display: none; }
@@ -813,36 +813,85 @@
   function setSync(text, cls) {
     const el = document.getElementById("syncStatus");
     el.textContent = text;
+    el.title = text;
     el.className = "status-pill " + (cls || "");
+  }
+
+  function parseRecord(raw) {
+    if (!raw || typeof raw !== "object") return { days: {} };
+    const rec = raw.record && typeof raw.record === "object" ? raw.record : raw;
+    if (rec && rec.days && typeof rec.days === "object") return { days: rec.days };
+    if (rec && typeof rec === "object") {
+      const days = {};
+      Object.keys(rec).forEach(k => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && rec[k] && typeof rec[k] === "object") {
+          days[k] = rec[k];
+        }
+      });
+      return { days };
+    }
+    return { days: {} };
   }
 
   async function loadFromCloud() {
     setSync("Yükleniyor...", "");
     try {
-      const res = await fetch(BIN_URL + "/latest", { headers: { "X-Master-Key": MASTER_KEY } });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      const res = await fetch(`${BIN_URL}/latest?meta=false&t=${Date.now()}`, {
+        cache: "no-store",
+        headers: {
+          "X-Master-Key": MASTER_KEY,
+          "X-Access-Key": MASTER_KEY
+        }
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`GET ${res.status}${body ? " " + body.slice(0, 70) : ""}`);
+      }
       const data = await res.json();
-      state = data.record && typeof data.record === "object" ? data.record : { days: {} };
-      if (!state.days) state.days = {};
+      state = parseRecord(data);
       setSync("Canlı Senkron", "ok");
       renderAll();
     } catch (e) {
-      setSync("Bağlantı Hatası", "err");
+      setSync(`Bağlantı Hatası (${e.message || "Ağ"})`, "err");
     }
   }
 
   async function saveToCloud() {
     setSync("Kaydediliyor...", "");
+    const payload = JSON.stringify({ days: state.days || {} });
+    const headers = {
+      "Content-Type": "application/json",
+      "X-Master-Key": MASTER_KEY,
+      "X-Access-Key": MASTER_KEY,
+      "X-Bin-Versioning": "false"
+    };
     try {
-      const res = await fetch(BIN_URL, {
+      let res = await fetch(BIN_URL, {
         method: "PUT",
-        headers: { "Content-Type": "application/json", "X-Master-Key": MASTER_KEY },
-        body: JSON.stringify(state)
+        headers,
+        body: payload
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok && (res.status === 405 || res.status === 501)) {
+        res = await fetch(BIN_URL, {
+          method: "PATCH",
+          headers,
+          body: payload
+        });
+      }
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`PUT ${res.status}${body ? " " + body.slice(0, 70) : ""}`);
+      }
+      const out = await res.json().catch(() => null);
+      if (out) {
+        const parsed = parseRecord(out);
+        if (Object.keys(parsed.days).length > 0 || Object.keys(state.days || {}).length === 0) {
+          state = parsed;
+        }
+      }
       setSync("Kaydedildi", "ok");
     } catch (e) {
-      setSync("Kayıt Hatası", "err");
+      setSync(`Kayıt Hatası (${e.message || "Ağ/CORS"})`, "err");
     }
   }
 
