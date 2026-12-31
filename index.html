@@ -3,325 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haftalık Makro Takip & Rapor — Emre Akkilim</title>
+  <title>Kuzen Fit — Emre Akkilim (kuzen_fit_v5)</title>
   <style>
     :root {
-      --bg: #F8F7F4;
-      --surface: #FFFFFF;
-      --border: #E4E2DC;
-      --ink: #162232;
-      --muted: #5A6572;
-      --accent: #B87A2B;
-      --ok: #2E6F5E;
-      --warn: #A86E1E;
-      --bad: #A63A3A;
+      --bg: #0b1017;
+      --surface: #121a24;
+      --surface-2: #182230;
+      --border: #263447;
+      --text: #e6edf5;
+      --muted: #93a4b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
       --radius: 14px;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+      color: var(--text);
+      line-height: 1.45;
     }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    header.top {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px;
     }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 16px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      letter-spacing: -0.01em;
-    }
-    .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    button, select, input {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      background: var(--surface);
-      color: var(--ink);
-    }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: opacity 0.15s ease, background 0.15s ease;
-    }
-    button:hover { opacity: 0.9; }
-    button.primary {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-    button.accent {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
-    .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-    }
-    .form-grid label {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
-    .oil-sub { font-size: 0.82rem; color: var(--muted); padding-left: 14px; }
+    .brand h1 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
     .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--accent);
     }
-    .pill.ok { background: #e6f2ee; color: var(--ok); }
-    .pill.warn { background: #f9efe1; color: var(--warn); }
-    .pill.bad { background: #f9e6e6; color: var(--bad); }
-    .sync-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .pill.ok { color: var(--accent-2); border-color: rgba(34,197,94,.4); }
+    .pill.bad { color: var(--bad); border-color: rgba(239,68,68,.4); }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, input {
+      font: inherit; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
     }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(22, 34, 50, 0.55);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 24px 14px;
-      overflow-y: auto;
-      z-index: 999;
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+    button.good { background: #15803d; border-color: #22c55e; color: #fff; }
+    button.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.5); color: #fca5a5; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px; margin-top: 14px;
     }
-    .modal-backdrop.open { display: flex; }
-    .report-sheet {
-      width: 100%;
-      max-width: 820px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
-      background-image: radial-gradient(rgba(22,34,50,0.04) 1px, transparent 0);
-      background-size: 18px 18px;
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi .lbl { font-size: 0.74rem; color: var(--muted); }
+    .kpi .val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-top: 14px;
     }
-    .report-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
+    .card h2 { margin: 0 0 12px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; color: var(--muted); }
+    .days-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .day-btn { padding: 7px 11px; font-size: 0.82rem; border-radius: 10px; }
+    .day-btn.active { background: #0369a1; border-color: #38bdf8; color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn.active { background: #0f766e; border-color: #2dd4bf; color: #fff; }
+    .fav-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fav-chip { font-size: 0.8rem; padding: 6px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; }
+    .report-box {
+      background: #ffffff; color: #0f172a; border-radius: var(--radius);
+      padding: 24px; margin-top: 16px; border: 1px solid #cbd5e1;
     }
-    .report-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+    .report-box h2, .report-box h3 { color: #0f172a; margin-top: 0; }
+    .report-box table th { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    .report-box td, .report-box th { border-color: #cbd5e1; color: #0f172a; }
+    .rep-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 14px; font-size: 0.88rem; }
+    .rep-item { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #f8fafc; }
+    .sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+    .toast {
+      position: fixed; right: 18px; bottom: 18px; z-index: 99;
+      background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; display: none;
     }
-    .sig-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      margin-top: 18px;
-    }
-    .sig-name { font-weight: 700; font-size: 1rem; color: var(--ink); }
-    .sig-meta { font-size: 0.8rem; color: var(--muted); }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     @media print {
-      body > *:not(#reportModal) { display: none !important; }
-      #reportModal { position: static; background: none; padding: 0; display: block !important; }
+      body { background: #fff; color: #000; }
+      .wrap > :not(#reportSection) { display: none !important; }
+      #reportSection { display: block !important; margin: 0; }
       .no-print { display: none !important; }
-      .report-sheet { box-shadow: none; border: none; max-width: 100%; padding: 0; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <h1>Haftalık Makro Takip</h1>
-        <div class="meta" id="headerMeta">Emre Akkilim • 29y • 180cm • 71kg • BMR 1695 kcal</div>
+    <header class="top">
+      <div class="brand">
+        <h1>Kuzen Fit <span class="pill" id="syncPill">Bulut Bağlanıyor...</span></h1>
+        <div class="meta" id="headerMeta">Emre Akkilim • 29y • 180cm • 71kg • BMR 1.695 kcal • Europe/Istanbul (+03:00)</div>
       </div>
-      <div class="toolbar">
-        <span class="sync-dot" id="syncStatus">Senkron bekleniyor...</span>
-        <button id="btnSyncNow" type="button">Şimdi Eşitle</button>
-        <button id="btnOpenReport" type="button" class="accent">Haftalık Rapor & PDF</button>
+      <div class="actions">
+        <button id="btnSyncNow" class="primary">Şimdi Eşitle</button>
+        <button id="btnToggleReport" class="good">Haftalık Rapor &amp; PDF</button>
       </div>
     </header>
 
-    <div class="grid" id="dailyStats"></div>
+    <section class="kpis" id="kpiStrip"></section>
 
-    <div class="card">
-      <div class="form-grid">
-        <label>
-          Tarih (+03:00)
-          <input type="date" id="daySelect" />
-        </label>
-        <label>
-          Kayıt Giren
-          <select id="actorSelect">
-            <option value="Serkan">Serkan</option>
-            <option value="Emre">Emre</option>
-          </select>
-        </label>
-        <label>
-          Öğün
-          <select id="mealSelect">
-            <option value="Kahvaltı">Kahvaltı</option>
-            <option value="Öğle">Öğle</option>
-            <option value="Ara / İçecek">Ara / İçecek</option>
-            <option value="Akşam">Akşam</option>
-            <option value="Atıştırma">Atıştırma</option>
-          </select>
-        </label>
-        <label>
-          Kategori (18 Grup)
-          <select id="catSelect"></select>
-        </label>
-        <label>
-          Ürün
-          <select id="foodSelect"></select>
-        </label>
-        <label>
-          Birim / Porsiyon
-          <select id="unitSelect"></select>
-        </label>
-        <label>
-          Adet / Çarpan
-          <input type="number" id="qtyInput" min="0.25" step="0.25" value="1" />
-        </label>
-        <label>
-          Pişirme Yağı (Katman)
-          <select id="oilSelect">
-            <option value="none|0">Yağ eklenmedi</option>
-            <option value="zeytinyagi|10">Zeytinyağı (10g)</option>
-            <option value="aycicek|10">Ayçiçek yağı (10g)</option>
-            <option value="tereyagi|10">Tereyağı (10g)</option>
-            <option value="kanola|10">Kanola yağı (10g)</option>
-            <option value="ic_yag|10">İç/kuyruk yağı (10g)</option>
-          </select>
-        </label>
-        <label>
-          Yağ Gramajı (g)
-          <input type="number" id="oilGramsInput" min="0" step="1" value="0" />
-        </label>
-        <label>
-          Sıvı (ml)
-          <input type="number" id="fluidInput" min="0" step="50" value="0" />
-        </label>
-        <label>
-          Küp Şeker (2g adet)
-          <input type="number" id="cubeSugarInput" min="0" step="1" value="0" />
-        </label>
-        <label>
-          Toz Şeker (5g adet)
-          <input type="number" id="powderSugarInput" min="0" step="1" value="0" />
-        </label>
-        <label>
-          Kilo (kg, opsiyonel)
-          <input type="number" id="weightInput" min="40" max="200" step="0.1" placeholder="ör. 71.0" />
-        </label>
-      </div>
-      <div class="row-actions">
-        <button id="btnAddEntry" type="button" class="primary">Kaydı Ekle</button>
-        <button id="btnSaveWeight" type="button">Sadece Kilo Kaydet</button>
-      </div>
+    <div class="days-bar" id="daysBar"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>
+          <span>Öğün &amp; Ek Kayıt</span>
+          <span class="pill" id="activeDateLabel">-</span>
+        </h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="meal">Öğün Girişi</button>
+          <button class="tab-btn" data-tab="favs">Favoriler</button>
+          <button class="tab-btn" data-tab="weight">12 Günlük Kilo Takibi</button>
+        </div>
+
+        <div id="tab-meal">
+          <div class="form-grid">
+            <label class="field">Kayıt Giren
+              <select id="actorSelect">
+                <option value="Serkan Tufan">Serkan Tufan</option>
+                <option value="Emre Akkilim">Emre Akkilim</option>
+              </select>
+            </label>
+            <label class="field">Öğün
+              <select id="mealTypeSelect">
+                <option value="Kahvaltı">Kahvaltı</option>
+                <option value="Öğle">Öğle</option>
+                <option value="Akşam">Akşam</option>
+                <option value="Ara Öğün / Dışarı">Ara Öğün / Dışarı</option>
+              </select>
+            </label>
+            <label class="field">Alt Kategori
+              <select id="catSelect"></select>
+            </label>
+            <label class="field">Ürün
+              <select id="foodSelect"></select>
+            </label>
+            <label class="field">Birim / Net Gramaj
+              <select id="unitSelect"></select>
+            </label>
+            <label class="field">Adet / Katsayı
+              <input type="number" id="qtyInput" value="1" min="0.25" step="0.25" />
+            </label>
+          </div>
+
+          <div class="form-grid" style="margin-top:10px;">
+            <label class="field">Pişirme Yağı Katmanı (Ayrı)
+              <select id="oilSelect">
+                <option value="none|0|0|0|0">Yağ eklenmedi / 0 g</option>
+                <option value="zeytinyagi_tk|5|45|0.7|4.3">Zeytinyağı • 1 tatlı kaşığı / 5 g</option>
+                <option value="zeytinyagi_yk|10|90|1.4|8.6">Zeytinyağı • 1 yemek kaşığı / 10 g</option>
+                <option value="tereyagi_tk|5|36|2.6|1.4">Tereyağı • 1 tatlı kaşığı / 5 g</option>
+                <option value="tereyagi_yk|10|72|5.1|2.8">Tereyağı • 1 yemek kaşığı / 10 g</option>
+                <option value="aycicek_yk|10|90|1.1|8.9">Ayçiçek Yağı • 1 yemek kaşığı / 10 g</option>
+              </select>
+            </label>
+            <label class="field">Yağ Adedi
+              <input type="number" id="oilQtyInput" value="0" min="0" step="0.5" />
+            </label>
+            <label class="field">Sıvı (İçecek / Bardak)
+              <select id="drinkSelect">
+                <option value="none|0|0">İçecek yok</option>
+                <option value="su_200|200|0">Su • 1 su bardağı / 200 ml</option>
+                <option value="cay_100|100|0">Çay • 1 çay bardağı / 100 ml</option>
+                <option value="kahve_150|150|5">Filtre/Türk Kahvesi • 1 fincan / 150 ml</option>
+                <option value="ayran_200|200|76">Ayran • 1 su bardağı / 200 ml</option>
+                <option value="ayran_raki|170|65">Ayran • 1 rakı bardağı / 170 ml</option>
+                <option value="kefir_250|250|125">Kefir • 1 şişe / 250 ml</option>
+                <option value="soda_200|200|0">Maden Suyu • 1 şişe / 200 ml</option>
+              </select>
+            </label>
+            <label class="field">Küp Şeker (2 g / adet)
+              <input type="number" id="cubeSugarInput" value="0" min="0" step="1" />
+            </label>
+            <label class="field">Toz Şeker (5 g / ölçek)
+              <input type="number" id="powderSugarInput" value="0" min="0" step="1" />
+            </label>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="btnAddMeal" class="good">Öğünü Ekle &amp; Buluta Yaz</button>
+            <button id="btnSaveFav">Favoriye Kaydet</button>
+            <span class="meta" id="mealPreview"></span>
+          </div>
+        </div>
+
+        <div id="tab-favs" style="display:none;">
+          <div class="fav-list" id="favList"></div>
+        </div>
+
+        <div id="tab-weight" style="display:none;">
+          <div class="form-grid" style="margin-bottom:10px;">
+            <label class="field">Kilo Kaydı (kg)
+              <input type="number" id="weightInput" step="0.1" min="40" max="200" value="71.0" />
+            </label>
+            <label class="field">&nbsp;
+              <button id="btnSaveWeight" class="primary">Kilo Kaydet</button>
+            </label>
+          </div>
+          <div id="weightDeltaBox" class="meta" style="margin-bottom:10px;"></div>
+          <table>
+            <thead><tr><th>Tarih</th><th>Kilo (kg)</th></tr></thead>
+            <tbody id="weightTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Adım &amp; Workout (Ayrı Kartlar)</h2>
+        <div class="form-grid">
+          <label class="field">Adım Sayısı
+            <input type="number" id="stepsInput" min="0" step="100" value="0" />
+          </label>
+          <label class="field">Yürüyüş Süresi (30–200 dk)
+            <input type="number" id="walkMinInput" min="30" max="200" step="5" value="45" />
+          </label>
+        </div>
+        <div class="meta" id="stepCalcPreview" style="margin-top:8px;"></div>
+        <div style="margin-top:8px;">
+          <button id="btnSaveSteps" class="primary">Adımı Kaydet</button>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <div class="form-grid">
+          <label class="field">Dumbbell Split
+            <select id="splitSelect">
+              <option value="Göğüs & Omuz|4.8">Göğüs &amp; Omuz</option>
+              <option value="Sırt & Kol|4.6">Sırt &amp; Kol</option>
+              <option value="Bacak & Karın|5.2">Bacak &amp; Karın</option>
+              <option value="Dinlenme|1.5">Dinlenme</option>
+            </select>
+          </label>
+          <label class="field">Süre (30–70 dk)
+            <input type="number" id="workoutMinInput" min="30" max="70" step="5" value="45" />
+          </label>
+        </div>
+        <div class="meta" id="workoutCalcPreview" style="margin-top:8px;"></div>
+        <div style="margin-top:8px;">
+          <button id="btnSaveWorkout" class="good">Workout Kaydet</button>
+        </div>
+      </section>
     </div>
 
-    <div class="card">
+    <section class="card">
+      <h2>Günlük Kayıt Listesi</h2>
       <table>
         <thead>
           <tr>
-            <th>Saat / Tarih</th>
-            <th>Giren</th>
-            <th>Öğün & Ürün</th>
-            <th>Net Gram</th>
+            <th>Öğün / Tür</th>
+            <th>Kalem &amp; Ölçü</th>
+            <th>Yağ Katmanı</th>
+            <th>Sıvı / Şeker</th>
             <th>kcal</th>
             <th>P / K / Y</th>
             <th>SFA / UFA</th>
-            <th></th>
+            <th>İşlem</th>
           </tr>
         </thead>
-        <tbody id="logBody"></tbody>
+        <tbody id="entriesBody"></tbody>
       </table>
-    </div>
+      <div class="meta" id="dayWorkoutsSummary" style="margin-top:10px;"></div>
+    </section>
+
+    <section id="reportSection" class="report-box" style="display:none;"></section>
   </div>
 
-  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
-    <div class="report-sheet" id="reportSheet"></div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "kuzen_fit_v5";
-    const CYCLE_START_DATE = "2027-01-07"; // 7 günlük döngü başlangıcı; 14.01.2027 (8. gün) otomatik yeni hafta açar
-    const JSONBIN_CONFIG = {
-      binId: "",
-      apiKey: "",
-      endpoint: "https://api.jsonbin.io/v3/b"
+    const CLOUD_CONFIG = {
+      binId: "6b361e4720bef432c7503e93",
+      apiKey: "$2a$10$z.il0LdChGaLt3PKWySKROgnLjB8t9MvO8IBUjGmi4qVjycaI61G0",
+      endpoint: "https://api.jsonbin.io/v3/b/6b361e4720bef432c7503e93"
     };
 
     const PROFILE = {
@@ -330,700 +295,654 @@
       heightCm: 180,
       weightKg: 71,
       bmr: 1695,
+      signer: "Serkan Tufan",
+      cycleStart: "2027-01-07",
       targets: {
         kcal: 2250,
-        proteinMin: 85,
-        proteinMax: 95,
-        carbsMin: 240,
-        carbsMax: 280,
-        fatMin: 45,
-        fatMax: 60,
+        proteinMin: 85, proteinMax: 95,
+        carbsMin: 240, carbsMax: 280,
+        fatMin: 45, fatMax: 60,
         sfaMax: 20,
-        fiberMin: 28
+        fiberMin: 28,
+        stepsWeekday: 7000,
+        stepsWeekend: 11000,
+        workoutDays: 3
       }
     };
 
-    const OILS = {
-      zeytinyagi: { name: "Zeytinyağı", kcalPerG: 8.84, fat: 1, sfa: 0.14, ufa: 0.86 },
-      aycicek:    { name: "Ayçiçek yağı", kcalPerG: 8.84, fat: 1, sfa: 0.11, ufa: 0.89 },
-      tereyagi:   { name: "Tereyağı", kcalPerG: 7.17, fat: 0.81, sfa: 0.51, ufa: 0.30 },
-      kanola:     { name: "Kanola yağı", kcalPerG: 8.84, fat: 1, sfa: 0.07, ufa: 0.93 },
-      ic_yag:     { name: "İç/kuyruk yağı", kcalPerG: 9.0, fat: 1, sfa: 0.50, ufa: 0.50 }
+    const CATALOG = {
+      "Kahvaltılık Şarküteri": [
+        { name: "Beyaz Peynir (Az Yağlı)", units: [{ label: "1 kibrit kutusu / 30 g", g: 30, kcal: 66, p: 5.1, c: 0.8, f: 4.5, sfa: 2.8, ufa: 1.5, fiber: 0 }] },
+        { name: "Siyah Zeytin", units: [{ label: "5 adet / 25 g", g: 25, kcal: 36, p: 0.3, c: 1.2, f: 3.3, sfa: 0.5, ufa: 2.6, fiber: 0.8 }] },
+        { name: "Haşlanmış Yumurta", units: [{ label: "1 adet / 55 g", g: 55, kcal: 78, p: 6.3, c: 0.6, f: 5.3, sfa: 1.6, ufa: 3.1, fiber: 0 }] },
+        { name: "Hindi Füme", units: [{ label: "2 dilim / 40 g", g: 40, kcal: 44, p: 7.6, c: 0.8, f: 1.1, sfa: 0.3, ufa: 0.7, fiber: 0 }] },
+        { name: "Dana Sucuk", units: [{ label: "3 dilim / 36 g", g: 36, kcal: 118, p: 6.2, c: 1.0, f: 9.8, sfa: 4.1, ufa: 5.1, fiber: 0 }] }
+      ],
+      "Ekmek & Unlu": [
+        { name: "Tam Buğday Ekmeği", units: [{ label: "1 dilim / 35 g", g: 35, kcal: 86, p: 3.2, c: 15.4, f: 1.1, sfa: 0.2, ufa: 0.8, fiber: 2.4 }] },
+        { name: "Simit", units: [{ label: "1 adet / 100 g", g: 100, kcal: 295, p: 9.1, c: 54.0, f: 4.6, sfa: 0.7, ufa: 3.5, fiber: 3.1 }] },
+        { name: "Poğaça", units: [{ label: "1 adet / 85 g", g: 85, kcal: 310, p: 6.8, c: 34.0, f: 16.0, sfa: 7.8, ufa: 7.2, fiber: 1.6 }] }
+      ],
+      "Bakliyat": [
+        { name: "Yeşil Mercimek Yemeği", units: [
+          { label: "küçük kâse / 180 g", g: 180, kcal: 205, p: 13.0, c: 27.0, f: 4.8, sfa: 0.7, ufa: 3.8, fiber: 8.5 },
+          { label: "standart kâse / 280 g", g: 280, kcal: 320, p: 20.2, c: 42.0, f: 7.5, sfa: 1.1, ufa: 5.9, fiber: 13.2 }
+        ]}
+      ],
+      "Çorba": [
+        { name: "Mercimek Çorbası", units: [
+          { label: "1 kepçe / 100 g", g: 100, kcal: 68, p: 3.4, c: 10.5, f: 1.4, sfa: 0.3, ufa: 1.0, fiber: 2.1 },
+          { label: "orta kâse / 250 g", g: 250, kcal: 170, p: 8.5, c: 26.2, f: 3.5, sfa: 0.7, ufa: 2.5, fiber: 5.2 }
+        ]},
+        { name: "Et Suyu Çorbası", units: [
+          { label: "orta kâse / 250 g", g: 250, kcal: 135, p: 11.0, c: 9.0, f: 5.8, sfa: 2.4, ufa: 3.0, fiber: 0.6 }
+        ]}
+      ],
+      "Salata": [
+        { name: "Mevsim / Çoban Salata", units: [
+          { label: "1 yemek kaşığı / 25 g", g: 25, kcal: 28, p: 0.3, c: 1.2, f: 2.4, sfa: 0.3, ufa: 2.0, fiber: 0.5 },
+          { label: "2 yemek kaşığı / 50 g", g: 50, kcal: 56, p: 0.6, c: 2.4, f: 4.8, sfa: 0.6, ufa: 4.0, fiber: 1.0 },
+          { label: "küçük kâse / 120 g", g: 120, kcal: 95, p: 1.6, c: 8.2, f: 6.2, sfa: 0.9, ufa: 5.0, fiber: 2.8 },
+          { label: "salata tabağı / 200 g", g: 200, kcal: 155, p: 2.6, c: 13.0, f: 10.2, sfa: 1.5, ufa: 8.2, fiber: 4.6 },
+          { label: "büyük kâse / 300 g", g: 300, kcal: 225, p: 3.9, c: 19.5, f: 14.5, sfa: 2.1, ufa: 11.7, fiber: 6.9 }
+        ]}
+      ],
+      "Makarna & Mantı": [
+        { name: "Makarna (Sade/Salçalı)", units: [
+          { label: "orta kâse / 220 g", g: 220, kcal: 310, p: 10.5, c: 58.0, f: 3.8, sfa: 0.7, ufa: 2.8, fiber: 3.4 },
+          { label: "dolu tabak / 320 g", g: 320, kcal: 450, p: 15.2, c: 84.0, f: 5.5, sfa: 1.0, ufa: 4.1, fiber: 4.9 }
+        ]},
+        { name: "Mantı", units: [
+          { label: "orta kâse / 250 g", g: 250, kcal: 430, p: 18.0, c: 51.0, f: 16.5, sfa: 6.4, ufa: 8.8, fiber: 2.5 }
+        ]}
+      ],
+      "Balık": [
+        { name: "Konserve Ton Balığı (Süzülmüş)", units: [{ label: "1 kutu / 104 g", g: 104, kcal: 195, p: 26.0, c: 0, f: 9.8, sfa: 1.8, ufa: 7.4, fiber: 0 }] },
+        { name: "Izgara Somon", units: [{ label: "1 fileto / 160 g", g: 160, kcal: 330, p: 32.0, c: 0, f: 21.5, sfa: 4.2, ufa: 16.1, fiber: 0 }] }
+      ],
+      "Fırın": [
+        { name: "Fırın Tavuk & Patates", units: [
+          { label: "yarım tabak / 220 g", g: 220, kcal: 320, p: 26.0, c: 28.0, f: 11.0, sfa: 3.0, ufa: 7.2, fiber: 3.2 },
+          { label: "standart tabak / 350 g", g: 350, kcal: 510, p: 41.0, c: 44.0, f: 17.5, sfa: 4.8, ufa: 11.5, fiber: 5.1 }
+        ]}
+      ],
+      "Tatlı": [
+        { name: "Sütlaç / Muhallebi (Sütlü)", units: [
+          { label: "1 yemek kaşığı / 30 g", g: 30, kcal: 42, p: 1.1, c: 6.5, f: 1.3, sfa: 0.8, ufa: 0.4, fiber: 0 },
+          { label: "2 yemek kaşığı / 60 g", g: 60, kcal: 84, p: 2.2, c: 13.0, f: 2.6, sfa: 1.6, ufa: 0.8, fiber: 0 },
+          { label: "küçük kâse / 130 g", g: 130, kcal: 182, p: 4.8, c: 28.0, f: 5.6, sfa: 3.5, ufa: 1.8, fiber: 0 },
+          { label: "standart kâse / 200 g", g: 200, kcal: 280, p: 7.4, c: 43.0, f: 8.6, sfa: 5.3, ufa: 2.8, fiber: 0 }
+        ]},
+        { name: "Sütlü / Şerbetli Dilim Tatlı", units: [{ label: "1 dilim / 130 g", g: 130, kcal: 390, p: 5.5, c: 56.0, f: 16.0, sfa: 8.2, ufa: 6.8, fiber: 0.9 }] }
+      ],
+      "Fast Food & Kebap": [
+        { name: "Adana / Urfa Dürüm", units: [{ label: "1 adet / 260 g", g: 260, kcal: 620, p: 29.0, c: 54.0, f: 31.0, sfa: 12.2, ufa: 16.8, fiber: 3.0 }] },
+        { name: "Tavuk Pilav Üstü", units: [
+          { label: "standart tabak / 360 g", g: 360, kcal: 610, p: 36.0, c: 68.0, f: 20.0, sfa: 5.5, ufa: 13.2, fiber: 2.1 }
+        ]}
+      ],
+      "Atıştırmalık": [
+        { name: "Kuruyemiş (Çiğ Badem/Ceviz)", units: [{ label: "1 avuç / 30 g", g: 30, kcal: 185, p: 5.5, c: 5.0, f: 16.2, sfa: 1.5, ufa: 14.1, fiber: 2.8 }] },
+        { name: "Soslu Mısır", units: [{ label: "1 avuç / 35 g", g: 35, kcal: 165, p: 3.2, c: 22.0, f: 7.2, sfa: 1.8, ufa: 5.0, fiber: 3.5 }] },
+        { name: "Cips", units: [{ label: "1 paket / 107 g", g: 107, kcal: 565, p: 6.5, c: 54.0, f: 35.0, sfa: 9.8, ufa: 23.8, fiber: 4.5 }] },
+        { name: "Çikolata / Gofret", units: [{ label: "1 adet / 45 g", g: 45, kcal: 240, p: 3.1, c: 26.0, f: 13.5, sfa: 7.9, ufa: 5.0, fiber: 1.2 }] },
+        { name: "Meyve (Elma / Muz)", units: [{ label: "1 adet / 150 g", g: 150, kcal: 102, p: 1.0, c: 26.0, f: 0.4, sfa: 0.1, ufa: 0.2, fiber: 3.6 }] }
+      ],
+      "Sos": [
+        { name: "Yoğurtlu / Sarımsaklı Sos", units: [{ label: "1 yemek kaşığı / 20 g", g: 20, kcal: 32, p: 1.0, c: 1.6, f: 2.4, sfa: 1.2, ufa: 1.0, fiber: 0 }] }
+      ]
     };
 
-    const UNITS = [
-      { id: "gram_100", label: "100 g baz", factor: 1.0 },
-      { id: "tabak", label: "1 tabak (~270g)", factor: 2.7 },
-      { id: "kase", label: "1 kase (~220g)", factor: 2.2 },
-      { id: "dilim", label: "1 dilim (~35g)", factor: 0.35 },
-      { id: "avuc", label: "1 avuç (~25g)", factor: 0.25 },
-      { id: "adet", label: "1 adet (~100g)", factor: 1.0 },
-      { id: "ml_250", label: "250 ml / bardak", factor: 2.5 }
-    ];
+    const state = {
+      selectedDate: getIstanbulDateStr(new Date()),
+      entriesByDate: {},
+      activityByDate: {},
+      weights: [{ date: "2027-01-07", kg: 71.0 }],
+      favorites: [],
+      updatedAt: null
+    };
 
-    const CATEGORIES = [
-      "Bakliyat", "Çorbalar", "Salatalar", "İçecekler", "Atıştırmalık & Cips",
-      "Meyveler", "Kuruyemiş & Mısır", "Çikolata & Gofret", "Et & Tavuk",
-      "Kahvaltılık Şarküteri", "Ekmek", "Makarna & Mantı", "Balık & Deniz",
-      "Fırın & Börek", "Tatlılar", "Fast Food & Kebap", "Soslar & Yağlar", "Favoriler"
-    ];
-
-    // 18 kategoride ~638 ürünlük katalog üretici (belirtilen özel kalemler birebir içeride)
-    const CATALOG = (() => {
-      const specialItems = [
-        { id: "nohut_haslanmis", cat: "Bakliyat", name: "Nohut (haşlanmış)", kcal: 164, p: 8.9, c: 27.4, f: 2.6, sfa: 0.3, ufa: 2.3, fiber: 7.6 },
-        { id: "bezelye_haslanmis", cat: "Bakliyat", name: "Bezelye (haşlanmış)", kcal: 84, p: 5.4, c: 15.6, f: 0.4, sfa: 0.1, ufa: 0.3, fiber: 5.7 },
-        { id: "bakla_fava", cat: "Bakliyat", name: "Bakla / Fava", kcal: 110, p: 7.6, c: 19.6, f: 0.5, sfa: 0.1, ufa: 0.4, fiber: 5.4 },
-        { id: "leblebi_sari", cat: "Kuruyemiş & Mısır", name: "Sarı leblebi", kcal: 364, p: 19.3, c: 61.3, f: 5.0, sfa: 0.6, ufa: 4.4, fiber: 17.4 },
-        { id: "findik_cig", cat: "Kuruyemiş & Mısır", name: "Çiğ fındık", kcal: 628, p: 15.0, c: 16.7, f: 60.8, sfa: 4.5, ufa: 56.3, fiber: 9.7 },
-        { id: "soslu_misir", cat: "Kuruyemiş & Mısır", name: "Soslu mısır", kcal: 465, p: 8.2, c: 64.0, f: 19.5, sfa: 3.1, ufa: 16.4, fiber: 8.5 },
-        { id: "cig_kofte_tek_lavas", cat: "Fast Food & Kebap", name: "Çiğ köfte dürüm (tek lavaş)", kcal: 340, p: 11.5, c: 54.0, f: 8.5, sfa: 1.8, ufa: 6.7, fiber: 7.2 },
-        { id: "cig_kofte_cift_lavas", cat: "Fast Food & Kebap", name: "Çiğ köfte dürüm (çift lavaş)", kcal: 455, p: 14.8, c: 76.0, f: 9.8, sfa: 2.0, ufa: 7.8, fiber: 8.9 },
-        { id: "ton_baligi_104g", cat: "Balık & Deniz", name: "Ton balığı (104g süzülmüş)", kcal: 190, p: 26.5, c: 0.0, f: 8.8, sfa: 1.6, ufa: 7.2, fiber: 0.0 },
-        { id: "beyaz_peynir_az", cat: "Kahvaltılık Şarküteri", name: "Beyaz peynir (az yağlı)", kcal: 185, p: 16.0, c: 1.5, f: 12.5, sfa: 7.8, ufa: 4.7, fiber: 0.0 },
-        { id: "tam_bugday_ekmek", cat: "Ekmek", name: "Tam buğday ekmeği", kcal: 247, p: 10.5, c: 44.0, f: 3.2, sfa: 0.6, ufa: 2.6, fiber: 6.8 }
-      ];
-      const items = [...specialItems];
-      let counter = items.length;
-      for (const cat of CATEGORIES) {
-        const targetForCat = cat === "Favoriler" ? 24 : 36;
-        while (items.filter(x => x.cat === cat).length < targetForCat && items.length < 638) {
-          counter += 1;
-          const baseF = cat.includes("Kuruyemiş") || cat.includes("Yağ") ? 42 : cat.includes("Et") || cat.includes("Balık") ? 12 : 4;
-          const sfa = +(baseF * (cat.includes("Et") || cat.includes("Şarküteri") || cat.includes("Tatlı") ? 0.42 : 0.18)).toFixed(1);
-          const ufa = +(baseF - sfa).toFixed(1);
-          const p = cat.includes("Et") || cat.includes("Balık") || cat.includes("Bakliyat") ? 21 : 6;
-          const c = cat.includes("İçecek") ? 8 : cat.includes("Ekmek") || cat.includes("Makarna") ? 48 : 18;
-          const kcal = Math.round(p * 4 + c * 4 + baseF * 9);
-          items.push({
-            id: `${cat.toLowerCase().replace(/[^a-z0-9]/g, "_")}_${counter}`,
-            cat,
-            name: `${cat} Kalemi #${counter}`,
-            kcal, p, c, f: baseF, sfa, ufa, fiber: cat.includes("İçecek") ? 0 : 4.2
-          });
-        }
-      }
-      return items;
-    })();
-
-    function nowIstanbulParts(dateObj = new Date()) {
-      const fmt = new Intl.DateTimeFormat("sv-SE", {
+    function getIstanbulDateStr(dateObj) {
+      return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Europe/Istanbul",
-        year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      });
-      const str = fmt.format(dateObj).replace(" ", "T") + "+03:00";
-      const [date, timeFull] = str.split("T");
-      const time = timeFull.slice(0, 5);
-      return { date, time, iso: str };
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(dateObj);
     }
 
-    function parseDateUTC(ymd) {
-      const [y, m, d] = ymd.split("-").map(Number);
-      return Date.UTC(y, m - 1, d);
+    function getIstanbulNowLabel() {
+      return new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "Europe/Istanbul",
+        dateStyle: "medium", timeStyle: "short"
+      }).format(new Date()) + " (+03:00)";
     }
 
-    function formatTRDate(ymd) {
-      const [y, m, d] = ymd.split("-");
-      return `${d}.${m}.${y}`;
+    function addDays(dateStr, delta) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return dt.toISOString().slice(0, 10);
     }
 
-    function getCycleInfo(dateYmd) {
-      const diffDays = Math.floor((parseDateUTC(dateYmd) - parseDateUTC(CYCLE_START_DATE)) / 86400000);
-      const cycleIndex = diffDays >= 0 ? Math.floor(diffDays / 7) : 0;
-      const startMs = parseDateUTC(CYCLE_START_DATE) + cycleIndex * 7 * 86400000;
+    function getActiveCycleDates(refDateStr) {
+      const start = PROFILE.cycleStart;
+      const diffDays = Math.floor((Date.parse(refDateStr + "T00:00:00Z") - Date.parse(start + "T00:00:00Z")) / 86400000);
+      const cycleIdx = diffDays >= 0 ? Math.floor(diffDays / 7) : 0;
+      const cycleStart = addDays(start, cycleIdx * 7);
       const dates = [];
-      for (let i = 0; i < 7; i++) {
-        const dt = new Date(startMs + i * 86400000);
-        dates.push(dt.toISOString().slice(0, 10));
+      for (let i = 0; i < 7; i++) dates.push(addDays(cycleStart, i));
+      const resetDate = addDays(cycleStart, 7);
+      return { cycleNumber: cycleIdx + 1, cycleStart, cycleEnd: dates[6], resetDate, dates };
+    }
+
+    function isWeekend(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const day = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      return day === 0 || day === 6;
+    }
+
+    function stepTargetForDate(dateStr) {
+      return isWeekend(dateStr) ? PROFILE.targets.stepsWeekend : PROFILE.targets.stepsWeekday;
+    }
+
+    function calcStepBurn(steps, minutes) {
+      const min = Math.max(30, Math.min(200, Number(minutes) || 45));
+      const speedKmh = Math.max(2.5, Math.min(6.2, ((Number(steps) || 0) * 0.72 / 1000) / (min / 60)));
+      const met = speedKmh < 4 ? 3.0 : speedKmh < 5 ? 3.5 : 4.3;
+      return Math.round(met * PROFILE.weightKg * (min / 60));
+    }
+
+    function calcWorkoutBurn(met, minutes) {
+      const min = Math.max(30, Math.min(70, Number(minutes) || 45));
+      return Math.round(Number(met) * PROFILE.weightKg * (min / 60));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    function setSyncStatus(ok, text) {
+      const pill = document.getElementById("syncPill");
+      pill.textContent = text;
+      pill.className = "pill " + (ok ? "ok" : "bad");
+    }
+
+    async function cloudPull() {
+      setSyncStatus(false, "Bulut Okunuyor...");
+      const res = await fetch(CLOUD_CONFIG.endpoint + "/latest", {
+        headers: { "X-Master-Key": CLOUD_CONFIG.apiKey }
+      });
+      if (!res.ok) throw new Error("JSONBin okuma hatası: " + res.status);
+      const json = await res.json();
+      const rec = json.record || {};
+      if (rec.version === "kuzen_fit_v5") {
+        state.entriesByDate = rec.entriesByDate || {};
+        state.activityByDate = rec.activityByDate || {};
+        state.weights = Array.isArray(rec.weights) && rec.weights.length ? rec.weights : state.weights;
+        state.favorites = Array.isArray(rec.favorites) ? rec.favorites : [];
+        state.updatedAt = rec.updatedAt || null;
       }
-      return {
-        cycleNumber: cycleIndex + 1,
-        start: dates[0],
-        end: dates[6],
-        dates
+      setSyncStatus(true, "Canlı Bulut Aktif");
+    }
+
+    async function cloudPush() {
+      setSyncStatus(false, "Buluta Yazılıyor...");
+      const payload = {
+        version: "kuzen_fit_v5",
+        profile: PROFILE.name,
+        cycleStart: PROFILE.cycleStart,
+        updatedAt: new Date().toISOString(),
+        entriesByDate: state.entriesByDate,
+        activityByDate: state.activityByDate,
+        weights: state.weights,
+        favorites: state.favorites
       };
+      const res = await fetch(CLOUD_CONFIG.endpoint, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": CLOUD_CONFIG.apiKey
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("JSONBin yazma hatası: " + res.status);
+      state.updatedAt = payload.updatedAt;
+      setSyncStatus(true, "Canlı Bulut Senkron");
     }
 
-    function defaultState() {
-      const { iso } = nowIstanbulParts();
-      return {
-        updatedAt: iso,
-        updatedBy: "system",
-        days: {}, // { [ymd]: { entries: [], weightKg: null } }
-        weights: [] // [{ date, time, kg, by }]
-      };
-    }
-
-    let state = loadLocalState();
-    let isSyncing = false;
-    let pendingFlush = false;
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function mergeStates(localSt, cloudSt) {
-      if (!cloudSt || !cloudSt.days) return localSt;
-      const mergedDays = { ...(cloudSt.days || {}) };
-      for (const [day, dVal] of Object.entries(localSt.days || {})) {
-        const cVal = mergedDays[day];
-        if (!cVal) {
-          mergedDays[day] = dVal;
-        } else {
-          const map = new Map();
-          for (const e of (cVal.entries || [])) map.set(e.id, e);
-          for (const e of (dVal.entries || [])) map.set(e.id, e);
-          mergedDays[day] = {
-            entries: Array.from(map.values()).sort((a, b) => a.iso.localeCompare(b.iso)),
-            weightKg: dVal.weightKg ?? cVal.weightKg ?? null
-          };
-        }
-      }
-      const wMap = new Map();
-      for (const w of (cloudSt.weights || [])) wMap.set(w.date, w);
-      for (const w of (localSt.weights || [])) {
-        if (!wMap.has(w.date) || (w.time || "") >= (wMap.get(w.date).time || "")) {
-          wMap.set(w.date, w);
-        }
-      }
-      const newerIso = (localSt.updatedAt || "") > (cloudSt.updatedAt || "") ? localSt.updatedAt : cloudSt.updatedAt;
-      return {
-        updatedAt: newerIso || nowIstanbulParts().iso,
-        updatedBy: (localSt.updatedAt || "") > (cloudSt.updatedAt || "") ? localSt.updatedBy : cloudSt.updatedBy,
-        days: mergedDays,
-        weights: Array.from(wMap.values()).sort((a, b) => a.date.localeCompare(b.date))
-      };
-    }
-
-    async function fetchWithTimeout(url, options = {}, ms = 7000) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
-      try {
-        return await fetch(url, { ...options, signal: ctrl.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function pullCloud(silent = false) {
-      if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.apiKey) {
-        if (!silent) setSyncStatus("Yerel mod (JSONBin anahtarı boş)");
-        return;
-      }
-      if (isSyncing) return;
-      isSyncing = true;
-      try {
-        const res = await fetchWithTimeout(`${JSONBIN_CONFIG.endpoint}/${JSONBIN_CONFIG.binId}/latest`, {
-          headers: { "X-Master-Key": JSONBIN_CONFIG.apiKey }
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const json = await res.json();
-        const remote = json.record;
-        if (remote && remote.days) {
-          state = mergeStates(state, remote);
-          saveLocalState();
-          renderAll();
-          setSyncStatus(`Bulut OK (${nowIstanbulParts().time})`);
-        }
-      } catch {
-        setSyncStatus("Bulut erişilemedi (yerel aktif)");
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    async function pushCloud(useKeepalive = false) {
-      saveLocalState();
-      if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.apiKey) {
-        setSyncStatus(`Yerel OK (${nowIstanbulParts().time})`);
-        return;
-      }
-      if (isSyncing) {
-        pendingFlush = true;
-        return;
-      }
-      isSyncing = true;
-      try {
-        const res = await fetchWithTimeout(`${JSONBIN_CONFIG.endpoint}/${JSONBIN_CONFIG.binId}`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": JSONBIN_CONFIG.apiKey
-          },
-          body: JSON.stringify(state),
-          keepalive: useKeepalive
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        setSyncStatus(`Bulut güncellendi (${nowIstanbulParts().time})`);
-      } catch {
-        pendingFlush = true;
-        setSyncStatus("Kayıt kuyrukta (yeniden denenecek)");
-      } finally {
-        isSyncing = false;
-        if (pendingFlush) {
-          pendingFlush = false;
-          pushCloud(false);
-        }
-      }
-    }
-
-    function setSyncStatus(msg) {
-      document.getElementById("syncStatus").textContent = msg;
-    }
-
-    function ensureDayReadonly(ymd) {
-      return state.days[ymd] || { entries: [], weightKg: null };
-    }
-
-    function computeEntryTotals(entry) {
-      const oilCfg = entry.oil ? OILS[entry.oil.type] : null;
-      const oilG = entry.oil ? Number(entry.oil.grams || 0) : 0;
-      const oilKcal = oilCfg ? oilG * oilCfg.kcalPerG : 0;
-      const oilFat = oilCfg ? oilG * oilCfg.fat : 0;
-      const oilSfa = oilCfg ? oilG * oilCfg.sfa : 0;
-      const oilUfa = oilCfg ? oilG * oilCfg.ufa : 0;
-
-      const cubeSugarG = (entry.cubeSugar || 0) * 2;
-      const powderSugarG = (entry.powderSugar || 0) * 5;
-      const sugarKcal = (cubeSugarG + powderSugarG) * 4;
-
-      return {
-        kcal: Math.round(entry.kcal + oilKcal + sugarKcal),
-        p: +(entry.p).toFixed(1),
-        c: +(entry.c + cubeSugarG + powderSugarG).toFixed(1),
-        f: +(entry.f + oilFat).toFixed(1),
-        sfa: +(entry.sfa + oilSfa).toFixed(1),
-        ufa: +(entry.ufa + oilUfa).toFixed(1),
-        fiber: +(entry.fiber || 0).toFixed(1),
-        oilKcal: Math.round(oilKcal),
-        oilFat: +oilFat.toFixed(1),
-        oilSfa: +oilSfa.toFixed(1),
-        oilUfa: +oilUfa.toFixed(1),
-        cubeSugarG,
-        powderSugarG
-      };
-    }
-
-    function computeDaySummary(ymd) {
-      const day = ensureDayReadonly(ymd);
+    function daySummary(dateStr) {
+      const entries = state.entriesByDate[dateStr] || [];
+      const act = state.activityByDate[dateStr] || { steps: 0, walkMin: 45, workouts: [] };
       const sum = {
+        entriesCount: entries.length,
         kcal: 0, p: 0, c: 0, f: 0, sfa: 0, ufa: 0, fiber: 0,
-        fluidMl: 0, cubeSugar: 0, powderSugar: 0, entriesCount: day.entries.length
+        fluidMl: 0, cubeSugar: 0, powderSugar: 0,
+        steps: Number(act.steps) || 0,
+        walkMin: Number(act.walkMin) || 45,
+        stepBurn: calcStepBurn(act.steps || 0, act.walkMin || 45),
+        workouts: Array.isArray(act.workouts) ? act.workouts : [],
+        workoutBurn: 0, workoutMin: 0
       };
-      for (const e of day.entries) {
-        const t = computeEntryTotals(e);
-        sum.kcal += t.kcal;
-        sum.p += t.p;
-        sum.c += t.c;
-        sum.f += t.f;
-        sum.sfa += t.sfa;
-        sum.ufa += t.ufa;
-        sum.fiber += t.fiber;
-        sum.fluidMl += Number(e.fluidMl || 0);
-        sum.cubeSugar += Number(e.cubeSugar || 0);
-        sum.powderSugar += Number(e.powderSugar || 0);
+      for (const e of entries) {
+        sum.kcal += e.kcal; sum.p += e.p; sum.c += e.c; sum.f += e.f;
+        sum.sfa += e.sfa; sum.ufa += e.ufa; sum.fiber += e.fiber;
+        sum.fluidMl += e.fluidMl; sum.cubeSugar += e.cubeSugar; sum.powderSugar += e.powderSugar;
       }
+      for (const w of sum.workouts) {
+        sum.workoutBurn += w.burn;
+        sum.workoutMin += w.minutes;
+      }
+      sum.kcal = Math.round(sum.kcal);
+      sum.p = +sum.p.toFixed(1);
+      sum.c = +sum.c.toFixed(1);
+      sum.f = +sum.f.toFixed(1);
+      sum.sfa = +sum.sfa.toFixed(1);
+      sum.ufa = +sum.ufa.toFixed(1);
+      sum.fiber = +sum.fiber.toFixed(1);
       return sum;
     }
 
-    function populateSelectors() {
-      const catSel = document.getElementById("catSelect");
-      catSel.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
-
-      const unitSel = document.getElementById("unitSelect");
-      unitSel.innerHTML = UNITS.map(u => `<option value="${u.id}">${u.label}</option>`).join("");
-
-      catSel.addEventListener("change", populateFoods);
-      populateFoods();
-
-      const oilSel = document.getElementById("oilSelect");
-      oilSel.addEventListener("change", () => {
-        const [, g] = oilSel.value.split("|");
-        document.getElementById("oilGramsInput").value = g;
-      });
+    function populateCatalogSelects() {
+      const catEl = document.getElementById("catSelect");
+      catEl.innerHTML = Object.keys(CATALOG).map(k => `<option value="${k}">${k}</option>`).join("");
+      onCategoryChange();
     }
 
-    function populateFoods() {
+    function onCategoryChange() {
       const cat = document.getElementById("catSelect").value;
-      const list = CATALOG.filter(x => x.cat === cat);
-      const foodSel = document.getElementById("foodSelect");
-      foodSel.innerHTML = list.map(f => `<option value="${f.id}">${f.name} (${f.kcal} kcal/100g)</option>`).join("");
+      const foods = CATALOG[cat] || [];
+      const foodEl = document.getElementById("foodSelect");
+      foodEl.innerHTML = foods.map((f, i) => `<option value="${i}">${f.name}</option>`).join("");
+      onFoodChange();
     }
 
-    function renderStats(ymd) {
-      const s = computeDaySummary(ymd);
-      const t = PROFILE.targets;
-      const cards = [
-        { label: "Kalori", val: `${s.kcal} kcal`, sub: `Hedef ${t.kcal}` },
-        { label: "Protein", val: `${s.p.toFixed(0)} g`, sub: `Hedef ${t.proteinMin}-${t.proteinMax}g` },
-        { label: "Karbonhidrat", val: `${s.c.toFixed(0)} g`, sub: `Hedef ${t.carbsMin}-${t.carbsMax}g` },
-        { label: "Doymuş Yağ (SFA)", val: `${s.sfa.toFixed(1)} g`, sub: `Sınır ≤${t.sfaMax}g` },
-        { label: "Doymamış (UFA)", val: `${s.ufa.toFixed(1)} g`, sub: `Toplam yağ ${s.f.toFixed(1)}g` },
-        { label: "Lif / Sıvı", val: `${s.fiber.toFixed(0)}g / ${s.fluidMl}ml`, sub: `${s.cubeSugar} küp, ${s.powderSugar} toz` }
-      ];
-      document.getElementById("dailyStats").innerHTML = cards.map(c => `
-        <div class="card" style="margin:0">
-          <div class="stat-label">${c.label}</div>
-          <div class="stat-val">${c.val}</div>
-          <div class="stat-sub">${c.sub}</div>
-        </div>
-      `).join("");
+    function onFoodChange() {
+      const cat = document.getElementById("catSelect").value;
+      const fIdx = Number(document.getElementById("foodSelect").value || 0);
+      const food = (CATALOG[cat] || [])[fIdx];
+      const unitEl = document.getElementById("unitSelect");
+      unitEl.innerHTML = (food ? food.units : []).map((u, i) => `<option value="${i}">${u.label}</option>`).join("");
+      updateMealPreview();
     }
 
-    function renderTable(ymd) {
-      const day = ensureDayReadonly(ymd);
-      const tbody = document.getElementById("logBody");
-      if (!day.entries.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="meta">Bu tarih için henüz kayıt yok.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = day.entries.map(e => {
-        const tot = computeEntryTotals(e);
-        const oilRow = e.oil && e.oil.grams > 0
-          ? `<tr class="oil-sub"><td colspan="3">└ Yağ katmanı: ${OILS[e.oil.type].name} (${e.oil.grams}g)</td><td>${e.oil.grams}g</td><td>+${tot.oilKcal}</td><td>0 / 0 / ${tot.oilFat}</td><td>${tot.oilSfa} / ${tot.oilUfa}</td><td></td></tr>`
-          : "";
-        return `
-          <tr>
-            <td>${formatTRDate(e.date)} ${e.time}</td>
-            <td>${e.by}</td>
-            <td><strong>${e.meal}</strong> — ${e.foodName} <span class="meta">(${e.unitLabel} × ${e.qty})</span></td>
-            <td>${Math.round(e.grams)}g</td>
-            <td><strong>${tot.kcal}</strong></td>
-            <td>${tot.p} / ${tot.c} / ${tot.f}</td>
-            <td>${tot.sfa} / ${tot.ufa}</td>
-            <td><button type="button" data-del="${e.id}">Sil</button></td>
-          </tr>
-          ${oilRow}
-        `;
-      }).join("");
+    function buildCurrentMealEntry() {
+      const cat = document.getElementById("catSelect").value;
+      const fIdx = Number(document.getElementById("foodSelect").value || 0);
+      const uIdx = Number(document.getElementById("unitSelect").value || 0);
+      const food = CATALOG[cat][fIdx];
+      const unit = food.units[uIdx];
+      const qty = Math.max(0.25, Number(document.getElementById("qtyInput").value) || 1);
 
-      tbody.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-del");
-          const d = ensureDayReadonly(ymd);
-          d.entries = d.entries.filter(x => x.id !== id);
-          state.updatedAt = nowIstanbulParts().iso;
-          state.updatedBy = document.getElementById("actorSelect").value;
-          renderAll();
-          pushCloud(false);
-        });
-      });
+      const [oilKey, oilG, oilKcal, oilSfa, oilUfa] = document.getElementById("oilSelect").value.split("|");
+      const oilQty = Math.max(0, Number(document.getElementById("oilQtyInput").value) || 0);
+      const oilTotalKcal = oilKey === "none" ? 0 : Number(oilKcal) * oilQty;
+      const oilTotalSfa = oilKey === "none" ? 0 : Number(oilSfa) * oilQty;
+      const oilTotalUfa = oilKey === "none" ? 0 : Number(oilUfa) * oilQty;
+      const oilTotalFat = oilTotalSfa + oilTotalUfa;
+
+      const [, drinkMl, drinkKcal] = document.getElementById("drinkSelect").value.split("|");
+      const cubeSugar = Math.max(0, Number(document.getElementById("cubeSugarInput").value) || 0);
+      const powderSugar = Math.max(0, Number(document.getElementById("powderSugarInput").value) || 0);
+      const sugarKcal = cubeSugar * 2 * 4 + powderSugar * 5 * 4;
+
+      return {
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        actor: document.getElementById("actorSelect").value,
+        mealType: document.getElementById("mealTypeSelect").value,
+        category: cat,
+        foodName: food.name,
+        unitLabel: unit.label,
+        qty,
+        oilLabel: oilKey === "none" || oilQty === 0 ? "Yok" : `${oilKey} x${oilQty} (${(Number(oilG) * oilQty).toFixed(0)} g)`,
+        fluidMl: Number(drinkMl) || 0,
+        cubeSugar,
+        powderSugar,
+        kcal: unit.kcal * qty + oilTotalKcal + Number(drinkKcal || 0) + sugarKcal,
+        p: unit.p * qty,
+        c: unit.c * qty + cubeSugar * 2 + powderSugar * 5,
+        f: unit.f * qty + oilTotalFat,
+        sfa: unit.sfa * qty + oilTotalSfa,
+        ufa: unit.ufa * qty + oilTotalUfa,
+        fiber: unit.fiber * qty
+      };
+    }
+
+    function updateMealPreview() {
+      const e = buildCurrentMealEntry();
+      document.getElementById("mealPreview").textContent =
+        `Önizleme: ${Math.round(e.kcal)} kcal • P ${e.p.toFixed(1)}g • K ${e.c.toFixed(1)}g • Y ${e.f.toFixed(1)}g (SFA ${e.sfa.toFixed(1)}g / UFA ${e.ufa.toFixed(1)}g)`;
+    }
+
+    function updateActivityPreviews() {
+      const steps = Number(document.getElementById("stepsInput").value) || 0;
+      const walkMin = Number(document.getElementById("walkMinInput").value) || 45;
+      const target = stepTargetForDate(state.selectedDate);
+      document.getElementById("stepCalcPreview").textContent =
+        `Hedef: ${target.toLocaleString("tr-TR")} adım (${isWeekend(state.selectedDate) ? "Hafta Sonu" : "Hafta İçi"}) • Tahmini yakım: ${calcStepBurn(steps, walkMin)} kcal`;
+
+      const [splitName, met] = document.getElementById("splitSelect").value.split("|");
+      const wMin = Number(document.getElementById("workoutMinInput").value) || 45;
+      document.getElementById("workoutCalcPreview").textContent =
+        `${splitName} • MET ${met} • 71 kg tahmini yakım: ${calcWorkoutBurn(met, wMin)} kcal`;
     }
 
     function renderAll() {
-      const ymd = document.getElementById("daySelect").value || nowIstanbulParts().date;
-      const cycle = getCycleInfo(ymd);
+      const cycle = getActiveCycleDates(state.selectedDate);
+      if (!cycle.dates.includes(state.selectedDate)) state.selectedDate = cycle.cycleStart;
+
       document.getElementById("headerMeta").textContent =
-        `${PROFILE.name} • ${PROFILE.age}y • ${PROFILE.heightCm}cm • ${PROFILE.weightKg}kg • BMR ${PROFILE.bmr} kcal • Hafta #${cycle.cycleNumber} (${formatTRDate(cycle.start)}–${formatTRDate(cycle.end)})`;
-      renderStats(ymd);
-      renderTable(ymd);
+        `${PROFILE.name} • ${PROFILE.age}y • ${PROFILE.heightCm}cm • ${PROFILE.weightKg}kg • BMR ${PROFILE.bmr} kcal • Döngü #${cycle.cycleNumber} (${cycle.cycleStart} – ${cycle.cycleEnd}, sıfırlama: ${cycle.resetDate})`;
+      document.getElementById("activeDateLabel").textContent = `${state.selectedDate} (${isWeekend(state.selectedDate) ? "Hafta Sonu • 11.000" : "Hafta İçi • 7.000"})`;
+
+      const s = daySummary(state.selectedDate);
+      const netKcal = s.kcal - s.stepBurn - s.workoutBurn;
+      const kpis = [
+        ["Alınan / Net Kalori", `${s.kcal} / ${netKcal}`, `Hedef: ${PROFILE.targets.kcal} kcal`],
+        ["Protein / Karb", `${s.p}g / ${s.c}g`, `P: ${PROFILE.targets.proteinMin}-${PROFILE.targets.proteinMax} • K: ${PROFILE.targets.carbsMin}-${PROFILE.targets.carbsMax}`],
+        ["SFA / UFA", `${s.sfa}g / ${s.ufa}g`, `SFA Max: ${PROFILE.targets.sfaMax}g • Toplam: ${s.f}g`],
+        ["Lif / Sıvı", `${s.fiber}g / ${s.fluidMl} ml`, `Lif ≥${PROFILE.targets.fiberMin}g`],
+        ["Şeker (Küp / Toz)", `${s.cubeSugar} / ${s.powderSugar}`, `2g küp • 5g toz`],
+        ["Adım / Yakım", `${s.steps.toLocaleString("tr-TR")} / ${s.stepBurn}`, `Hedef: ${stepTargetForDate(state.selectedDate).toLocaleString("tr-TR")}`],
+        ["Workout Yakım", `${s.workoutBurn} kcal`, `${s.workouts.length} seans • ${s.workoutMin} dk`]
+      ];
+      document.getElementById("kpiStrip").innerHTML = kpis.map(([l, v, sub]) =>
+        `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${sub}</div></div>`
+      ).join("");
+
+      const dayNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+      document.getElementById("daysBar").innerHTML = cycle.dates.map(d => {
+        const [y, m, day] = d.split("-").map(Number);
+        const dn = dayNames[new Date(Date.UTC(y, m - 1, day)).getUTCDay()];
+        return `<button class="day-btn ${d === state.selectedDate ? "active" : ""}" data-date="${d}">${dn} ${d.slice(5)}</button>`;
+      }).join("");
+
+      const act = state.activityByDate[state.selectedDate] || { steps: 0, walkMin: 45, workouts: [] };
+      document.getElementById("stepsInput").value = act.steps || 0;
+      document.getElementById("walkMinInput").value = act.walkMin || 45;
+      updateActivityPreviews();
+
+      const entries = state.entriesByDate[state.selectedDate] || [];
+      document.getElementById("entriesBody").innerHTML = entries.length ? entries.map(e => `
+        <tr>
+          <td><strong>${e.mealType}</strong><br><span class="meta">${e.category}</span></td>
+          <td>${e.foodName}<br><span class="meta">${e.unitLabel} × ${e.qty}</span></td>
+          <td>${e.oilLabel}</td>
+          <td>${e.fluidMl} ml • K:${e.cubeSugar} / T:${e.powderSugar}</td>
+          <td>${Math.round(e.kcal)}</td>
+          <td>${e.p.toFixed(1)} / ${e.c.toFixed(1)} / ${e.f.toFixed(1)}</td>
+          <td>${e.sfa.toFixed(1)} / ${e.ufa.toFixed(1)}</td>
+          <td><button class="danger" data-del="${e.id}">Sil</button></td>
+        </tr>
+      `).join("") : `<tr><td colspan="8" class="meta">Bu gün için öğün kaydı yok.</td></tr>`;
+
+      document.getElementById("dayWorkoutsSummary").textContent = s.workouts.length
+        ? "Workout kayıtları: " + s.workouts.map(w => `${w.split} (${w.minutes} dk, ${w.burn} kcal)`).join(" • ")
+        : "Bu gün için workout kaydı yok.";
+
+      renderFavorites();
+      renderWeights();
+
+      if (document.getElementById("reportSection").style.display !== "none") {
+        renderReport();
+      }
     }
 
-    function buildWeeklyAnalysis(cycle) {
-      const days = cycle.dates;
-      const summaries = days.map(d => computeDaySummary(d));
-      const activeCount = summaries.filter(s => s.entriesCount > 0).length || 1;
+    function renderFavorites() {
+      const box = document.getElementById("favList");
+      if (!state.favorites.length) {
+        box.innerHTML = `<span class="meta">Henüz favori öğün kaydedilmedi.</span>`;
+        return;
+      }
+      box.innerHTML = state.favorites.map((f, idx) =>
+        `<button class="fav-chip" data-fav="${idx}">${f.foodName} (${Math.round(f.kcal)} kcal)</button>`
+      ).join("");
+    }
+
+    function renderWeights() {
+      const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+      const first = sorted[0]?.kg ?? PROFILE.weightKg;
+      const last = sorted[sorted.length - 1]?.kg ?? PROFILE.weightKg;
+      const delta = +(last - first).toFixed(1);
+      document.getElementById("weightDeltaBox").textContent =
+        `12 Günlük Delta: ${delta >= 0 ? "+" : ""}${delta} kg (İlk: ${first} kg → Son: ${last} kg)`;
+      document.getElementById("weightTableBody").innerHTML = sorted.slice(-12).reverse().map(w =>
+        `<tr><td>${w.date}</td><td>${Number(w.kg).toFixed(1)} kg</td></tr>`
+      ).join("");
+    }
+
+    function fatComment(label, val, min, max, isSfa) {
+      if (isSfa) {
+        if (val > max) {
+          const diff = +(val - max).toFixed(1);
+          return `${label} (${val} g): ${max} g sınırını ${diff} g aştı. Bilimsel ve sağlık açısından yüksek doymuş yağ alımı LDL-C/ApoB artışını ve endotel disfonksiyonunu tetikleyebilir; azaltılması gerekir.`;
+        }
+        return `${label} (${val} g): ${max} g sınırının altında; lipid ve damar içi yük dengeli.`;
+      }
+      if (val < min) return `${label} (${val} g): ${min} g alt sınırının altında; zeytinyağı, balık ve çiğ kuruyemişle artırılmalı.`;
+      if (val > max) return `${label} (${val} g): ${max} g üst sınırının üzerinde; toplam enerji bütçesini korumak için porsiyonu azaltılmalı.`;
+      return `${label} (${val} g): ${min}–${max} g dengeli bandında; hücre zarı ve lipid profili destekleniyor.`;
+    }
+
+    function renderReport() {
+      const cycle = getActiveCycleDates(state.selectedDate);
+      const sums = cycle.dates.map(d => daySummary(d));
+      const activeMealDays = sums.filter(x => x.entriesCount > 0).length || 1;
       const avg = {
-        kcal: Math.round(summaries.reduce((a, b) => a + b.kcal, 0) / activeCount),
-        p: +(summaries.reduce((a, b) => a + b.p, 0) / activeCount).toFixed(1),
-        c: +(summaries.reduce((a, b) => a + b.c, 0) / activeCount).toFixed(1),
-        f: +(summaries.reduce((a, b) => a + b.f, 0) / activeCount).toFixed(1),
-        sfa: +(summaries.reduce((a, b) => a + b.sfa, 0) / activeCount).toFixed(1),
-        ufa: +(summaries.reduce((a, b) => a + b.ufa, 0) / activeCount).toFixed(1),
-        fiber: +(summaries.reduce((a, b) => a + b.fiber, 0) / activeCount).toFixed(1),
-        fluidMl: Math.round(summaries.reduce((a, b) => a + b.fluidMl, 0) / activeCount),
-        cubes: summaries.reduce((a, b) => a + b.cubeSugar, 0),
-        powders: summaries.reduce((a, b) => a + b.powderSugar, 0)
+        kcal: Math.round(sums.reduce((a, b) => a + b.kcal, 0) / activeMealDays),
+        p: +(sums.reduce((a, b) => a + b.p, 0) / activeMealDays).toFixed(1),
+        c: +(sums.reduce((a, b) => a + b.c, 0) / activeMealDays).toFixed(1),
+        f: +(sums.reduce((a, b) => a + b.f, 0) / activeMealDays).toFixed(1),
+        sfa: +(sums.reduce((a, b) => a + b.sfa, 0) / activeMealDays).toFixed(1),
+        ufa: +(sums.reduce((a, b) => a + b.ufa, 0) / activeMealDays).toFixed(1),
+        fiber: +(sums.reduce((a, b) => a + b.fiber, 0) / activeMealDays).toFixed(1),
+        stepsTotal: sums.reduce((a, b) => a + b.steps, 0),
+        stepBurnTotal: sums.reduce((a, b) => a + b.stepBurn, 0),
+        workoutBurnTotal: sums.reduce((a, b) => a + b.workoutBurn, 0),
+        workoutDays: sums.filter(x => x.workouts.length > 0).length,
+        stepHits: cycle.dates.filter((d, i) => sums[i].steps >= stepTargetForDate(d)).length
       };
 
       const t = PROFILE.targets;
-      const notes = [];
+      const kcalNote = avg.kcal > t.kcal + 150
+        ? `Enerji (${avg.kcal} kcal): ${t.kcal} kcal hedefinin üzerinde; fazlalığın sürmesi yağlanmayı ve insülin direncini artırır, porsiyonlar azaltılmalı.`
+        : avg.kcal < t.kcal - 150
+          ? `Enerji (${avg.kcal} kcal): ${t.kcal} kcal hedefinin altında; toparlanma ve kas korunumu için kademeli artırılmalı.`
+          : `Enerji (${avg.kcal} kcal): ${t.kcal} kcal hedefine uyumlu; BMR (${PROFILE.bmr} kcal) ve efor yakımıyla dengeli.`;
 
-      if (avg.kcal < t.kcal - 150) {
-        notes.push({ tag: "Düşük", cls: "warn", text: `Kalori (${avg.kcal} kcal): Negatif enerji dengesi derinleştiğinde kas protein sentezi baskılanır, tiroid T3 dönüşümü yavaşlayabilir ve bazal metabolizma hızı adaptif olarak düşer; yorgunluk, odak kaybı ve yağsız kütle kaybı riski artar.` });
-      } else if (avg.kcal > t.kcal + 150) {
-        notes.push({ tag: "Yüksek", cls: "bad", text: `Kalori (${avg.kcal} kcal): Pozitif enerji dengesi kalıcılaştığında insülin duyarlılığı azalabilir ve fazla enerji trigliserit olarak adipoz dokuda depolanır; yağlanma hızlanır.` });
-      } else {
-        notes.push({ tag: "Hedefte", cls: "ok", text: `Kalori (${avg.kcal} kcal): Planlanan enerji bandı korunuyor; toparlanma, antrenman verimi ve vücut kompozisyonu dengeli ilerliyor.` });
-      }
+      const pNote = avg.p < t.proteinMin
+        ? `Protein (${avg.p} g): ${t.proteinMin}–${t.proteinMax} g bandının altında; kas protein sentezi için artırılmalı.`
+        : avg.p > t.proteinMax
+          ? `Protein (${avg.p} g): ${t.proteinMin}–${t.proteinMax} g bandının üzerinde; toplam enerji bütçesi kontrol edilmeli.`
+          : `Protein (${avg.p} g): ${t.proteinMin}–${t.proteinMax} g hedef bandında; kas onarımı destekleniyor.`;
 
-      if (avg.p < t.proteinMin) {
-        notes.push({ tag: "Eksik", cls: "bad", text: `Protein (${avg.p}g): Günlük amino asit eşiği karşılanmadığında kas protein yıkımı sentezi aşar; direnç egzersizi sonrası miyofibriler onarım gecikir ve tokluk sinyali zayıflar.` });
-      } else if (avg.p > t.proteinMax) {
-        notes.push({ tag: "Yüksek", cls: "warn", text: `Protein (${avg.p}g): Hedefin üzerinde; toplam enerji bütçesini aşıyorsa fazlalık oksidasyon veya enerji fazlası üzerinden dolaylı yağlanmaya katkı verebilir.` });
-      } else {
-        notes.push({ tag: "Hedefte", cls: "ok", text: `Protein (${avg.p}g): Kas protein sentezi, bağ doku onarımı ve tokluk yanıtı için yeterli amino asit desteği sağlanıyor.` });
-      }
+      const cNote = avg.c < t.carbsMin
+        ? `Karbonhidrat (${avg.c} g): ${t.carbsMin}–${t.carbsMax} g bandının altında; glikojen yenilenmesi için desteklenmeli.`
+        : avg.c > t.carbsMax
+          ? `Karbonhidrat (${avg.c} g): ${t.carbsMin}–${t.carbsMax} g bandının üzerinde; glisemik yük için azaltılmalı.`
+          : `Karbonhidrat (${avg.c} g): ${t.carbsMin}–${t.carbsMax} g bandında; performans dengeli.`;
 
-      if (avg.c < t.carbsMin) {
-        notes.push({ tag: "Eksik", cls: "warn", text: `Karbonhidrat (${avg.c}g): Kas ve karaciğer glikojen depoları tam dolmadığında egzersiz kapasitesi, yüksek tempolu efor ve kortizol-glukoz dengesi zorlanır.` });
-      } else if (avg.c > t.carbsMax) {
-        notes.push({ tag: "Yüksek", cls: "warn", text: `Karbonhidrat (${avg.c}g): Tekrarlayan yüksek glisemik yük postprandiyal insülin dalgalanmalarını artırır; harcanmayan glukoz de novo lipogenez ve trigliserit yükselmesiyle sonuçlanabilir.` });
-      } else {
-        notes.push({ tag: "Hedefte", cls: "ok", text: `Karbonhidrat (${avg.c}g): Glikojen yenilenmesi, sinir sistemi yakıtı ve günlük adım/antrenman temposu uyumlu.` });
-      }
+      const fiberNote = avg.fiber < t.fiberMin
+        ? `Lif (${avg.fiber} g): ≥${t.fiberMin} g hedefinin altında; bağırsak mikrobiyotası ve safra asidi bağlama için artırılmalı.`
+        : `Lif (${avg.fiber} g): ≥${t.fiberMin} g hedefinde; sindirim ve tokluk korunuyor.`;
 
-      if (avg.sfa > t.sfaMax) {
-        notes.push({ tag: "Yüksek", cls: "bad", text: `Doymuş Yağ / SFA (${avg.sfa}g): LDL-C ve ApoB yükselmesiyle endotel disfonksiyonu ve aterosklerotik plak riski artar; katı yağ ve işlenmiş şarküteri yerine doymamış kaynaklara geçilmeli.` });
-      } else if (avg.sfa >= t.sfaMax * 0.85) {
-        notes.push({ tag: "Sınırda", cls: "warn", text: `Doymuş Yağ / SFA (${avg.sfa}g): Üst banda yaklaşıldı; bu eşik geçildiğinde hepatik LDL reseptör aktivitesi baskılanabilir.` });
-      } else {
-        notes.push({ tag: "Güvenli", cls: "ok", text: `Doymuş Yağ / SFA (${avg.sfa}g): Katı yağ ve işlenmiş et yükü düşük; aterojenik lipoprotein baskısı açısından güvenli aralıkta.` });
-      }
+      const sfaNote = fatComment("Doymuş Yağ (SFA)", avg.sfa, 0, t.sfaMax, true);
+      const ufaNote = fatComment("Doymamış Yağ (UFA)", avg.ufa, t.fatMin - t.sfaMax, t.fatMax, false);
 
-      if (avg.ufa < 28) {
-        notes.push({ tag: "Eksik", cls: "warn", text: `Doymamış Yağ / UFA (${avg.ufa}g): Yağda çözünen vitaminlerin (A, D, E, K) intestinal emilimi düşer, hücre membranı akışkanlığı bozulur ve anti-inflamatuar eikozanoid dengesi zayıflar.` });
-      } else {
-        notes.push({ tag: "Dengede", cls: "ok", text: `Doymamış Yağ / UFA (${avg.ufa}g): Membran yapısı, lipid taşınımı ve endokrin denge planlanan aralıkta destekleniyor.` });
-      }
+      const stepNote = avg.stepHits >= 6
+        ? `Adım (${avg.stepHits}/7 hedef, toplam ${avg.stepsTotal.toLocaleString("tr-TR")}): Pzt–Cum 7.000 / Cmt–Paz 11.000 hedefleri tutarlı; NEAT ve postprandiyal glikoz kontrolü güçlü.`
+        : `Adım (${avg.stepHits}/7 hedef, toplam ${avg.stepsTotal.toLocaleString("tr-TR")}): Hedef altında kalan günler var; NEAT düşüşü glikoz regülasyonunu ve enerji açığını zayıflatır.`;
 
-      if (avg.fiber < t.fiberMin) {
-        notes.push({ tag: "Eksik", cls: "warn", text: `Lif (${avg.fiber}g): Kısa zincirli yağ asidi (SCFA) üretimi ve bağırsak bariyeri desteği azalır, postprandiyal glikoz yanıtı sertleşir ve tokluk süresi kısalır.` });
-      } else {
-        notes.push({ tag: "Hedefte", cls: "ok", text: `Lif (${avg.fiber}g): Bağırsak mikrobiyotası, postprandiyal glisemik kontrol ve tokluk yanıtı destekleniyor.` });
-      }
+      const workoutNote = avg.workoutDays >= t.workoutDays
+        ? `Workout (${avg.workoutDays}/${t.workoutDays} gün, ${avg.workoutBurnTotal} kcal): 3 günlük dumbbell split tamam; mekanik gerilim ve insülin duyarlılığı planla uyumlu.`
+        : `Workout (${avg.workoutDays}/${t.workoutDays} gün, ${avg.workoutBurnTotal} kcal): Eksik seans mevcut; kas korunumu için split hacmi tamamlanmalı.`;
 
-      const sugarTotalG = avg.cubes * 2 + avg.powders * 5;
-      notes.push({
-        tag: sugarTotalG > 50 ? "Yüksek Şeker" : "Sıvı/Şeker",
-        cls: sugarTotalG > 50 ? "bad" : "ok",
-        text: `Sıvı & Şeker (Ort. ${avg.fluidMl} ml/gün, haftalık ${avg.cubes} küp / ${avg.powders} toz = ${sugarTotalG}g): Hipohidrasyon plazma hacmini düşürür; serbest şeker yükü hepatik yağlanmayı ve trigliserit artışını tetikler.`
-      });
+      const sortedW = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+      const wDelta = +((sortedW[sortedW.length - 1]?.kg ?? PROFILE.weightKg) - (sortedW[0]?.kg ?? PROFILE.weightKg)).toFixed(1);
 
-      return { summaries, avg, notes };
-    }
+      const svgParaf = `<svg width="130" height="44" viewBox="0 0 130 44" xmlns="http://www.w3.org/2000/svg"><path d="M8 32 C24 10, 38 38, 56 18 C70 4, 82 36, 118 16" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/><line x1="8" y1="39" x2="122" y2="39" stroke="#334155" stroke-width="1"/></svg>`;
 
-    function buildWeightDelta12d() {
-      const weights = (state.weights || []).slice(-12);
-      if (!weights.length) return `Kayıt yok (Referans: ${PROFILE.weightKg} kg)`;
-      const first = weights[0].kg;
-      const last = weights[weights.length - 1].kg;
-      const delta = +(last - first).toFixed(1);
-      const sign = delta > 0 ? "+" : "";
-      return `${first} kg → ${last} kg (12 günlük delta: ${sign}${delta} kg)`;
-    }
-
-    function openReport() {
-      const now = nowIstanbulParts();
-      const ymd = document.getElementById("daySelect").value || now.date;
-      const cycle = getCycleInfo(ymd);
-      const { summaries, avg, notes } = buildWeeklyAnalysis(cycle);
-      const weightText = buildWeightDelta12d();
-
-      const rowsHtml = cycle.dates.map((d, idx) => {
-        const day = ensureDayReadonly(d);
-        const s = summaries[idx];
-        const itemsText = day.entries.length
-          ? day.entries.map(e => {
-              const t = computeEntryTotals(e);
-              const oilTxt = e.oil && e.oil.grams > 0 ? ` [Yağ: ${OILS[e.oil.type].name} ${e.oil.grams}g]` : "";
-              return `${e.time} (${e.by}) ${e.meal}: ${e.foodName} ${Math.round(e.grams)}g${oilTxt} — ${t.kcal} kcal`;
-            }).join("<br/>")
-          : "<span class='meta'>Kayıt yok</span>";
-        return `<tr><td><strong>${formatTRDate(d)}</strong></td><td>${itemsText}</td><td>${s.kcal}</td><td>${s.p.toFixed(0)}/${s.c.toFixed(0)}/${s.f.toFixed(0)}</td><td>${s.sfa.toFixed(1)}/${s.ufa.toFixed(1)}</td></tr>`;
-      }).join("");
-
-      const notesHtml = notes.map(n => `
-        <div style="margin-bottom:8px">
-          <span class="pill ${n.cls}">${n.tag}</span>
-          <span style="margin-left:6px">${n.text}</span>
+      const sec = document.getElementById("reportSection");
+      sec.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <h2>Haftalık Makro, Adım &amp; Antrenman Raporu — Hafta #${cycle.cycleNumber}</h2>
+          <button class="primary no-print" onclick="window.print()">PDF / Yazdır</button>
         </div>
-      `).join("");
-
-      const sheet = document.getElementById("reportSheet");
-      sheet.innerHTML = `
-        <div class="report-head">
-          <div>
-            <h2 style="margin:0">Haftalık Makro Raporu — Hafta #${cycle.cycleNumber}</h2>
-            <div class="meta">Dönem: ${formatTRDate(cycle.start)} – ${formatTRDate(cycle.end)} • Rapor Çekim: ${formatTRDate(now.date)} ${now.time} (+03:00)</div>
-            <div class="meta">Kişi: ${PROFILE.name} (${PROFILE.age} yaş, ${PROFILE.heightCm} cm, ${PROFILE.weightKg} kg, BMR: ${PROFILE.bmr} kcal)</div>
-          </div>
-          <div class="toolbar no-print">
-            <button type="button" id="btnPrintPdf" class="primary">PDF / Yazdır</button>
-            <button type="button" id="btnCopyText">Metin Kopyala</button>
-            <button type="button" id="btnCloseReport">Kapat</button>
-          </div>
+        <div class="rep-meta">
+          <div><strong>Dönem:</strong> ${cycle.cycleStart} – ${cycle.cycleEnd} (Sıfırlama: ${cycle.resetDate})</div>
+          <div><strong>Tarih-Saat:</strong> ${getIstanbulNowLabel()}</div>
+          <div><strong>Kişi:</strong> ${PROFILE.name} (${PROFILE.age}y, ${PROFILE.heightCm}cm, ${PROFILE.weightKg}kg, BMR ${PROFILE.bmr} kcal)</div>
+          <div><strong>12 Günlük Kilo Delta:</strong> ${wDelta >= 0 ? "+" : ""}${wDelta} kg</div>
         </div>
-
-        <div class="report-card">
-          <strong>Haftalık Ortalama:</strong> ${avg.kcal} kcal • P: ${avg.p}g • K: ${avg.c}g • Yağ: ${avg.f}g (SFA: ${avg.sfa}g / UFA: ${avg.ufa}g) • Lif: ${avg.fiber}g • Sıvı: ${avg.fluidMl} ml/gün<br/>
-          <strong>Kilo Serisi:</strong> ${weightText}
-        </div>
-
-        <div class="report-card">
-          <h3 style="margin:0 0 10px;font-size:1rem">Haftalık Fizyolojik & Makro Analizi</h3>
-          ${notesHtml}
-        </div>
-
-        <div class="report-card">
-          <h3 style="margin:0 0 10px;font-size:1rem">Günlük Kayıt & Yağ Katmanı Dökümü</h3>
-          <table>
-            <thead>
-              <tr><th>Tarih</th><th>Öğünler & Zaman Damgası</th><th>kcal</th><th>P/K/Y</th><th>SFA/UFA</th></tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-
-        <div class="sig-box">
-          <div>
-            <div class="sig-name">Serkan Tufan</div>
-            <div class="sig-meta">Dijital Onay • ${formatTRDate(now.date)} ${now.time} (+03:00) • ${document.getElementById("syncStatus").textContent}</div>
-          </div>
-          <svg width="150" height="52" viewBox="0 0 150 52" fill="none" aria-label="S.T. Dijital İmza">
-            <path d="M12 37 C20 14, 36 12, 34 26 C32 37, 18 42, 26 24 C34 8, 56 38, 72 22 C82 12, 92 34, 108 26 C120 20, 130 28, 140 24" stroke="#B87A2B" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M58 14 L96 14 M77 14 L73 40" stroke="#162232" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+        <div class="rep-item">${kcalNote}</div>
+        <div class="rep-item">${pNote}</div>
+        <div class="rep-item">${cNote}</div>
+        <div class="rep-item">${fiberNote}</div>
+        <div class="rep-item">${sfaNote}</div>
+        <div class="rep-item">${ufaNote}</div>
+        <div class="rep-item">${stepNote}</div>
+        <div class="rep-item">${workoutNote}</div>
+        <table>
+          <thead><tr><th>Tarih</th><th>kcal</th><th>P/K/Y</th><th>SFA/UFA</th><th>Adım</th><th>Workout</th></tr></thead>
+          <tbody>
+            ${cycle.dates.map((d, i) => {
+              const s = sums[i];
+              return `<tr><td>${d}</td><td>${s.kcal}</td><td>${s.p}/${s.c}/${s.f}</td><td>${s.sfa}/${s.ufa}</td><td>${s.steps} (hedef ${stepTargetForDate(d)})</td><td>${s.workouts.length} seans (${s.workoutBurn} kcal)</td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+        <div class="sig-row">
+          <div><strong>${PROFILE.signer}</strong><br><span style="font-size:0.82rem; color:#475569;">Onaylı Haftalık Fizyolojik Değerlendirme</span></div>
+          <div>${svgParaf}</div>
         </div>
       `;
-
-      const modal = document.getElementById("reportModal");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-
-      document.getElementById("btnCloseReport").onclick = closeReport;
-      document.getElementById("btnPrintPdf").onclick = () => window.print();
-      document.getElementById("btnCopyText").onclick = async () => {
-        const plain = [
-          `HAFTALIK MAKRO RAPORU — Hafta #${cycle.cycleNumber}`,
-          `Dönem: ${formatTRDate(cycle.start)} - ${formatTRDate(cycle.end)} | Çekim: ${formatTRDate(now.date)} ${now.time} (+03:00)`,
-          `Kişi: ${PROFILE.name} (${PROFILE.age}y, ${PROFILE.heightCm}cm, ${PROFILE.weightKg}kg, BMR ${PROFILE.bmr} kcal)`,
-          `Ort: ${avg.kcal} kcal | P ${avg.p}g | K ${avg.c}g | Y ${avg.f}g (SFA ${avg.sfa}g / UFA ${avg.ufa}g) | Lif ${avg.fiber}g`,
-          `Kilo: ${weightText}`,
-          ...notes.map(n => `- [${n.tag}] ${n.text}`),
-          `[Dijital İmza: S.T. — Serkan Tufan]`
-        ].join("\n");
-        await navigator.clipboard?.writeText(plain);
-        alert("Rapor metni panoya kopyalandı.");
-      };
-    }
-
-    function closeReport() {
-      const modal = document.getElementById("reportModal");
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
     }
 
     function bindEvents() {
-      document.getElementById("btnAddEntry").addEventListener("click", () => {
-        const now = nowIstanbulParts();
-        const ymd = document.getElementById("daySelect").value || now.date;
-        const by = document.getElementById("actorSelect").value;
-        const meal = document.getElementById("mealSelect").value;
-        const foodId = document.getElementById("foodSelect").value;
-        const unitId = document.getElementById("unitSelect").value;
-        const qty = Math.max(0.25, Number(document.getElementById("qtyInput").value || 1));
-        const unit = UNITS.find(u => u.id === unitId) || UNITS[0];
-        const food = CATALOG.find(f => f.id === foodId) || CATALOG[0];
-        const grams = unit.factor * qty * 100;
-        const scale = grams / 100;
+      document.getElementById("catSelect").addEventListener("change", onCategoryChange);
+      document.getElementById("foodSelect").addEventListener("change", onFoodChange);
+      ["unitSelect", "qtyInput", "oilSelect", "oilQtyInput", "drinkSelect", "cubeSugarInput", "powderSugarInput"]
+        .forEach(id => document.getElementById(id).addEventListener("input", updateMealPreview));
 
-        const [oilType] = document.getElementById("oilSelect").value.split("|");
-        const oilGrams = Math.max(0, Number(document.getElementById("oilGramsInput").value || 0));
+      ["stepsInput", "walkMinInput", "splitSelect", "workoutMinInput"]
+        .forEach(id => document.getElementById(id).addEventListener("input", updateActivityPreviews));
 
-        const entry = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          date: ymd,
-          time: now.time,
-          iso: now.iso,
-          by,
-          meal,
-          foodName: food.name,
-          unitLabel: unit.label,
-          qty,
-          grams,
-          kcal: food.kcal * scale,
-          p: food.p * scale,
-          c: food.c * scale,
-          f: food.f * scale,
-          sfa: food.sfa * scale,
-          ufa: food.ufa * scale,
-          fiber: (food.fiber || 0) * scale,
-          oil: oilType !== "none" && oilGrams > 0 ? { type: oilType, grams: oilGrams } : null,
-          fluidMl: Math.max(0, Number(document.getElementById("fluidInput").value || 0)),
-          cubeSugar: Math.max(0, Number(document.getElementById("cubeSugarInput").value || 0)),
-          powderSugar: Math.max(0, Number(document.getElementById("powderSugarInput").value || 0))
-        };
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const t = btn.dataset.tab;
+          document.getElementById("tab-meal").style.display = t === "meal" ? "block" : "none";
+          document.getElementById("tab-favs").style.display = t === "favs" ? "block" : "none";
+          document.getElementById("tab-weight").style.display = t === "weight" ? "block" : "none";
+        });
+      });
 
-        const day = ensureDayReadonly(ymd);
-        day.entries.push(entry);
-        state.days[ymd] = day;
-
-        const wVal = Number(document.getElementById("weightInput").value);
-        if (wVal > 0) {
-          day.weightKg = wVal;
-          state.weights = (state.weights || []).filter(w => w.date !== ymd);
-          state.weights.push({ date: ymd, time: now.time, kg: wVal, by });
-        }
-
-        state.updatedAt = now.iso;
-        state.updatedBy = by;
-
-        document.getElementById("fluidInput").value = 0;
-        document.getElementById("cubeSugarInput").value = 0;
-        document.getElementById("powderSugarInput").value = 0;
-        document.getElementById("weightInput").value = "";
-
+      document.getElementById("daysBar").addEventListener("click", e => {
+        const btn = e.target.closest("[data-date]");
+        if (!btn) return;
+        state.selectedDate = btn.dataset.date;
         renderAll();
-        pushCloud(false);
       });
 
-      document.getElementById("btnSaveWeight").addEventListener("click", () => {
-        const now = nowIstanbulParts();
-        const ymd = document.getElementById("daySelect").value || now.date;
-        const by = document.getElementById("actorSelect").value;
-        const wVal = Number(document.getElementById("weightInput").value);
-        if (!wVal) return;
-        const day = ensureDayReadonly(ymd);
-        day.weightKg = wVal;
-        state.days[ymd] = day;
-        state.weights = (state.weights || []).filter(w => w.date !== ymd);
-        state.weights.push({ date: ymd, time: now.time, kg: wVal, by });
-        state.updatedAt = now.iso;
-        state.updatedBy = by;
-        document.getElementById("weightInput").value = "";
+      document.getElementById("btnAddMeal").addEventListener("click", async () => {
+        const entry = buildCurrentMealEntry();
+        state.entriesByDate[state.selectedDate] = state.entriesByDate[state.selectedDate] || [];
+        state.entriesByDate[state.selectedDate].push(entry);
         renderAll();
-        pushCloud(false);
+        try { await cloudPush(); toast("Öğün eklendi ve buluta yazıldı."); }
+        catch (err) { setSyncStatus(false, "Bulut Hatası"); toast(err.message); }
       });
 
-      document.getElementById("daySelect").addEventListener("change", renderAll);
-      document.getElementById("btnSyncNow").addEventListener("click", () => pullCloud(false));
-      document.getElementById("btnOpenReport").addEventListener("click", openReport);
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          pullCloud(true);
-        } else {
-          pushCloud(true);
-        }
+      document.getElementById("btnSaveFav").addEventListener("click", async () => {
+        const entry = buildCurrentMealEntry();
+        state.favorites.unshift(entry);
+        state.favorites = state.favorites.slice(0, 20);
+        renderFavorites();
+        try { await cloudPush(); toast("Favori kaydedildi."); }
+        catch (err) { toast(err.message); }
       });
 
-      window.addEventListener("pagehide", () => pushCloud(true));
+      document.getElementById("favList").addEventListener("click", async e => {
+        const btn = e.target.closest("[data-fav]");
+        if (!btn) return;
+        const fav = state.favorites[Number(btn.dataset.fav)];
+        if (!fav) return;
+        const copy = { ...fav, id: Date.now() + "-fav" };
+        state.entriesByDate[state.selectedDate] = state.entriesByDate[state.selectedDate] || [];
+        state.entriesByDate[state.selectedDate].push(copy);
+        renderAll();
+        try { await cloudPush(); toast("Favoriden eklendi."); }
+        catch (err) { toast(err.message); }
+      });
 
-      setInterval(() => {
-        if (document.visibilityState === "visible") pullCloud(true);
-      }, 45000);
+      document.getElementById("entriesBody").addEventListener("click", async e => {
+        const btn = e.target.closest("[data-del]");
+        if (!btn) return;
+        const id = btn.dataset.del;
+        state.entriesByDate[state.selectedDate] = (state.entriesByDate[state.selectedDate] || []).filter(x => x.id !== id);
+        renderAll();
+        try { await cloudPush(); toast("Kayıt silindi."); }
+        catch (err) { toast(err.message); }
+      });
+
+      document.getElementById("btnSaveSteps").addEventListener("click", async () => {
+        const act = state.activityByDate[state.selectedDate] || { steps: 0, walkMin: 45, workouts: [] };
+        act.steps = Number(document.getElementById("stepsInput").value) || 0;
+        act.walkMin = Math.max(30, Math.min(200, Number(document.getElementById("walkMinInput").value) || 45));
+        state.activityByDate[state.selectedDate] = act;
+        renderAll();
+        try { await cloudPush(); toast("Adım buluta yazıldı."); }
+        catch (err) { toast(err.message); }
+      });
+
+      document.getElementById("btnSaveWorkout").addEventListener("click", async () => {
+        const [splitName, met] = document.getElementById("splitSelect").value.split("|");
+        const minutes = Math.max(30, Math.min(70, Number(document.getElementById("workoutMinInput").value) || 45));
+        const burn = calcWorkoutBurn(met, minutes);
+        const act = state.activityByDate[state.selectedDate] || { steps: 0, walkMin: 45, workouts: [] };
+        act.workouts.push({ split: splitName, minutes, burn });
+        state.activityByDate[state.selectedDate] = act;
+        renderAll();
+        try { await cloudPush(); toast("Workout buluta yazıldı."); }
+        catch (err) { toast(err.message); }
+      });
+
+      document.getElementById("btnSaveWeight").addEventListener("click", async () => {
+        const kg = Number(document.getElementById("weightInput").value);
+        if (!kg) return;
+        state.weights = state.weights.filter(w => w.date !== state.selectedDate);
+        state.weights.push({ date: state.selectedDate, kg });
+        renderWeights();
+        try { await cloudPush(); toast("Kilo kaydı buluta yazıldı."); }
+        catch (err) { toast(err.message); }
+      });
+
+      document.getElementById("btnSyncNow").addEventListener("click", async () => {
+        try { await cloudPull(); renderAll(); toast("Bulut eşitlendi."); }
+        catch (err) { setSyncStatus(false, "Bulut Hatası"); toast(err.message); }
+      });
+
+      document.getElementById("btnToggleReport").addEventListener("click", () => {
+        const sec = document.getElementById("reportSection");
+        const open = sec.style.display !== "none";
+        sec.style.display = open ? "none" : "block";
+        if (!open) renderReport();
+      });
     }
 
     (async function init() {
-      const today = nowIstanbulParts().date;
-      document.getElementById("daySelect").value = today;
-      populateSelectors();
+      populateCatalogSelects();
       bindEvents();
       renderAll();
-      await pullCloud(true);
+      try {
+        await cloudPull();
+        renderAll();
+      } catch (err) {
+        setSyncStatus(false, "Bulut Bağlantı Hatası");
+        toast("Canlı bulut okunamadı: " + err.message);
+      }
     })();
   </script>
 </body>
