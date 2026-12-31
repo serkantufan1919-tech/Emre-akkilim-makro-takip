@@ -848,7 +848,17 @@
         throw new Error(`GET ${res.status}${body ? " " + body.slice(0, 70) : ""}`);
       }
       const data = await res.json();
-      state = parseRecord(data);
+      const parsed = parseRecord(data);
+      const incomingDays = parsed.days || {};
+      const currentDays = state.days || {};
+      state.days = { ...currentDays, ...incomingDays };
+      Object.keys(incomingDays).forEach(k => {
+        const cur = currentDays[k];
+        const inc = incomingDays[k];
+        if (cur && Array.isArray(cur.entries) && cur.entries.length > 0 && (!inc || !Array.isArray(inc.entries) || inc.entries.length === 0)) {
+          state.days[k] = cur;
+        }
+      });
       setSync("Canlı Senkron", "ok");
       renderAll();
     } catch (e) {
@@ -881,13 +891,6 @@
       if (!res.ok) {
         const body = await res.text().catch(() => "");
         throw new Error(`PUT ${res.status}${body ? " " + body.slice(0, 70) : ""}`);
-      }
-      const out = await res.json().catch(() => null);
-      if (out) {
-        const parsed = parseRecord(out);
-        if (Object.keys(parsed.days).length > 0 || Object.keys(state.days || {}).length === 0) {
-          state = parsed;
-        }
       }
       setSync("Kaydedildi", "ok");
     } catch (e) {
