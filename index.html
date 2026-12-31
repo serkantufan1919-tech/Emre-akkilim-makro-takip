@@ -116,7 +116,7 @@
     <div class="row no-print" style="margin-top:8px;">
       <button class="btn" style="flex:0 0 auto;" onclick="pullCloud(true)">Yenile</button>
       <button class="btn" style="flex:0 0 auto;" onclick="window.print()">Günlük PDF</button>
-      <div class="sync-txt" id="syncStatus">Senkronize ediliyor...</div>
+      <div class="sync-txt" id="syncStatus">Yerel / Beklemede</div>
     </div>
 
     <div class="tabs no-print">
@@ -627,11 +627,10 @@ let currentCat = 'kahvalti';
 let currentSub = 'Peynir';
 let isSyncing = false;
 let pendingPush = false;
+let retryTimer = null;
 
 function getDate() { return document.getElementById('dateInput').value || new Date().toISOString().slice(0,10); }
-function getDayData(d) {
-  return state.days[d] || { foods: [], workouts: [], steps: 0, water: 0 };
-}
+function getDayData(d) { return state.days[d] || { foods: [], workouts: [], steps: 0, water: 0 }; }
 function ensureDay(d) {
   if (!state.days[d]) state.days[d] = { foods: [], workouts: [], steps: 0, water: 0 };
   return state.days[d];
@@ -641,6 +640,7 @@ function setSyncText(txt, color) {
   el.textContent = txt;
   el.style.color = color || 'var(--green)';
 }
+function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
   const ctrl = new AbortController();
@@ -650,10 +650,6 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS)
   } finally {
     clearTimeout(timer);
   }
-}
-
-function saveLocal() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 async function pullCloud(manual = false) {
@@ -676,16 +672,13 @@ async function pullCloud(manual = false) {
       if (currentTab === 'fav') renderFavs();
     }
   } catch (e) {
-    setSyncText('Bağlantı zaman aşımı', 'var(--orange)');
+    setSyncText('JSONBin kapalı / ağ yok', 'var(--orange)');
   }
 }
 
 async function pushCloud() {
   saveLocal();
-  if (isSyncing) {
-    pendingPush = true;
-    return;
-  }
+  if (isSyncing) { pendingPush = true; return; }
   isSyncing = true;
   setSyncText('Kaydediliyor...', 'var(--orange)');
   try {
@@ -698,15 +691,13 @@ async function pushCloud() {
       }
     );
     if (!res.ok) throw new Error('HTTP ' + res.status);
+    clearTimeout(retryTimer);
     setSyncText('Senkronize ✓', 'var(--green)');
   } catch (e) {
-    setSyncText('Bulut zaman aşımı', 'var(--red)');
+    setSyncText('JSONBin kapalı / ağ yok', 'var(--red)');
   } finally {
     isSyncing = false;
-    if (pendingPush) {
-      pendingPush = false;
-      pushCloud();
-    }
+    if (pendingPush) { pendingPush = false; pushCloud(); }
   }
 }
 
@@ -814,7 +805,7 @@ function calcMacro() {
 }
 
 function addFoodLog() { ensureDay(getDate()).foods.push(calcMacro()); renderAll(); pushCloud(); }
-function addFavorite() { state.favorites.push(calcMacro()); saveLocal(); pushCloud(); alert('Favorilere eklendi!'); }
+function addFavorite() { state.favorites.push(calcMacro()); saveLocal(); setSyncText('Favori eklendi ✓', 'var(--green)'); pushCloud(); }
 function addWorkout() {
   const [name, kcalPerMin] = document.getElementById('woType').value.split('|');
   const min = Number(document.getElementById('woMin').value) || 0;
@@ -885,7 +876,6 @@ function renderAll() {
   } catch (e) {}
   renderCategories();
   renderAll();
-  pullCloud();
 })();
 </script>
 </body>
