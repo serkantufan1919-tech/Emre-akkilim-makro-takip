@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuzen Fit & Makro Takip</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; max-width: 680px; margin-inline: auto; padding-bottom: 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    header h1 { font-size: 1.15rem; margin: 0; }
+    .badge { font-size: 0.72rem; padding: 4px 9px; border-radius: 99px; background: var(--card-2); color: var(--accent); font-weight: 600; }
+    .badge.coach { background: #7c3aed; color: #fff; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--card); padding: 10px; border-radius: var(--radius); margin-bottom: 12px; }
+    input, select, button { border: none; border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+    input, select { background: var(--bg); color: var(--text); border: 1px solid #334155; width: 100%; }
+    button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; }
+    button.secondary { background: var(--card-2); color: var(--text); }
+    button.green { background: var(--green); color: #052e16; }
+    button.danger { background: var(--red); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab { background: var(--card); color: var(--muted); padding: 12px; text-align: center; border-radius: var(--radius); font-weight: 700; cursor: pointer; border: 2px solid transparent; }
+    .tab.active { color: var(--text); border-color: var(--accent); background: #1e3a5f; }
+    .card { background: var(--card); padding: 14px; border-radius: var(--radius); margin-bottom: 12px; }
+    .card h2 { font-size: 1rem; margin: 0 0 10px 0; color: var(--accent); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; display: block; }
+    .progress-wrap { margin-bottom: 10px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .bar > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s; }
+    .bar.green > div { background: var(--green); }
+    .bar.amber > div { background: var(--amber); }
+    .bar.red > div { background: var(--red); }
+    .item-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 0.88rem; }
+    .item-meta { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    .ex-item { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 10px; border-radius: 10px; margin-top: 8px; }
+    .ex-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat { background: var(--bg); padding: 10px; border-radius: 10px; text-align: center; }
+    .stat .val { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.74rem; color: var(--muted); }
+    .sync-status { font-size: 0.75rem; color: var(--muted); margin-left: auto; }
+    .hidden { display: none !important; }
+    .coach-note { background: rgba(124, 58, 237, 0.2); border: 1px solid #7c3aed; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px; }
+    /* PDF Render Box */
+    #pdf-area { background: #ffffff; color: #111827; padding: 20px; border-radius: 10px; display: none; }
+    #pdf-area table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
+    #pdf-area th, #pdf-area td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+    #pdf-area th { background: #f1f5f9; }
+    #pdf-area .pdf-summary { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Kuzen Fit & Makro Takip</h1>
+      <span id="roleBadge" class="badge">Kuzen Modu</span>
+    </div>
+    <button id="toggleCoachBtn" class="secondary" style="padding:7px 10px; font-size:0.8rem;">Coach</button>
+  </header>
+
+  <div id="coachBanner" class="coach-note hidden">
+    🔒 <strong>Yönetici (İzleme) Modu:</strong> Verileri canlı görebilir ve PDF rapor alabilirsin. Düzenleme kapalıdır.
+  </div>
+
+  <div class="top-bar">
+    <div style="flex:1; min-width:140px;">
+      <input type="date" id="datePicker" />
+    </div>
+    <button class="green" onclick="downloadWeeklyPDF()">Haftalık PDF</button>
+    <button class="secondary" onclick="downloadDailyPDF()">Günlük PDF</button>
+    <span id="syncStatus" class="sync-status">Hazır</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="food" onclick="switchTab('food')">🍽 Yemek</div>
+    <div class="tab" data-tab="workout" onclick="switchTab('workout')">🏋️ Workout</div>
+    <div class="tab" data-tab="steps" onclick="switchTab('steps')">👟 Adım</div>
+  </div>
+
+  <!-- YEMEK SEKMESİ -->
+  <section id="tab-food" class="tab-content">
+    <div class="card">
+      <h2>Günlük Hedefler (2.250 kcal)</h2>
+      <div id="macroBars"></div>
+    </div>
+
+    <div class="card edit-only">
+      <h2>Yemek / Öğün Ekle</h2>
+      <div style="margin-bottom:8px;">
+        <span class="label">Yiyecek / Öğün Adı</span>
+        <input type="text" id="foodName" placeholder="Örn: Tavuklu pilav" />
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div><span class="label">Kalori</span><input type="number" id="fKcal" placeholder="0" /></div>
+        <div><span class="label">Karb (g)</span><input type="number" id="fCarb" placeholder="0" /></div>
+        <div><span class="label">Protein (g)</span><input type="number" id="fProt" placeholder="0" /></div>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div><span class="label">Doymuş Yağ (g)</span><input type="number" id="fSat" placeholder="0" /></div>
+        <div><span class="label">Doymamış Yağ (g)</span><input type="number" id="fUnsat" placeholder="0" /></div>
+        <div><span class="label">Lif (g)</span><input type="number" id="fFiber" placeholder="0" /></div>
+      </div>
+      <button style="width:100%;" onclick="addFood()">Listeye Ekle</button>
+    </div>
+
+    <div class="card">
+      <h2>Bugün Eklenenler</h2>
+      <div id="foodList"></div>
+    </div>
+  </section>
+
+  <!-- WORKOUT SEKMESİ -->
+  <section id="tab-workout" class="tab-content hidden">
+    <div class="card">
+      <h2>Antrenman Günü Seç (2×5 kg Dumbbell · 3×15 · 90 sn Dinlenme)</h2>
+      <select id="workoutSelect" onchange="selectWorkout(this.value)" class="edit-only">
+        <option value="">-- Bugün antrenman yok / seçilmedi --</option>
+        <option value="day1">Gün 1: Göğüs & Omuz (~175 kcal)</option>
+        <option value="day2">Gün 2: Sırt & Kol (~165 kcal)</option>
+        <option value="day3">Gün 3: Bacak & Karın (~215 kcal)</option>
+      </select>
+      <div id="workoutDisplay" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- ADIM SEKMESİ -->
+  <section id="tab-steps" class="tab-content hidden">
+    <div class="card">
+      <h2>Günlük Adım Takibi (71 kg / 180 cm)</h2>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="stepGoalLabel">Hedef: 7.000 adım</span>
+          <span id="stepValLabel">0 adım</span>
+        </div>
+        <div class="bar green"><div id="stepBar" style="width:0%"></div></div>
+      </div>
+      <div class="edit-only" style="display:flex; gap:8px; margin-top:10px;">
+        <input type="number" id="stepsInput" placeholder="Örn: 8000" />
+        <button onclick="saveSteps()">Kaydet</button>
+      </div>
+      <div class="item-row" style="margin-top:12px;">
+        <span>Adımdan Yakılan Tahmini Kalori</span>
+        <strong id="stepKcalText" style="color:var(--green);">0 kcal</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÜNÜN ÖZETİ -->
+  <div class="card">
+    <h2>Seçili Günün Özeti</h2>
+    <div class="summary-grid" id="dailySummary"></div>
+  </div>
+
+  <!-- GİZLİ PDF ALANI -->
+  <div id="pdf-area"></div>
+
+  <script>
+    // =====================================================
+    // 1. JSONBIN BULUT AYARLARI
+    // =====================================================
+    const JSONBIN_BIN_ID = '6b361e4720bef432c7503e93';
+    const JSONBIN_API_KEY = '$2a$10$z.il0dChGaLt3PKWySKRognLjB8t9MvO8IBUjGmi4qVjycaI61GO';
+    const COACH_PIN = '1923';
+
+    // =====================================================
+    // 2. SABİT PROFİL VE PROGRAM VERİLERİ
+    // =====================================================
+    const TARGETS = { kcal: 2250, protMin: 85, protMax: 95, carbMin: 240, carbMax: 280, fiberMin: 25, fiberMax: 32, satMax: 22, unsatMin: 45, unsatMax: 60 };
+    const KCAL_PER_STEP = 0.039; // 71 kg, 180 cm, 29 yaş için ortalama adım başı yakım
+
+    const WORKOUTS = {
+      day1: {
+        title: 'Gün 1: Göğüs & Omuz',
+        kcal: 175,
+        exercises: ['Floor Press (3×15)', 'Chest Fly (3×15)', 'Seated Overhead Press (3×15)', 'Lateral Raise (3×15)']
+      },
+      day2: {
+        title: 'Gün 2: Sırt & Kol',
+        kcal: 165,
+        exercises: ['Bent-Over Row (3×15)', 'Reverse Fly (3×15)', 'Alternating Bicep Curl (3×15)', 'Tricep Kickback (3×15)']
+      },
+      day3: {
+        title: 'Gün 3: Bacak & Karın',
+        kcal: 215,
+        exercises: ['Goblet Squat (3×15)', 'Romanian Deadlift (3×15)', 'Glute Bridge (3×15)', 'Standing Calf Raise (3×15)', 'Dead Bug (3×15)']
+      }
+    };
+
+    // Uygulama Durumu
+    let db = { days: {} };
+    let currentDate = new Date().toISOString().split('T')[0];
+    let isCoach = new URLSearchParams(window.location.search).get('view') === 'coach';
+
+    function getDayData(dateStr) {
+      if (!db.days[dateStr]) {
+        db.days[dateStr] = { foods: [], workoutKey: '', completedEx: [], steps: 0 };
+      }
+      return db.days[dateStr];
+    }
+
+    // =====================================================
+    // 3. BULUT & LOCALSTORAGE SENKRONİZASYON
+    // =====================================================
+    const isCloudConfigured = () => JSONBIN_BIN_ID !== 'BURAYA_BIN_ID' && JSONBIN_API_KEY !== 'BURAYA_MASTER_KEY';
+
+    function setStatus(txt) {
+      document.getElementById('syncStatus').textContent = txt;
+    }
+
+    async function loadData() {
+      const local = localStorage.getItem('kuzen_fit_db');
+      if (local) db = JSON.parse(local);
+      if (!isCloudConfigured()) {
+        setStatus('Yerel mod');
+        render();
+        return;
+      }
+      setStatus('Yükleniyor...');
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+          headers: { 'X-Master-Key': JSONBIN_API_KEY }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.record && json.record.days) {
+            db = json.record;
+            localStorage.setItem('kuzen_fit_db', JSON.stringify(db));
+            setStatus('Güncel ✓');
+          }
+        }
+      } catch (e) {
+        setStatus('Çevrimdışı');
+      }
+      render();
+    }
+
+    async function saveData() {
+      localStorage.setItem('kuzen_fit_db', JSON.stringify(db));
+      render();
+      if (!isCloudConfigured() || isCoach) return;
+      setStatus('Kaydediliyor...');
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': JSONBIN_API_KEY
+          },
+          body: JSON.stringify(db)
+        });
+        setStatus(res.ok ? 'Senkronize ✓' : 'Hata');
+      } catch (e) {
+        setStatus('Yerel kaydedildi');
+      }
+    }
+
+    // =====================================================
+    // 4. SEKMELER & İŞLEMLER
+    // =====================================================
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    }
+
+    function applyRoleUI() {
+      document.getElementById('roleBadge').textContent = isCoach ? 'Coach (İzleme)' : 'Kuzen Modu';
+      document.getElementById('roleBadge').classList.toggle('coach', isCoach);
+      document.getElementById('coachBanner').classList.toggle('hidden', !isCoach);
+      document.getElementById('toggleCoachBtn').textContent = isCoach ? 'Kuzen Modu' : 'Coach';
+      document.querySelectorAll('.edit-only').forEach(el => el.classList.toggle('hidden', isCoach));
+    }
+
+    document.getElementById('toggleCoachBtn').addEventListener('click', () => {
+      if (isCoach) {
+        isCoach = false;
+      } else {
+        const pin = prompt('Yönetici PIN kodunu gir:');
+        if (pin === COACH_PIN) isCoach = true;
+        else if (pin !== null) alert('Hatalı PIN.');
+      }
+      applyRoleUI();
+      render();
+    });
+
+    document.getElementById('datePicker').addEventListener('change', (e) => {
+      currentDate = e.target.value;
+      render();
+    });
+
+    function addFood() {
+      const name = document.getElementById('foodName').value.trim();
+      if (!name) return alert('Yemek adı yaz kanka.');
+      const d = getDayData(currentDate);
+      d.foods.push({
+        id: Date.now(),
+        name,
+        kcal: +document.getElementById('fKcal').value || 0,
+        carb: +document.getElementById('fCarb').value || 0,
+        prot: +document.getElementById('fProt').value || 0,
+        sat: +document.getElementById('fSat').value || 0,
+        unsat: +document.getElementById('fUnsat').value || 0,
+        fiber: +document.getElementById('fFiber').value || 0
+      });
+      ['foodName', 'fKcal', 'fCarb', 'fProt', 'fSat', 'fUnsat', 'fFiber'].forEach(id => document.getElementById(id).value = '');
+      saveData();
+    }
+
+    function deleteFood(id) {
+      const d = getDayData(currentDate);
+      d.foods = d.foods.filter(f => f.id !== id);
+      saveData();
+    }
+
+    function selectWorkout(key) {
+      const d = getDayData(currentDate);
+      d.workoutKey = key;
+      d.completedEx = [];
+      saveData();
+    }
+
+    function toggleExercise(idx) {
+      if (isCoach) return;
+      const d = getDayData(currentDate);
+      if (d.completedEx.includes(idx)) d.completedEx = d.completedEx.filter(i => i !== idx);
+      else d.completedEx.push(idx);
+      saveData();
+    }
+
+    function saveSteps() {
+      const d = getDayData(currentDate);
+      d.steps = Math.max(0, +document.getElementById('stepsInput').value || 0);
+      saveData();
+    }
+
+    function calcDayTotals(d) {
+      const t = { kcal: 0, carb: 0, prot: 0, sat: 0, unsat: 0, fiber: 0, steps: d.steps || 0 };
+      (d.foods || []).forEach(f => {
+        t.kcal += f.kcal; t.carb += f.carb; t.prot += f.prot;
+        t.sat += f.sat; t.unsat += f.unsat; t.fiber += f.fiber;
+      });
+      t.stepKcal = Math.round(t.steps * KCAL_PER_STEP);
+      t.workoutKcal = d.workoutKey && WORKOUTS[d.workoutKey] ? WORKOUTS[d.workoutKey].kcal : 0;
+      t.burned = t.stepKcal + t.workoutKcal;
+      t.net = t.kcal - t.burned;
+      return t;
+    }
+
+    function isWeekend(dateStr) {
+      const day = new Date(dateStr + 'T12:00:00').getDay();
+      return day === 0 || day === 6;
+    }
+
+    // =====================================================
+    // 5. EKRANA ÇİZİM (RENDER)
+    // =====================================================
+    function renderBar(label, val, target, unit, colorClass = '') {
+      const pct = Math.min(100, Math.round((val / target) * 100));
+      return `
+        <div class="progress-wrap">
+          <div class="progress-head"><span>${label}</span><strong>${val.toFixed(0)} / ${target} ${unit}</strong></div>
+          <div class="bar ${colorClass}"><div style="width:${pct}%"></div></div>
+        </div>`;
+    }
+
+    function render() {
+      document.getElementById('datePicker').value = currentDate;
+      const d = getDayData(currentDate);
+      const t = calcDayTotals(d);
+
+      document.getElementById('macroBars').innerHTML =
+        renderBar('Kalori', t.kcal, TARGETS.kcal, 'kcal', t.kcal > TARGETS.kcal ? 'red' : '') +
+        renderBar('Protein', t.prot, TARGETS.protMax, 'g', 'green') +
+        renderBar('Karbonhidrat', t.carb, TARGETS.carbMax, 'g', '') +
+        renderBar('Lif', t.fiber, TARGETS.fiberMax, 'g', 'green') +
+        renderBar('Doymuş Yağ (Maks)', t.sat, TARGETS.satMax, 'g', t.sat > TARGETS.satMax ? 'red' : 'amber') +
+        renderBar('Doymamış Yağ', t.unsat, TARGETS.unsatMax, 'g', 'amber');
+
+      const foodList = document.getElementById('foodList');
+      if (!d.foods.length) {
+        foodList.innerHTML = `<div class="item-meta">Bugün henüz yemek eklenmedi.</div>`;
+      } else {
+        foodList.innerHTML = d.foods.map(f => `
+          <div class="item-row">
+            <div>
+              <strong>${f.name}</strong>
+              <div class="item-meta">${f.kcal} kcal · P:${f.prot}g · K:${f.carb}g · DY:${f.sat}g · DmY:${f.unsat}g · L:${f.fiber}g</div>
+            </div>
+            ${isCoach ? '' : `<button class="danger" onclick="deleteFood(${f.id})">Sil</button>`}
+          </div>`).join('');
+      }
+
+      document.getElementById('workoutSelect').value = d.workoutKey || '';
+      const wd = document.getElementById('workoutDisplay');
+      if (!d.workoutKey || !WORKOUTS[d.workoutKey]) {
+        wd.innerHTML = `<div class="item-meta">Seçili antrenman yok.</div>`;
+      } else {
+        const w = WORKOUTS[d.workoutKey];
+        wd.innerHTML = `
+          <div class="item-row" style="margin-bottom:8px;">
+            <strong>${w.title}</strong>
+            <span style="color:var(--green); font-weight:700;">Tahmini Yakım: ${w.kcal} kcal</span>
+          </div>
+          ${w.exercises.map((ex, i) => `
+            <label class="ex-item">
+              <input type="checkbox" ${d.completedEx.includes(i) ? 'checked' : ''} ${isCoach ? 'disabled' : ''} onchange="toggleExercise(${i})" />
+              <span>${ex}</span>
+            </label>`).join('')}`;
+      }
+
+      const stepGoal = isWeekend(currentDate) ? 11000 : 7000;
+      document.getElementById('stepGoalLabel').textContent = `Hedef (${isWeekend(currentDate) ? 'Hafta Sonu' : 'Hafta İçi'}): ${stepGoal.toLocaleString('tr-TR')} adım`;
+      document.getElementById('stepValLabel').textContent = `${t.steps.toLocaleString('tr-TR')} adım`;
+      document.getElementById('stepBar').style.width = `${Math.min(100, Math.round((t.steps / stepGoal) * 100))}%`;
+      document.getElementById('stepsInput').value = t.steps || '';
+      document.getElementById('stepKcalText').textContent = `${t.stepKcal} kcal`;
+
+      document.getElementById('dailySummary').innerHTML = `
+        <div class="stat"><div class="val">${t.kcal}</div><div class="lbl">Alınan Kalori</div></div>
+        <div class="stat"><div class="val" style="color:var(--green)">${t.burned}</div><div class="lbl">Yakılan (Adım+Spor)</div></div>
+        <div class="stat"><div class="val">${t.net}</div><div class="lbl">Net Kalori</div></div>
+        <div class="stat"><div class="val">${t.prot.toFixed(0)}g</div><div class="lbl">Protein</div></div>`;
+    }
+
+    // =====================================================
+    // 6. OTOMATİK KOÇ DEĞERLENDİRMESİ & PDF RAPOR
+    // =====================================================
+    function buildCoachComment(avg, avgSteps) {
+      const notes = [];
+
+      if (avg.kcal > TARGETS.kcal + 100) {
+        notes.push(`🔴 <strong>Kalori:</strong> Günlük ortalaman (${avg.kcal.toFixed(0)} kcal) hedefin (${TARGETS.kcal} kcal) üzerinde. Porsiyon kontrolüne biraz daha dikkat et.`);
+      } else if (avg.kcal < TARGETS.kcal - 150) {
+        notes.push(`🟡 <strong>Kalori:</strong> Günlük ortalaman (${avg.kcal.toFixed(0)} kcal) hedefin oldukça altında kaldı; enerji düşüklüğü yaşamamak için öğünlerini dengeli doldur.`);
+      } else {
+        notes.push(`🟢 <strong>Kalori:</strong> Günlük ortalaman (${avg.kcal.toFixed(0)} kcal) hedef bandında, çok iyi gidiyorsun.`);
+      }
+
+      if (avg.prot < TARGETS.protMin) {
+        notes.push(`🟡 <strong>Protein:</strong> Ortalama ${avg.prot.toFixed(1)} g ile alt sınırın (${TARGETS.protMin} g) altında kaldı. Kas toparlanması için yumurta, tavuk, lor veya yoğurt ekleyebilirsin.`);
+      } else if (avg.prot > TARGETS.protMax + 15) {
+        notes.push(`🟡 <strong>Protein:</strong> Ortalama ${avg.prot.toFixed(1)} g ile üst sınırın biraz üzerinde.`);
+      } else {
+        notes.push(`🟢 <strong>Protein:</strong> Ortalama ${avg.prot.toFixed(1)} g ile tam hedef aralıkta.`);
+      }
+
+      if (avg.carb < TARGETS.carbMin) {
+        notes.push(`🟡 <strong>Karbonhidrat:</strong> Ortalama ${avg.carb.toFixed(1)} g ile düşük kaldı. Antrenman performansın için kompleks karbonhidratı (yulaf, tam buğday, pirinç, bakliyat) biraz artır.`);
+      } else if (avg.carb > TARGETS.carbMax) {
+        notes.push(`🔴 <strong>Karbonhidrat:</strong> Ortalama ${avg.carb.toFixed(1)} g ile üst sınırı (${TARGETS.carbMax} g) geçti. Akşam veya ekmek/pilav porsiyonlarını bir miktar düşürmek iyi olur.`);
+      } else {
+        notes.push(`🟢 <strong>Karbonhidrat:</strong> Ortalama ${avg.carb.toFixed(1)} g ile ideal dengede.`);
+      }
+
+      if (avg.sat > TARGETS.satMax) {
+        notes.push(`🔴 <strong>Doymuş Yağ Uyarısı:</strong> Ortalama ${avg.sat.toFixed(1)} g ile üst sınırı (${TARGETS.satMax} g) geçti! Uzun vadede damar sağlığın ve kolesterolün açısından risk oluşturabilir. Yağlı et, tereyağı, kızartma ve paketli ürünlere lütfen dikkat et.`);
+      } else {
+        notes.push(`🟢 <strong>Doymuş Yağ:</strong> Ortalama ${avg.sat.toFixed(1)} g ile güvenli sınırın (${TARGETS.satMax} g) altında.`);
+      }
+
+      if (avg.unsat < TARGETS.unsatMin) {
+        notes.push(`🟡 <strong>Doymamış Yağ:</strong> Ortalama ${avg.unsat.toFixed(1)} g ile düşük kaldı. Salatalara zeytinyağı veya ara öğüne çiğ kuruyemiş ekleyebilirsin.`);
+      } else if (avg.unsat > TARGETS.unsatMax) {
+        notes.push(`🟡 <strong>Doymamış Yağ:</strong> Ortalama ${avg.unsat.toFixed(1)} g ile hedefin üstünde; sağlıklı yağlarda da kalori yoğunluğu yüksek olduğundan porsiyonu dengele.`);
+      } else {
+        notes.push(`🟢 <strong>Doymamış Yağ:</strong> Ortalama ${avg.unsat.toFixed(1)} g ile dengeli.`);
+      }
+
+      if (avg.fiber < TARGETS.fiberMin) {
+        notes.push(`🟡 <strong>Lif:</strong> Ortalama ${avg.fiber.toFixed(1)} g ile alt sınırın (${TARGETS.fiberMin} g) altında. Sindirim ve tokluk için sebze, yeşillik ve meyve eklemeyi unutma.`);
+      } else {
+        notes.push(`🟢 <strong>Lif:</strong> Ortalama ${avg.fiber.toFixed(1)} g ile harika seviyede.`);
+      }
+
+      if (avgSteps < 7000) {
+        notes.push(`🟡 <strong>Adım:</strong> Günlük ortalama ${Math.round(avgSteps).toLocaleString('tr-TR')} adım. Hafta içi 7.000 hedefine biraz daha yaklaşmaya çalış.`);
+      } else {
+        notes.push(`🟢 <strong>Adım:</strong> Günlük ortalama ${Math.round(avgSteps).toLocaleString('tr-TR')} adım, hareketlilik gayet iyi!`);
+      }
+
+      return notes.map(n => `<p style="margin:6px 0; font-size:11px; line-height:1.45;">${n}</p>`).join('');
+    }
+
+    function generatePDF(htmlContent, filename) {
+      const box = document.getElementById('pdf-area');
+      box.innerHTML = htmlContent;
+      box.style.display = 'block';
+      html2pdf().set({
+        margin: 8,
+        filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(box).save().then(() => { box.style.display = 'none'; });
+    }
+
+    function downloadDailyPDF() {
+      const d = getDayData(currentDate);
+      const t = calcDayTotals(d);
+      const wName = d.workoutKey && WORKOUTS[d.workoutKey] ? WORKOUTS[d.workoutKey].title : 'Yok';
+      const html = `
+        <h2>Günlük Takip Raporu — ${currentDate}</h2>
+        <p><strong>Antrenman:</strong> ${wName} (${t.workoutKcal} kcal) | <strong>Adım:</strong> ${t.steps} (${t.stepKcal} kcal)</p>
+        <table>
+          <thead><tr><th>Yemek</th><th>Kcal</th><th>Karb (g)</th><th>Prot (g)</th><th>Doymuş (g)</th><th>Doymamış (g)</th><th>Lif (g)</th></tr></thead>
+          <tbody>
+            ${d.foods.map(f => `<tr><td>${f.name}</td><td>${f.kcal}</td><td>${f.carb}</td><td>${f.prot}</td><td>${f.sat}</td><td>${f.unsat}</td><td>${f.fiber}</td></tr>`).join('') || '<tr><td colspan="7">Kayıt yok</td></tr>'}
+          </tbody>
+        </table>
+        <div class="pdf-summary">
+          <strong>Günün Toplamları:</strong>
+          Alınan: ${t.kcal} kcal | Yakılan: ${t.burned} kcal | Net: ${t.net} kcal |
+          Karb: ${t.carb.toFixed(1)} g | Protein: ${t.prot.toFixed(1)} g |
+          Doymuş Yağ: ${t.sat.toFixed(1)} g | Doymamış Yağ: ${t.unsat.toFixed(1)} g | Lif: ${t.fiber.toFixed(1)} g
+        </div>`;
+      generatePDF(html, `gunluk-rapor-${currentDate}.pdf`);
+    }
+
+    function downloadWeeklyPDF() {
+      const end = new Date(currentDate + 'T12:00:00');
+      const daysList = [];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(end);
+        dt.setDate(end.getDate() - i);
+        daysList.push(dt.toISOString().split('T')[0]);
+      }
+      const sum = { kcal: 0, burned: 0, carb: 0, prot: 0, sat: 0, unsat: 0, fiber: 0, steps: 0 };
+      const rows = daysList.map(ds => {
+        const d = getDayData(ds);
+        const t = calcDayTotals(d);
+        sum.kcal += t.kcal; sum.burned += t.burned; sum.carb += t.carb;
+        sum.prot += t.prot; sum.sat += t.sat; sum.unsat += t.unsat;
+        sum.fiber += t.fiber; sum.steps += t.steps;
+        const w = d.workoutKey && WORKOUTS[d.workoutKey] ? WORKOUTS[d.workoutKey].title.split(':')[0] : '-';
+        return `<tr><td>${ds}</td><td>${t.kcal}</td><td>${t.burned}</td><td>${t.steps}</td><td>${w}</td><td>${t.carb.toFixed(0)}</td><td>${t.prot.toFixed(0)}</td><td>${t.sat.toFixed(0)}</td><td>${t.unsat.toFixed(0)}</td><td>${t.fiber.toFixed(0)}</td></tr>`;
+      }).join('');
+
+      const avg = {
+        kcal: sum.kcal / 7,
+        burned: sum.burned / 7,
+        carb: sum.carb / 7,
+        prot: sum.prot / 7,
+        sat: sum.sat / 7,
+        unsat: sum.unsat / 7,
+        fiber: sum.fiber / 7
+      };
+      const avgSteps = sum.steps / 7;
+      const coachHtml = buildCoachComment(avg, avgSteps);
+
+      const html = `
+        <h2>Haftalık Takip Raporu (${daysList[0]} / ${daysList[6]})</h2>
+        <table>
+          <thead>
+            <tr><th>Tarih</th><th>Alınan kcal</th><th>Yakılan kcal</th><th>Adım</th><th>Spor</th><th>Karb (g)</th><th>Prot (g)</th><th>Doymuş (g)</th><th>Doymamış (g)</th><th>Lif (g)</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="pdf-summary">
+          <h3 style="margin:0 0 8px 0;">Bir Haftanın Özeti (Toplam & 7 Günlük Ortalama)</h3>
+          <table>
+            <thead><tr><th>Metrik</th><th>Haftalık Toplam</th><th>7 Günlük Ortalama</th></tr></thead>
+            <tbody>
+              <tr><td>Toplam Alınan Kalori</td><td>${sum.kcal.toFixed(0)} kcal</td><td>${avg.kcal.toFixed(0)} kcal</td></tr>
+              <tr><td>Toplam Yakılan Kalori</td><td>${sum.burned.toFixed(0)} kcal</td><td>${avg.burned.toFixed(0)} kcal</td></tr>
+              <tr><td>Toplam Alınan Karbonhidrat</td><td>${sum.carb.toFixed(1)} g</td><td>${avg.carb.toFixed(1)} g</td></tr>
+              <tr><td>Toplam Alınan Protein</td><td>${sum.prot.toFixed(1)} g</td><td>${avg.prot.toFixed(1)} g</td></tr>
+              <tr><td>Toplam Alınan Doymuş Yağ</td><td>${sum.sat.toFixed(1)} g</td><td>${avg.sat.toFixed(1)} g</td></tr>
+              <tr><td>Toplam Alınan Doymamış Yağ</td><td>${sum.unsat.toFixed(1)} g</td><td>${avg.unsat.toFixed(1)} g</td></tr>
+              <tr><td>Toplam Alınan Lif</td><td>${sum.fiber.toFixed(1)} g</td><td>${avg.fiber.toFixed(1)} g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pdf-summary" style="margin-top:12px; background:#fffbeb; border-color:#f59e0b;">
+          <h3 style="margin:0 0 8px 0; color:#92400e;">Otomatik Koç Değerlendirmesi</h3>
+          ${coachHtml}
+        </div>`;
+      generatePDF(html, `haftalik-rapor-${daysList[6]}.pdf`);
+    }
+
+    applyRoleUI();
+    loadData();
+  </script>
+</body>
+</html>
